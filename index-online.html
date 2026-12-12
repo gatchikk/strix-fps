@@ -82,14 +82,18 @@ input:focus,select:focus{outline:2px solid #ffb34799}
 .accrow{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;background:#0003;border:1px solid #ffffff1a;border-radius:10px;padding:6px 8px}.accrow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.accrow button{padding:5px 12px;font-size:13px;flex:none}
 .accbox{width:min(380px,92vw);text-align:left}.accbox h2{text-align:center}.accbox input{width:100%}.accp{font-size:13px;opacity:.75;text-align:center;line-height:1.4}.accm{min-height:18px;font-size:13px;text-align:center}
 .pri{background:linear-gradient(180deg,#ff7a4c,#d9441f)!important;border-color:#ffb347!important}
+.accst{font-size:12px;opacity:.75;text-align:center}.ver{opacity:.4;font-size:11px;text-align:center}
+.rkbox{width:min(520px,94vw)}.rkt{width:100%;border-collapse:collapse;font-size:14px}.rkt th{font-size:11px;letter-spacing:1px;text-transform:uppercase;opacity:.7}.rkt td,.rkt th{padding:6px 8px;text-align:left}.rkt tr.me{background:#ffb34726}.rkt tr:nth-child(even){background:#ffffff08}
+.lnk{background:none!important;border:none!important;font-weight:400;text-decoration:underline;opacity:.8;padding:4px}
 </style></head><body>
 <div id="menu" class="ov on"><div class="shell"><header class="brand"><div class="logo">🎯</div><div><h1>STRIX FPS</h1><div class="tag">Tático · Battle Royale · Duelo · Treino</div></div></header>
 <div class="cols"><section class="card prof"><h3>Perfil</h3>
 <div class="accrow"><span id="accs">👤 Convidado</span><button id="accb">Entrar</button></div>
+<div id="accst" class="accst"></div>
 <label>Nickname<input id="nick" maxlength="14" value="Jogador" placeholder="Nickname"></label>
 <label>Cor do personagem<span id="bds" class="sws"></span></label>
 <label>Dificuldade dos bots<select id="diff"><option value=".7">Fácil</option><option value="1" selected>Normal</option><option value="1.5">Difícil</option></select></label>
-<div class="btnrow"><button id="shopb">🎁 Loja / Baús</button><button id="cfgb">⚙ Configurações</button><button class="fs">⛶ Tela cheia</button></div></section>
+<div class="btnrow"><button id="shopb">🎁 Loja / Baús</button><button id="rkb">🏆 Ranking</button><button id="unb" style="display:none">✎ Trocar nome</button><button id="cfgb">⚙ Configurações</button><button class="fs">⛶ Tela cheia</button></div></section>
 <section class="modes"><h3>Escolha o modo</h3><div class="grid">
 <button class="mode" data-m="tac" style="--c1:#1c2d4d;--c2:#4aa3ff"><i>💣</i><b>Tático 5v5</b><small>Plante ou desarme a bomba. Rodadas com fase de compra.</small></button>
 <button class="mode" id="brb" style="--c1:#3a2a14;--c2:#ffb347"><i>🪂</i><b>Battle Royale</b><small>Pouse, saqueie e sobreviva à zona. Mega ou clássico.</small></button>
@@ -97,10 +101,13 @@ input:focus,select:focus{outline:2px solid #ffb34799}
 <button class="mode" data-m="train" style="--c1:#1c3a2c;--c2:#4be08a"><i>🎯</i><b>Treino</b><small>Alvos e armas liberadas, inclusive as míticas.</small></button>
 <button class="mode wide" id="onb" style="--c1:#2a1c4d;--c2:#b58cff"><i>🌐</i><b>Jogar online</b><small>Crie uma sala com código e jogue com um amigo (Duelo 1v1, chat e ping).</small></button>
 </div></section></div>
-<details class="help"><summary>Controles</summary><p>WASD mover · Espaço pular · Shift correr · C/Ctrl agachar · R recarregar · B compra · 1-9/scroll armas · Dir. mirar · Tab placar · E plantar bomba / abrir baú / pegar item (mude as teclas em ⚙ Configurações)<br>Controle: analógico esq. move · dir. mira · RT atira · LT mira · A pula · B agacha · X recarrega · Y plantar · LB/RB armas · ↑ compra · Start pausa<br>Celular: joystick à esquerda, arraste à direita para mirar</p></details></div></div>
+<details class="help"><summary>Controles</summary><p>WASD mover · Espaço pular · Shift correr · C/Ctrl agachar · R recarregar · B compra · 1-9/scroll armas · Dir. mirar · Tab placar · E plantar bomba / abrir baú / pegar item (mude as teclas em ⚙ Configurações)<br>Controle: analógico esq. move · dir. mira · RT atira · LT mira · A pula · B agacha · X recarrega · Y plantar · LB/RB armas · ↑ compra · Start pausa<br>Celular: joystick à esquerda, arraste à direita para mirar</p></details><div id="ver" class="ver"></div></div></div>
 <div id="shop" class="ov"><h2>Loja de Skins</h2><p id="sc2"></p><div class="row"><button id="ob"></button><button id="bw">Caixa de arma — 500</button><button id="bk">Caixa de faca — 800</button></div><div class="row">Troca: 3 skins <select id="tr"><option value="0">Comuns</option><option value="1">Raras</option><option value="2">Épicas</option><option value="3">Lendárias</option></select> → 1 de raridade acima <button id="tb">Trocar</button></div><h3 id="rv" style="min-height:34px"></h3><div id="eq" class="row" style="max-width:780px"></div><p id="leg" style="font-size:13px"></p><p id="odds" style="font-size:12px;opacity:.7;max-width:680px"></p><button id="sb">Voltar</button></div>
 <div id="brsel" class="ov"><h2>Battle Royale</h2><div class="grid two"><button class="mode" id="brM" style="--c1:#3a2a14;--c2:#ffb347"><i>🌍</i><b>Mega Battle Royale</b><small>Mapa gigante · 41 jogadores (40 bots)<br>Aeroporto, minas, torres e deserto</small><span class="chips"><em>Segunda chance</em><em>Zona com perigos</em></span></button><button class="mode" id="brC" style="--c1:#14303a;--c2:#4be0d0"><i>🏝️</i><b>Battle Royale</b><small>Mapa clássico · 20 jogadores<br>Partidas mais rápidas</small></button></div><button id="brX">← Voltar</button></div>
-<div id="acc" class="ov"><div class="card accbox"><h2>Entrar na conta</h2><p class="accp">Salve moedas, baús e skins na nuvem e jogue em qualquer aparelho. Tudo é ganho jogando, sem dinheiro real.</p><input id="acce" type="email" placeholder="E-mail" autocomplete="email"><input id="accp" type="password" placeholder="Senha (mínimo 6 caracteres)" autocomplete="current-password"><div id="accm" class="accm"></div><div class="btnrow"><button id="acci" class="pri">Entrar</button><button id="accn">Criar conta</button><button id="accg">Jogar sem conta</button></div></div></div>
+<div id="unm" class="ov"><div class="card accbox"><h2>Escolha seu nome</h2><p class="accp">É o nome que aparece no jogo e no ranking. De 3 a 14 letras, números ou _. Você pode trocar 1 vez por semana.</p><input id="unmi" maxlength="14" placeholder="Nome de usuário" autocomplete="off"><div id="unmm" class="accm"></div><div class="btnrow"><button id="unms" class="pri">Salvar</button><button id="unmx">Depois</button></div></div></div>
+<div id="npw" class="ov"><div class="card accbox"><h2>Nova senha</h2><p class="accp">Digite a nova senha da sua conta.</p><input id="npwi" type="password" placeholder="Nova senha (mínimo 6 caracteres)" autocomplete="new-password"><div id="npwm" class="accm"></div><div class="btnrow"><button id="npws" class="pri">Salvar nova senha</button></div></div></div>
+<div id="rk" class="ov"><div class="card accbox rkbox"><h2>🏆 Ranking</h2><div id="rkme" class="accp"></div><table id="rkt" class="rkt"></table><div class="btnrow"><button id="rkx">Voltar</button></div></div></div>
+<div id="acc" class="ov"><div class="card accbox"><h2>Entrar na conta</h2><p class="accp">Salve moedas, baús e skins na nuvem e jogue em qualquer aparelho. Tudo é ganho jogando, sem dinheiro real.</p><input id="acce" type="email" placeholder="E-mail" autocomplete="email"><input id="accp" type="password" placeholder="Senha (mínimo 6 caracteres)" autocomplete="current-password"><div id="accm" class="accm"></div><div class="btnrow"><button id="acci" class="pri">Entrar</button><button id="accn">Criar conta</button><button id="accg">Jogar sem conta</button><button id="accf" class="lnk">Esqueci a senha</button></div></div></div>
 <div id="mm" class="ov"><h2 id="mmt"></h2><p id="mmc" style="font-size:44px"></p><p id="mmp"></p></div>
 <div id="pause" class="ov"><h2>Pausado</h2><button id="go">Continuar / Jogar</button><button class="fs">Tela cheia</button><button id="cfgp">⚙ Configurações</button><button id="quit">Sair ao menu</button></div>
 <div id="buy" class="ov"><h2>Compra / Equipamento</h2><p id="bm"></p><div id="bl" class="row"></div><button id="bc">Fechar e continuar</button></div>
@@ -206,13 +213,16 @@ for(let i=0;i<3;i++){if(Math.abs(b[i])<1e-8){if(a[i]<lo[i]||a[i]>hi[i])return 1e
 function wall(o,d,max){let t=max;for(const c of Cs){const h=rbx(o,d,c.a,c.b,0,c.h,c.c,c.d);if(h<t)t=h}return t}
 function rsph(o,d,c,r){const x=c.x-o.x,y=c.y-o.y,z=c.z-o.z,b=x*d.x+y*d.y+z*d.z;if(b<0)return 1e9;const q=x*x+y*y+z*z-b*b;if(q>r*r)return 1e9;return b-Math.sqrt(r*r-q)}
 const ents=()=>G&&G.gb?[P,...Bots,...Tg,G.gb]:[P,...Bots,...Tg];
-function shoot(o,d,max,ign){let res={t:max,w:0};for(const c of Cs){const h=rbx(o,d,c.a,c.b,0,c.h,c.c,c.d);if(h<res.t)res={t:h,w:1,c}}
+function shoot(o,d,max,ign,um){let res={t:max,w:0};for(const c of Cs){const h=rbx(o,d,c.a,c.b,0,c.h,c.c,c.d);if(h<res.t)res={t:h,w:1,c}}
 if(d.y<-1e-6){const ft=-o.y/d.y;if(ft>0&&ft<res.t)res={t:ft,w:2}}
 for(const e of ents()){if(e===ign||e.dead||e.ghost)continue;
 const hh=e.cr?1.2:1.62,h=rsph(o,d,new V3(e.p.x,e.p.y+hh,e.p.z),.22);if(h<res.t)res={t:h,e,head:1};
-const b=rbx(o,d,e.p.x-.35,e.p.x+.35,e.p.y,e.p.y+(e.cr?1.1:1.4),e.p.z-.35,e.p.z+.35);if(b<res.t)res={t:b,e,head:0}}return res}
+const b=rbx(o,d,e.p.x-.35,e.p.x+.35,e.p.y,e.p.y+(e.cr?1.1:1.4),e.p.z-.35,e.p.z+.35);if(b<res.t)res={t:b,e,head:0}}
+if(um)for(const s of Sm){const h=rsph(o,d,s.p,.4);if(h<res.t)res={t:h,u:s}}return res}
 function los(o,d,L){if(wall(o,d,L)<L-.1)return 0;for(const c of Cl){const ce=new V3(c.p.x,1.5,c.p.z);if(o.distanceTo(ce)<c.r||rsph(o,d,ce,c.r)<L)return 0}return 1}
 function throwUtil(k){const m=new THREE.Mesh(new THREE.SphereGeometry(.12,8,6),new THREE.MeshLambertMaterial({color:{s:0x888888,f:0x3d5a2f,b:0xdddddd,x:0x22d3ee}[k]})),p=cam.localToWorld(new V3(.2,-.1,-.6)),d=fwd();m.position.copy(p);sc.add(m);Sm.push({m,p,v:d.multiplyScalar(15).add(new V3(0,4,0)),t:{s:1.6,f:1.8,b:1.3,x:1.2}[k],k,by:P});tn(300,.1,'square',.1)}
+function hitUtil(s,d,dm){const sp=Math.min(40,14+dm*.3);s.v.addScaledVector(d,sp);s.v.y=Math.max(s.v.y,0)+6;const L=s.v.length();if(L>46)s.v.multiplyScalar(46/L);
+s.t=Math.min(s.t+.4,2.6);tn(700,.06,'square',.1);const f=new THREE.Mesh(new THREE.SphereGeometry(.35,8,6),new THREE.MeshBasicMaterial({color:0xfff2a0,transparent:true,opacity:.9}));f.position.copy(s.p);sc.add(f);FX.push({m:f,t:.15,sz:1.4})}
 function fragBoom(p,s){SFX.boom();const e=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),new THREE.MeshBasicMaterial({color:0xff9a30,transparent:true,opacity:.8}));e.position.copy(p);sc.add(e);FX.push({m:e,t:.9,sz:7});const o=p.clone().setY(Math.max(p.y,.3)+.3);
 for(const x of [P,...Bots,...Tg]){if(x.dead)continue;const c=new V3(x.p.x,x.p.y+1,x.p.z),L=c.distanceTo(o);if(L>8)continue;if(wall(o,c.clone().sub(o).normalize(),L)<L-.2)continue;dmg(x,Math.round(130*(1-L/8)),s.by,0)}}
 function flashPop(p){ns(.4,.5,3000);tn(1800,.15,'square',.2);const o=p.clone().setY(Math.max(p.y,.3)+.3);
@@ -231,8 +241,8 @@ function rpath(m,d,bn){const pts=[m];let oo=cam.position.clone(),od=d.clone();fo
 function nrm(h,o,d){if(h.w==2)return new V3(0,1,0);const c=h.c,p=o.clone().addScaledVector(d,h.t),q=[[Math.abs(p.x-c.a),-1,0,0],[Math.abs(p.x-c.b),1,0,0],[Math.abs(p.z-c.c),0,0,-1],[Math.abs(p.z-c.d),0,0,1],[Math.abs(p.y-c.h),0,1,0]];q.sort((a,b)=>a[0]-b[0]);return new V3(q[0][1],q[0][2],q[0][3])}
 function mark(p,n){const m=new THREE.Mesh(new THREE.PlaneGeometry(.14,.14),new THREE.MeshBasicMaterial({color:0x111111,transparent:true,opacity:.85,side:THREE.DoubleSide,depthWrite:false}));m.position.copy(p).addScaledVector(n,.015);m.lookAt(p.clone().add(n));sc.add(m);Mk.push({m,t:25});if(Mk.length>110){const o=Mk.shift();sc.remove(o.m)}}
 function marksTick(dt){for(let i=Mk.length-1;i>=0;i--){const k=Mk[i];k.t-=dt;if(k.t<3)k.m.material.opacity=.85*Math.max(0,k.t/3);if(k.t<=0){sc.remove(k.m);Mk.splice(i,1)}}}
-function bullet(o,d,dm,by,st,rico){let oo=o.clone(),od=d.clone();for(let k=0;k<=rico;k++){const h=shoot(oo,od,k?80:200,by),e=oo.clone().addScaledVector(od,Math.min(h.t,200));tracer(k?oo:st,e,k?0xff9955:by===P?0xffee88:0xff8855);
-if(h.e){if(!h.e.isT||by===P)dmg(h.e,dm,by,h.head);return}if(!h.w)return;const n=nrm(h,oo,od);mark(e,n);const dp=od.x*n.x+od.y*n.y+od.z*n.z;od.set(od.x-2*dp*n.x,od.y-2*dp*n.y,od.z-2*dp*n.z).normalize();oo=e.clone().addScaledVector(n,.05);dm*=.6}}
+function bullet(o,d,dm,by,st,rico){let oo=o.clone(),od=d.clone();for(let k=0;k<=rico;k++){const h=shoot(oo,od,k?80:200,by,by===P),e=oo.clone().addScaledVector(od,Math.min(h.t,200));tracer(k?oo:st,e,k?0xff9955:by===P?0xffee88:0xff8855);
+if(h.u){hitUtil(h.u,od,dm);return}if(h.e){if(!h.e.isT||by===P)dmg(h.e,dm,by,h.head);return}if(!h.w)return;const n=nrm(h,oo,od);mark(e,n);const dp=od.x*n.x+od.y*n.y+od.z*n.z;od.set(od.x-2*dp*n.x,od.y-2*dp*n.y,od.z-2*dp*n.z).normalize();oo=e.clone().addScaledVector(n,.05);dm*=.6}}
 function tracer(a,b,c=0xffee88){const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints([a,b]),new THREE.LineBasicMaterial({color:c}));sc.add(l);Tr.push({l,t:.07})}
 /* ---------- feedback ---------- */
 function msg(t,ms=2500){$('msg').textContent=t;clearTimeout(msg.i);msg.i=setTimeout(()=>$('msg').textContent='',ms)}
@@ -586,7 +596,7 @@ if(m=='tac'){P.team=1;for(let i=0;i<4;i++)mkBot(NM[i],1,0,36,1);for(let i=0;i<5;
 if(m=='br'){P.p.copy(rp());const sp0=[P.p.clone()];if(NM.length<44)NM.push('Kenzo','Luna','Bia','Gui','Thor','Maya','Dante','Isa','Caio','Lara','Yuri','Nico','Alice','Otto','Sara','Davi','Zeca','Lia','Hugo','Mel','Raul','Vera','Beto','Tati');const NB=S.brv=='classic'?19:40;for(let i=0;i<NB;i++){let bp=null,bd=-1;for(let k=0;k<14;k++){const c=rp(),d=Math.min(...sp0.map(q=>Math.hypot(q.x-c.x,q.z-c.z)));if(d>bd){bd=d;bp=c}}sp0.push(bp);mkBot(NM[i],0,bp.x,bp.z,1)}spawnChests();startDrop();
 ZS=S.brv=='classic'?ZSC:ZSM;const ZR=S.brv=='classic'?200:260;G.z={x:0,z:0,r:ZR,r0:ZR,s:0,t:-25,al:0};const r=new THREE.Mesh(new THREE.CylinderGeometry(105,105,60,48,1,true),new THREE.MeshBasicMaterial({color:0x2266ff,transparent:true,opacity:.22,side:THREE.DoubleSide}));r.position.y=30;sc.add(r);G.ring=r;G.hz=S.brv=='mega'?[]:null;G.hzT=55;G.gn=0;if(S.brv=='mega')buildGulag()}
 if(m!='tac'&&m!='duel')$('pause').classList.add('on')}
-function endGame(t,x){if(G.over)return;G.over=1;unlockPtr();$('buy').classList.remove('on');$('score').classList.remove('on');const cb=ONL.on?0:(/^VIT/.test(t)?2:1);if(ACC.on&&cb)sReport(G.mode,cb==2,x);else{INV.chests+=cb;save()}$('et').textContent=t;$('ex').textContent=x+(cb?(ACC.on?' · enviando resultado...':' · +'+cb+' baú(s) ganho(s) — abra na Loja'):' · partidas em sala não dão baús nem moedas');$('eb').textContent=ONL.room?'Voltar à sala':'Voltar ao menu';$('end').classList.add('on')}
+function endGame(t,x){if(G.over)return;G.over=1;unlockPtr();$('buy').classList.remove('on');$('score').classList.remove('on');const cb=ONL.on?0:(/^VIT/.test(t)?2:1);if(ACC.on&&cb)sReport(G.mode,cb==2,x,P.k|0);else{INV.chests+=cb;save()}$('et').textContent=t;$('ex').textContent=x+(cb?(ACC.on?' · enviando resultado...':' · +'+cb+' baú(s) ganho(s) — abra na Loja'):' · partidas em sala não dão baús nem moedas');$('eb').textContent=ONL.room?'Voltar à sala':'Voltar ao menu';$('end').classList.add('on')}
 function toMenu(){if(ONL.room)leaveRoom();unlockPtr();G=null;['pause','buy','end','mm','score'].forEach(i=>$(i).classList.remove('on'));$('hud').style.display='none';$('menu').classList.add('on');demo()}
 const CATS=[['pistol','Pistolas'],['smg','SMGs'],['ar','Fuzis'],['lmg','LMGs'],['sniper','Snipers'],['shotgun','Escopetas'],['util','Utilitários'],['up','Melhorias']];
 function openBuy(){G.buyOpen=1;unlockPtr();const pay=G.mode!='train';$('bm').textContent=pay?'Dinheiro: $'+P.money:'Equipamento livre';const l=$('bl');l.innerHTML='';G.bt=G.bt||'ar';
@@ -635,7 +645,7 @@ const SKN=[{n:'Padrão',c:0x3a4250,r:0},{n:'Carbono',c:0x1c1c22,r:0},{n:'Areia',
 const RN=['Comum','Raro','Épico','Lendário','Mítico'],RCOL=['#bbb','#4aa3ff','#c77dff','#ffc400','#ff2a2a'],ODDS=[.57,.28,.1,.04,.01],DUP=[60,120,200,350,600];
 const ACC={on:0,email:''};let INV={coins:0,chests:2,own:{},eq:{}},busy=0;try{const j=JSON.parse(localStorage.getItem('arenafps_v1'));if(j&&j.own)INV=j}catch(e){}
 const save=()=>{if(ACC.on)return;try{localStorage.setItem('arenafps_v1',JSON.stringify(INV))}catch(e){}},owns=(w,s)=>s==0||(INV.own[w]||[]).includes(s);
-function shop(){$('sc2').textContent='Moedas: '+INV.coins+' · Baús: '+INV.chests+(ACC.on?' · ☁ '+ACC.email:' · Convidado (salvo só neste aparelho)');$('ob').textContent='Abrir baú ('+INV.chests+')';$('ob').disabled=INV.chests<1||busy;$('bw').disabled=INV.coins<500||busy;$('bk').disabled=INV.coins<800||busy;
+function shop(){$('sc2').textContent='Moedas: '+INV.coins+' · Baús: '+INV.chests+(ACC.on?' · ☁ '+(PRO.username||ACC.email):' · Convidado (salvo só neste aparelho)');$('ob').textContent='Abrir baú ('+INV.chests+')';$('ob').disabled=INV.chests<1||busy;$('bw').disabled=INV.coins<500||busy;$('bk').disabled=INV.coins<800||busy;
 const e=$('eq');e.innerHTML='';for(const w of [0,...GUNS]){const d=document.createElement('div');d.style.cssText='width:100%;text-align:left';const t=document.createElement('div');t.textContent=W[w].n;t.style.cssText='font-size:13px;opacity:.8;margin:4px 0 2px';d.appendChild(t);const row=document.createElement('div');row.className='row';row.style.justifyContent='flex-start';
 SKN.forEach((k,i)=>{if(!owns(w,i))return;const b=document.createElement('button'),on=(INV.eq[w]||0)==i;b.textContent=(on?'✔ ':'')+k.n;b.style.cssText='padding:4px 10px;font-size:13px;border:2px solid '+RCOL[k.r]+';color:'+RCOL[k.r]+';background:'+(on?'#2a3550':'#111')+';border-radius:6px';b.title=RN[k.r];b.onclick=()=>{if(ACC.on)sEquip(w,i);else{INV.eq[w]=i;save();shop()}};row.appendChild(b)});d.appendChild(row);e.appendChild(d)}
 $('leg').innerHTML='Raridades: '+RN.map((n,i)=>'<span style="color:'+RCOL[i]+'">'+n+'</span>').join(' · ');
@@ -665,12 +675,15 @@ async function sbTok(force){if(!SES)throw {code:401,message:'not_authenticated'}
 const j=await sbf('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:SES.rt})});sesSet(j);return SES.at}
 async function rpc(fn,args){const o=()=>({method:'POST',body:JSON.stringify(args||{})});let t=await sbTok();
 try{return await sbf('/rest/v1/rpc/'+fn,o(),t)}catch(e){if(e.code===401){t=await sbTok(true);return sbf('/rest/v1/rpc/'+fn,o(),t)}throw e}}
-function errTxt(e){const m=String((e&&e.message)||e);const T=[['Invalid login','E-mail ou senha incorretos'],['already registered','Esse e-mail já tem conta — use Entrar'],['not confirmed','Confirme seu e-mail antes de entrar (veja sua caixa de entrada)'],['at least 6','A senha precisa ter 6 ou mais caracteres'],['invalid format','E-mail inválido'],['valid email','E-mail inválido'],['rate limit','Muitas tentativas — espere um pouco'],['no_chest','Você não tem baús'],['no_coins','Moedas insuficientes'],['need3','Precisa de 3 skins dessa raridade não equipadas'],['not_authenticated','Sessão expirada — entre de novo'],['not_owned','Você não tem essa skin']];for(const q of T)if(m.includes(q[0]))return q[1];return m}
-const setInv=p=>{INV={coins:p.coins,chests:p.chests,own:p.own||{},eq:p.eq||{}}};
+function errTxt(e){const m=String((e&&e.message)||e);const T=[['Invalid login','E-mail ou senha incorretos'],['already registered','Esse e-mail já tem conta — use Entrar'],['not confirmed','Confirme seu e-mail antes de entrar (veja sua caixa de entrada)'],['at least 6','A senha precisa ter 6 ou mais caracteres'],['invalid format','E-mail inválido'],['valid email','E-mail inválido'],['rate limit','Muitas tentativas — espere um pouco'],['no_chest','Você não tem baús'],['no_coins','Moedas insuficientes'],['need3','Precisa de 3 skins dessa raridade não equipadas'],['not_authenticated','Sessão expirada — entre de novo'],['not_owned','Você não tem essa skin'],['bad_username','Use de 3 a 14 letras, números ou _ (sem espaços)'],['blocked_username','Esse nome não é permitido'],['username_taken','Esse nome já está em uso'],['username_cooldown','Você só pode trocar o nome 1 vez por semana'],['same password','Escolha uma senha diferente da anterior']];for(const q of T)if(m.includes(q[0]))return q[1];return m}
+let PRO={};const VER='v2026.12.12-c';
+const setInv=p=>{INV={coins:p.coins,chests:p.chests,own:p.own||{},eq:p.eq||{}};PRO={username:p.username||'',matches:p.matches|0,wins:p.wins|0,kills:p.kills|0}};
 const guestInv=()=>{INV={coins:0,chests:2,own:{},eq:{}};try{const j=JSON.parse(localStorage.getItem('arenafps_v1'));if(j&&j.own)INV=j}catch(e){}};
-function accUI(){$('accs').textContent=ACC.on?'☁ '+ACC.email:'👤 Convidado';$('accb').textContent=ACC.on?'Sair':'Entrar'}
-async function accLoad(){const p=await rpc('get_profile');ACC.on=1;ACC.email=SES.email;setInv(p);accUI()}
-function accOut(){SES=null;sesSave();ACC.on=0;ACC.email='';guestInv();accUI()}
+function accUI(){$('accs').textContent=ACC.on?'☁ '+(PRO.username||ACC.email):'👤 Convidado';$('accb').textContent=ACC.on?'Sair':'Entrar';$('unb').style.display=ACC.on?'':'none';
+$('accst').textContent=ACC.on?'Partidas '+PRO.matches+' · Vitórias '+PRO.wins+' · Abates '+PRO.kills:'';
+if(ACC.on&&PRO.username){$('nick').value=PRO.username;$('nick').readOnly=true}else $('nick').readOnly=false}
+async function accLoad(){const p=await rpc('get_profile');ACC.on=1;ACC.email=SES.email;setInv(p);accUI();if(!PRO.username)openUnm()}
+function accOut(){SES=null;sesSave();ACC.on=0;ACC.email='';PRO={};guestInv();accUI()}
 const accMsg=(t,c)=>{$('accm').textContent=t;$('accm').style.color=c||'#f88'};
 async function accAuth(up){const email=$('acce').value.trim(),pw=$('accp').value;if(!email||!pw){accMsg('Preencha e-mail e senha');return}
 $('acci').disabled=$('accn').disabled=true;accMsg('Conectando...','#9cf');
@@ -690,9 +703,35 @@ async function sCrate(k){const pr=k?800:500;if(INV.coins<pr||busy)return;busy=1;
 spin(()=>{setInv(r.profile);sShow(W[r.w].n+' | '+SKN[r.si].n+' ('+RN[r.ri]+')'+(r.dup?' — repetida, +'+DUP[r.ri]+' moedas':' — equipada!'),RCOL[r.ri])})}
 async function sTrade(){if(busy)return;const rr=+$('tr').value;busy=1;shop();let r;try{r=await rpc('trade_skins',{p_r:rr})}catch(e){busy=0;sShow(errTxt(e),'#f66');shop();return}
 spin(()=>{setInv(r.profile);sShow(W[r.w].n+' | '+SKN[r.si].n+' ('+RN[r.ri]+')'+(r.dup?' — repetida, +'+DUP[r.ri]+' moedas':' — adicionada!'),RCOL[r.ri])})}
-async function sReport(mode,won,x){try{const r=await rpc('report_match',{p_mode:mode,p_won:won});setInv(r.profile);$('ex').textContent=x+(r.granted>0?' · +'+r.granted+' baú(s) ganho(s) — abra na Loja':r.why=='cooldown'?' · sem baú: espere 90 s entre uma partida e outra':' · limite de baús por hora atingido')}
+async function sReport(mode,won,x,kills){try{const r=await rpc('report_match',{p_mode:mode,p_won:won,p_kills:kills|0});setInv(r.profile);accUI();$('ex').textContent=x+(r.granted>0?' · +'+r.granted+' baú(s) ganho(s) — abra na Loja':r.why=='cooldown'?' · sem baú: espere 90 s entre uma partida e outra':' · limite de baús por hora atingido')}
 catch(e){$('ex').textContent=x+' · não deu para salvar o resultado ('+errTxt(e)+')'}}
-(async()=>{accUI();if(SES){try{await accLoad()}catch(e){if(e.code!=='net'){SES=null;sesSave()}else $('accs').textContent='👤 Convidado (sem conexão)'}}
+/* ---------- nome de usuário, senha, ranking ---------- */
+function openUnm(){$('unm').classList.add('on');$('unmi').value=PRO.username||'';$('unmm').textContent=''}
+$('unms').onclick=async()=>{const n=$('unmi').value.trim();$('unms').disabled=true;$('unmm').style.color='#9cf';$('unmm').textContent='Salvando...';
+try{setInv(await rpc('set_username',{p_name:n}));accUI();$('unm').classList.remove('on')}catch(e){$('unmm').style.color='#f88';$('unmm').textContent=errTxt(e)}finally{$('unms').disabled=false}};
+$('unmi').onkeydown=e=>{if(e.key=='Enter')$('unms').click()};
+$('unmx').onclick=()=>$('unm').classList.remove('on');$('unb').onclick=openUnm;
+$('accf').onclick=async()=>{const email=$('acce').value.trim();if(!email){accMsg('Digite seu e-mail acima e toque de novo','#fc6');return}
+if(!/^https?:$/.test(location.protocol)){accMsg('A recuperação só funciona pelo endereço https do jogo','#fc6');return}
+accMsg('Enviando...','#9cf');try{await sbf('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',body:JSON.stringify({email})});accMsg('Se esse e-mail tem conta, enviamos um link. Veja também o spam.','#7f7')}catch(e){accMsg(errTxt(e))}};
+$('npws').onclick=async()=>{const pw=$('npwi').value;$('npwm').style.color='#f88';if(pw.length<6){$('npwm').textContent='A senha precisa ter 6 ou mais caracteres';return}
+try{await sbf('/auth/v1/user',{method:'PUT',body:JSON.stringify({password:pw})},await sbTok());await accLoad();$('npw').classList.remove('on');$('npwi').value=''}catch(e){$('npwm').textContent=errTxt(e)}};
+async function hashAuth(){const h=location.hash.slice(1);if(!h||!/(access_token|error)=/.test(h))return 0;const q=new URLSearchParams(h);
+try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+if(q.get('error')){$('acc').classList.add('on');accMsg(q.get('error_code')=='otp_expired'?'Link expirado. Peça outro em "Esqueci a senha".':'Não foi possível validar o link. Tente de novo.');return 'err'}
+sesSet({access_token:q.get('access_token'),refresh_token:q.get('refresh_token'),expires_in:+q.get('expires_in')||3600});
+try{const u=await sbf('/auth/v1/user',{method:'GET'},SES.at);SES.email=u.email;sesSave()}catch(e){}
+if(q.get('type')=='recovery'){$('npw').classList.add('on');return 'rec'}return 0}
+$('rkb').onclick=async()=>{if(!ACC.on){$('acc').classList.add('on');accMsg('Entre numa conta para ver o ranking','#fc6');return}
+$('rk').classList.add('on');const t=$('rkt');t.innerHTML='';const row=(c,tag)=>{const tr=document.createElement('tr');c.forEach(v=>{const d=document.createElement(tag||'td');d.textContent=v;tr.appendChild(d)});t.appendChild(tr);return tr};row(['Carregando...']);
+try{const r=await rpc('get_ranking',{p_limit:20});t.innerHTML='';row(['#','Jogador','Vitórias','Partidas','Abates'],'th');
+r.list.forEach((x,i)=>{const tr=row([i+1,x.u,x.w,x.m,x.k]);if(PRO.username&&x.u.toLowerCase()==PRO.username.toLowerCase())tr.className='me'});
+if(!r.list.length)row(['','Ninguém no ranking ainda — jogue uma partida!']);
+$('rkme').textContent=r.me.rank?'Sua posição: #'+r.me.rank+' · '+r.me.w+' vitórias · '+r.me.m+' partidas · '+r.me.k+' abates':(PRO.username?'Termine uma partida para entrar no ranking':'Escolha um nome de usuário para entrar no ranking')}
+catch(e){t.innerHTML='';row([errTxt(e)])}};
+$('rkx').onclick=()=>$('rk').classList.remove('on');
+$('ver').textContent='Strix FPS '+VER;
+(async()=>{accUI();const ha=await hashAuth();if(ha=='rec'||ha=='err')return;if(SES){try{await accLoad()}catch(e){if(e.code!=='net'){SES=null;sesSave()}else $('accs').textContent='👤 Convidado (sem conexão)'}}
 if(!SES){let g=0;try{g=localStorage.getItem('arenafps_guest')}catch(e){}if(!g)$('acc').classList.add('on')}})();
 /* ---------- configurações ---------- */
 const XC=['#fff','#4f4','#0ff','#f44','#ff0'],CF=[['fov','Campo de visão (FOV)',60,110,5],['sens','Sensibilidade',.2,5,.1],['ads','Sensibilidade ao mirar',.3,1.5,.1],['vol','Volume',0,1,.1],['res','Resolução (qualidade)',.5,1.5,.25],['xs','Tamanho da mira',14,50,4],['xc','Cor da mira',0,4,1,['Branca','Verde','Ciano','Vermelha','Amarela']],['ol','Contorno preto',0,1,1,['Desligado','Ligado']],['fps','Mostrar FPS',0,1,1,['Não','Sim']],['mm','Minimapa',0,1,1,['Escondido','Visível']],['touch','Controles de toque',0,2,1,['Automático','Ligado','Desligado']],['tsens','Sensibilidade de toque',.3,3,.1],['tbs','Tamanho dos botões (toque)',.7,1.4,.1],['tpo','Opacidade dos botões',.2,1,.1],['tads','Mirar no toque',0,1,1,['Segurar','Alternar']],['tar','Correr ao empurrar o joystick',0,1,1,['Não','Sim']],['gsens','Sensibilidade do controle',.3,3,.1],['aa','Assistência de mira (toque/controle)',0,1,1,['Não','Sim']],['tcr','Agachar no toque',0,1,1,['Segurar','Alternar']],['inv','Inverter eixo Y (toque/controle)',0,1,1,['Não','Sim']],['vib','Vibração',0,1,1,['Não','Sim']]];
