@@ -17,8 +17,8 @@ m=='br'?`Vivos: ${[P,...Bots].filter(e=>!e.dead).length} · Zona: ${G.z.r|0}m<br
 $('png').textContent=ONL.on?'Ping '+ONL.ping+' ms':'';if(!$('score').classList.contains('on'))return;if(mt<=0){mt=.4;const l=[P,...Bots].sort((a,b)=>b.k-a.k);$('st').innerHTML='<table><tr><th>Jogador<th>Time<th>Abates<th>Mortes</tr>'+l.map(e=>`<tr><td>${tagH(e.tag)}${esc(e.name)}<td>${e.team==1?'Atacantes':e.team==2?'Defensores':'-'}<td>${e.k}<td>${e.d}</tr>`).join('')+'</table>'+(TOUCH?'<p style="opacity:.7;margin-top:8px">Toque para fechar</p>':'')}}
 /* ---------- loop ---------- */
 function loop(t){requestAnimationFrame(loop);pollPad(t);if(!G){const an=t/7000;cam.position.set(Math.cos(an)*58,24,Math.sin(an)*58);cam.fov=60;cam.updateProjectionMatrix();cam.lookAt(0,2,0);visTick();rd.render(sc,cam);return}const dt=Math.min(.05,(t-lt)/1000||.016);lt=t;mt-=dt;
-if(!G.over&&(locked||G.buyOpen||ONL.on)){pUpdate(dt);G.time=(G.time||0)+dt;const run=!(G.freeze>0||G.rdone>0),bd=G.mode=='tac'&&P.dead?dt*3:dt;
-if(ONL.on)remTick(Bots[0],dt);if(run)Bots.forEach(b=>botAI(b,bd));
+if(!G.over&&(locked||G.buyOpen||ONL.on)){pUpdate(dt);G.time=(G.time||0)+dt;const run=!(G.freeze>0||G.rdone>0),bd=G.mode=='tac'&&P.dead&&!ONL.on?dt*3:dt;
+if(ONL.on)Bots.forEach(b=>b.rem&&remTick(b,dt));if(run)Bots.forEach(b=>botAI(b,bd));
 if(G.vt==null||(G.vt-=dt)<=0){G.vt=.3;const o=cam.position;for(const b of Bots){const d=new V3(b.p.x,b.p.y+1.3,b.p.z).sub(o),L=d.length();d.normalize();b.vis=los(o,d,L)}}
 for(const e of Tg)if(!e.dead){e.p.x=e.bx+Math.sin(G.time*e.sp+e.ph)*4;e.mesh.position.copy(e.p)}
 if(G.mode=='tac')tacTick(dt);else if(G.mode=='br')brTick(dt);else if(G.mode=='duel')duelTick(dt);

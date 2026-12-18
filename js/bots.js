@@ -23,7 +23,7 @@ if(zf){let tx=0,tz=0;const q=bldOf(b.p);if(q){const t=exitT(b,q);tx=t[0];tz=t[1]
 b.react-=dt;
 if(b.react<=0&&b.cd<=0&&b.rl<=0&&d<(big?(W[b.w].price>0?38:22):60)){b.cd=w.rate*(1.5+R())/Math.min(sk,1.3);b.ammo--;const err=Math.max(.012,.1-b.aimT*.02)/sk,o=new V3(b.p.x,b.p.y+1.6,b.p.z),tg=new V3(t.p.x,t.p.y+1.3,t.p.z);
 for(let i=0;i<(w.pel||1);i++){const dir=tg.clone().sub(o).normalize();dir.x+=(R()-.5)*2*err;dir.y+=(R()-.5)*2*err;dir.z+=(R()-.5)*2*err;dir.normalize();
-bullet(o,dir,w.dmg*(big?.55:.7),b,o,0)}
+bullet(o,dir,w.dmg*(big?.55:.7),b,o,0);if(ONL.on)(b.dl=b.dl||[]).push([dir.x,dir.y,dir.z])}if(ONL.on&&b.dl){onlSend({t:'shot',id:b.nid,o:[o.x,o.y,o.z],m:[o.x,o.y,o.z],d:b.dl,w:b.w,r:0});b.dl=null}
 b.aimT+=.4;const dp=b.p.distanceTo(P.p);if(dp<50)SFX.shot(w,.35*(1-dp/50))}}
 else{if(G.mode!='br'&&b.hp<60&&b.seen<=0){b.heal+=dt;if(b.heal>2.5){b.hp=Math.min(100,b.hp+35);b.heal=0}}
 if(zf&&(!b.zt||b.zt<=0)){b.wp=new V3((R()-.5)*30,0,(R()-.5)*30);b.zt=1;b.lw=1e9}b.zt=(b.zt||0)-dt;

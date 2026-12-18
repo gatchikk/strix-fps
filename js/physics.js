@@ -17,7 +17,8 @@ const hh=e.cr?1.2:1.62,h=rsph(o,d,new V3(e.p.x,e.p.y+hh,e.p.z),.22);if(h<res.t)r
 const b=rbx(o,d,e.p.x-.35,e.p.x+.35,e.p.y,e.p.y+(e.cr?1.1:1.4),e.p.z-.35,e.p.z+.35);if(b<res.t)res={t:b,e,head:0}}
 if(um)for(const s of Sm){const h=rsph(o,d,s.p,.4);if(h<res.t)res={t:h,u:s}}return res}
 function los(o,d,L){if(wall(o,d,L)<L-.1)return 0;for(const c of Cl){const ce=new V3(c.p.x,1.5,c.p.z);if(o.distanceTo(ce)<c.r||rsph(o,d,ce,c.r)<L)return 0}return 1}
-function throwUtil(k){const m=new THREE.Mesh(new THREE.SphereGeometry(.12,8,6),new THREE.MeshLambertMaterial({color:{s:0x888888,f:0x3d5a2f,b:0xdddddd,x:0x22d3ee}[k]})),p=cam.localToWorld(new V3(.2,-.1,-.6)),d=fwd();m.position.copy(p);sc.add(m);Sm.push({m,p,v:d.multiplyScalar(15).add(new V3(0,4,0)),t:{s:1.6,f:1.8,b:1.3,x:1.2}[k],k,by:P});tn(300,.1,'square',.1)}
+function throwUtil(k){const p=cam.localToWorld(new V3(.2,-.1,-.6)),v=fwd().multiplyScalar(15).add(new V3(0,4,0));if(ONL.on)onlSend({t:'ut',id:ONL.me,k,p:[p.x,p.y,p.z],v:[v.x,v.y,v.z]});mkUt(k,p,v,P)}
+function mkUt(k,p,v,by){const m=new THREE.Mesh(new THREE.SphereGeometry(.12,8,6),new THREE.MeshLambertMaterial({color:{s:0x888888,f:0x3d5a2f,b:0xdddddd,x:0x22d3ee}[k]}));m.position.copy(p);sc.add(m);Sm.push({m,p,v,t:{s:1.6,f:1.8,b:1.3,x:1.2}[k],k,by});tn(300,.1,'square',.1)}
 function hitUtil(s,d,dm){const sp=Math.min(40,14+dm*.3);s.v.addScaledVector(d,sp);s.v.y=Math.max(s.v.y,0)+6;const L=s.v.length();if(L>46)s.v.multiplyScalar(46/L);
 s.t=Math.min(s.t+.4,2.6);tn(700,.06,'square',.1);const f=new THREE.Mesh(new THREE.SphereGeometry(.35,8,6),new THREE.MeshBasicMaterial({color:0xfff2a0,transparent:true,opacity:.9}));f.position.copy(s.p);sc.add(f);FX.push({m:f,t:.15,sz:1.4})}
 function fragBoom(p,s){SFX.boom();boomFX(p,12);const e=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),new THREE.MeshBasicMaterial({color:0xff9a30,transparent:true,opacity:.8}));e.position.copy(p);sc.add(e);FX.push({m:e,t:.9,sz:7});const o=p.clone().setY(Math.max(p.y,.3)+.3);

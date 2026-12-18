@@ -7,8 +7,8 @@ ads=Mr&&!P.rl&&!w.melee&&!w.util&&!P.dead?1:0;const sp=((K[KB.run]||V.run)&&!P.c
 const f=(K[KB.fwd]?1:0)-(K[KB.back]?1:0)+V.jy,s=(K[KB.right]?1:0)-(K[KB.left]?1:0)+V.jx;let dx=0,dz=0;P.moving=!!(f||s);
 if(!(G.freeze>0)&&!P.dead){const l=Math.max(1,Math.hypot(f,s));dx=(-Math.sin(yaw)*f+Math.cos(yaw)*s)/l*sp*dt;dz=(-Math.cos(yaw)*f-Math.sin(yaw)*s)/l*sp*dt;if((K[KB.jump]||V.jump)&&P.gr)P.vy=7.5}
 else P.moving=false;if(P.air)airP(dt,dx,dz);else mv(P,dx,dz,dt);
-if(G.mode=='tac'){const can=P.team==1&&!P.dead&&!(G.freeze>0)&&!(G.rdone>0)&&!G.bomb.on&&P.gr&&inSite(P.p)>=0;
-if(can){if((K[KB.act]||V.act)&&!P.moving){G.plp=(G.plp||0)+dt;$('pb').textContent='Plantando... '+Math.min(100,G.plp/3.5*100|0)+'%';if(G.plp>=3.5){plantBomb(P.p,P);P.money+=300;G.plp=0;$('pb').textContent=''}}else{G.plp=0;$('pb').textContent='Segure '+kn(KB.act)+' parado para plantar a bomba'}}else if(G.plp||$('pb').textContent){G.plp=0;$('pb').textContent=''}}
+if(G.mode=='tac'){const bo=G.bomb,can=P.team==1&&!P.dead&&!(G.freeze>0)&&!(G.rdone>0)&&!bo.on&&P.gr&&inSite(P.p)>=0,cdf=P.team==2&&!P.dead&&bo.on&&!(G.rdone>0)&&P.p.distanceTo(bo.p)<2.5;
+if(can){if((K[KB.act]||V.act)&&!P.moving){G.plp=(G.plp||0)+dt;$('pb').textContent='Plantando... '+Math.min(100,G.plp/3.5*100|0)+'%';if(G.plp>=3.5){if(ONL.on&&ONL.role=='guest')onlSend({t:'plant',p:[P.p.x,P.p.y,P.p.z]});else plantBomb(P.p,P);P.money+=300;G.plp=0;$('pb').textContent=''}}else{G.plp=0;$('pb').textContent='Segure '+kn(KB.act)+' parado para plantar a bomba'}}else if(cdf){if((K[KB.act]||V.act)&&!P.moving){G.dfp=(G.dfp||0)+dt;$('pb').textContent='Desarmando... '+Math.min(100,G.dfp/5*100|0)+'%';if(G.dfp>=5){G.dfp=0;$('pb').textContent='';if(ONL.on&&ONL.role=='guest')onlSend({t:'defuse'});else bo.dz=1}}else{G.dfp=0;$('pb').textContent='Segure '+kn(KB.act)+' parado para desarmar a bomba'}}else if(G.plp||G.dfp||$('pb').textContent){G.plp=0;G.dfp=0;$('pb').textContent=''}}
 if(P.moving&&P.gr&&!P.cr){P.sd+=dt;if(P.sd>((K[KB.run]||V.run)?.28:.42)){P.sd=0;SFX.step()}}
 if(P.rl>0){P.rl-=dt;if(P.rl<=0){const n=Math.min(mg(P.cur)-a.m,a.r);a.m+=n;a.r-=n}}
 P.cd-=dt;
