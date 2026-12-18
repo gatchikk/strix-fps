@@ -1,0 +1,6 @@
+/* Strix FPS — áudio procedural */
+/* ---------- áudio procedural ---------- */
+let AC;const ac=()=>AC||(AC=new(window.AudioContext||window.webkitAudioContext)());
+function tn(f,d,t='square',v=.15,e=.5){const a=ac(),o=a.createOscillator(),g=a.createGain(),n=a.currentTime;o.type=t;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(Math.max(30,f*e),n+d);g.gain.setValueAtTime(v*S.vol,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(a.destination);o.start(n);o.stop(n+d)}
+function ns(d,v=.3,fq=2000){const a=ac(),b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=(R()*2-1)*(1-i/c.length);const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();f.frequency.value=fq;g.gain.value=v*S.vol;s.buffer=b;s.connect(f);f.connect(g);g.connect(a.destination);s.start()}
+const SFX={shot:(w,v=1)=>{ns(.12,.4*v,w.f*8);tn(w.f,.1,'sawtooth',.2*v)},reload:()=>{tn(900,.05,'square',.1);setTimeout(()=>tn(500,.08,'square',.1),450)},hit:()=>tn(1500,.05,'sine',.2),head:()=>{tn(2200,.08,'sine',.3);tn(1100,.12,'triangle',.2)},step:()=>ns(.05,.12,400),boom:()=>{ns(.9,.8,300);tn(80,.6,'sine',.5)},zone:()=>{tn(600,.15,'square',.2);setTimeout(()=>tn(600,.15,'square',.2),250)}};
