@@ -20,7 +20,23 @@
 </div></section></div>
 <details class="help"><summary>Controles</summary><p>WASD mover · Espaço pular · Shift correr · C/Ctrl agachar · R recarregar · B compra · 1-9/scroll armas · Dir. mirar · Tab placar · E plantar bomba / abrir baú / pegar item (mude as teclas em ⚙ Configurações)<br>Controle: analógico esq. move · dir. mira · RT atira · LT mira · A pula · B agacha · X recarrega · Y plantar · LB/RB armas · ↑ compra · Start pausa<br>Celular: joystick à esquerda, arraste à direita para mirar</p></details><button id="inst" style="display:none;margin:4px auto">📲 Instalar app</button>
 <div id="ver" class="ver"></div></div></div>
-<div id="shop" class="ov"><h2>Loja de Skins</h2><p id="sc2"></p><div class="row"><button id="ob"></button><button id="bw">Caixa de arma — 500</button><button id="bk">Caixa de faca — 800</button></div><div class="row">Troca: 3 skins <select id="tr"><option value="0">Comuns</option><option value="1">Raras</option><option value="2">Épicas</option><option value="3">Lendárias</option></select> → 1 de raridade acima <button id="tb">Trocar</button></div><h3 id="rv" style="min-height:34px"></h3><div id="eq" class="row" style="max-width:780px"></div><p id="leg" style="font-size:13px"></p><p id="odds" style="font-size:12px;opacity:.7;max-width:680px"></p><button id="sb">Voltar</button></div>
+<div id="shop" class="ov"><div class="pnl">
+<header class="phd"><h2>🎁 Loja e inventário</h2><div class="wal"><span class="chip gold" id="scc"></span><span class="chip" id="sch"></span></div><button id="sb" class="xb">← Voltar</button></header>
+<p id="sc2" class="sub"></p>
+<div class="shcols"><div class="shl">
+<div class="sect">Baús e caixas</div>
+<div class="crates">
+<div class="crate c0"><i>🎁</i><b>Baú</b><small>200 a 1000 moedas</small><button id="ob" class="pri"></button></div>
+<div class="crate c1"><i>🔫</i><b>Caixa de arma</b><small>Skin para uma arma de fogo</small><button id="bw">🪙 500</button></div>
+<div class="crate c2"><i>🔪</i><b>Caixa de faca</b><small>Skin para a faca</small><button id="bk">🪙 800</button></div>
+</div>
+<div id="rvb" class="rvb"><span id="rvs" class="swb"></span><h3 id="rv"></h3></div>
+<div class="sect">Troca</div>
+<div class="trade">3 skins <select id="tr"><option value="0">Comuns</option><option value="1">Raras</option><option value="2">Épicas</option><option value="3">Lendárias</option></select> → 1 da raridade acima <button id="tb">Trocar</button></div>
+<details class="help odd"><summary>Chances e regras</summary><p id="leg"></p><p id="odds"></p></details>
+</div>
+<div class="shr"><div class="sect">Inventário <span id="ivn" class="cnt"></span></div><div id="ivw" class="ivw"></div><div id="eq" class="ivs"></div></div>
+</div></div></div>
 <div id="brsel" class="ov"><h2>Battle Royale</h2><div class="grid two"><button class="mode" id="brM" style="--c1:#3a2a14;--c2:#ffb347"><i>🌍</i><b>Mega Battle Royale</b><small>Mapa gigante · 41 jogadores (40 bots)<br>Aeroporto, minas, torres e deserto</small><span class="chips"><em>Segunda chance</em><em>Zona com perigos</em></span></button><button class="mode" id="brC" style="--c1:#14303a;--c2:#4be0d0"><i>🏝️</i><b>Battle Royale</b><small>Mapa clássico · 20 jogadores<br>Partidas mais rápidas</small></button></div><button id="brX">← Voltar</button></div>
 <div id="unm" class="ov"><div class="card accbox"><h2>Escolha seu nome</h2><p class="accp">É o nome que aparece no jogo e no ranking. De 3 a 14 letras, números ou _. Você pode trocar 1 vez por semana.</p><input id="unmi" maxlength="14" placeholder="Nome de usuário" autocomplete="off"><div id="unmm" class="accm"></div><div class="btnrow"><button id="unms" class="pri">Salvar</button><button id="unmx">Depois</button></div></div></div>
 <div id="npw" class="ov"><div class="card accbox"><h2>Nova senha</h2><p class="accp">Digite a nova senha da sua conta.</p><input id="npwi" type="password" placeholder="Nova senha (mínimo 6 caracteres)" autocomplete="new-password"><div id="npwm" class="accm"></div><div class="btnrow"><button id="npws" class="pri">Salvar nova senha</button></div></div></div>
@@ -29,7 +45,10 @@
 <div id="acc" class="ov"><div class="card accbox"><h2>Entrar na conta</h2><p class="accp">Salve moedas, baús e skins na nuvem e jogue em qualquer aparelho. Tudo é ganho jogando, sem dinheiro real.</p><input id="acce" type="email" placeholder="E-mail" autocomplete="email"><input id="accp" type="password" placeholder="Senha (mínimo 6 caracteres)" autocomplete="current-password"><div id="accm" class="accm"></div><div class="btnrow"><button id="acci" class="pri">Entrar</button><button id="accn">Criar conta</button><button id="accg">Jogar sem conta</button><button id="accf" class="lnk">Esqueci a senha</button></div></div></div>
 <div id="mm" class="ov"><h2 id="mmt"></h2><p id="mmc" style="font-size:44px"></p><p id="mmp"></p></div>
 <div id="pause" class="ov"><h2>Pausado</h2><button id="go">Continuar / Jogar</button><button class="fs">Tela cheia</button><button id="cfgp">⚙ Configurações</button><button id="quit">Sair ao menu</button></div>
-<div id="buy" class="ov"><h2>Compra / Equipamento</h2><p id="bm"></p><div id="bl" class="row"></div><button id="bc">Fechar e continuar</button></div>
+<div id="buy" class="ov"><div class="pnl bpnl">
+<header class="phd"><h2>🛒 Compra</h2><div class="wal"><span class="chip money" id="bm"></span></div><button id="bc" class="xb">Fechar ✕</button></header>
+<div class="bcols"><nav id="btabs" class="btabs"></nav><div class="bmain"><div id="bl" class="bgrid"></div><div class="sect">Seu equipamento</div><div id="binv" class="binv"></div></div></div>
+</div></div>
 <div id="score" class="ov"><div id="st"></div></div>
 <div id="end" class="ov"><h1 id="et"></h1><p id="ex"></p><button id="eb">Voltar ao menu</button></div>
 <div id="onl" class="ov"><h2>🌐 Jogar online</h2><p style="max-width:520px;opacity:.8">Sala por código, direto entre os jogadores (sem servidor). Por enquanto: Duelo 1v1.</p>

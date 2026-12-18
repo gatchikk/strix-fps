@@ -13,11 +13,11 @@ const j=await sbf('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:
 async function rpc(fn,args){const o=()=>({method:'POST',body:JSON.stringify(args||{})});let t=await sbTok();
 try{return await sbf('/rest/v1/rpc/'+fn,o(),t)}catch(e){if(e.code===401){t=await sbTok(true);return sbf('/rest/v1/rpc/'+fn,o(),t)}throw e}}
 function errTxt(e){const m=String((e&&e.message)||e);const T=[['Invalid login','E-mail ou senha incorretos'],['already registered','Esse e-mail já tem conta — use Entrar'],['not confirmed','Confirme seu e-mail antes de entrar (veja sua caixa de entrada)'],['at least 6','A senha precisa ter 6 ou mais caracteres'],['invalid format','E-mail inválido'],['valid email','E-mail inválido'],['rate limit','Muitas tentativas — espere um pouco'],['no_chest','Você não tem baús'],['no_coins','Moedas insuficientes'],['need3','Precisa de 3 skins dessa raridade não equipadas'],['not_authenticated','Sessão expirada — entre de novo'],['tag_not_owned','Você não tem essa tag'],['not_owned','Você não tem essa skin'],['bad_username','Use de 3 a 14 letras, números ou _ (sem espaços)'],['blocked_username','Esse nome não é permitido'],['username_taken','Esse nome já está em uso'],['username_cooldown','Você só pode trocar o nome 1 vez por semana'],['same password','Escolha uma senha diferente da anterior']];for(const q of T)if(m.includes(q[0]))return q[1];return m}
-let PRO={};const VER='v2026.12.16-a';
+let PRO={};const VER='v2026.12.18-a';
 const TAGS={dono:{n:'DONO',c:'#ff5a3c',t:'#fff',d:'Criador do Strix FPS.'},veterano:{n:'VETERANO',c:'#ffc233',t:'#1a1204',d:'Jogou o Strix FPS nos primeiros dias, quando o jogo ainda era pequeno.'}};
 const tagH=t=>TAGS[t]?`<span class="tg" style="background:${TAGS[t].c};color:${TAGS[t].t}">${TAGS[t].n}</span>`:'';
 const myTag=()=>(ACC.on&&PRO.tag_eq)||'';
-const setInv=p=>{INV={coins:p.coins,chests:p.chests,own:p.own||{},eq:p.eq||{}};PRO={username:p.username||'',matches:p.matches|0,wins:p.wins|0,kills:p.kills|0,tags:p.tags||[],tag_eq:p.tag_eq||''}};
+const setInv=p=>{INV={coins:p.coins,chests:p.chests,own:p.own||{},eq:p.eq||{}};PRO={username:p.username||'',matches:p.matches|0,wins:p.wins|0,kills:p.kills|0,tags:p.tags||[],tag_eq:p.tag_eq||''};shopBadge()};
 const guestInv=()=>{INV={coins:0,chests:2,own:{},eq:{}};try{const j=JSON.parse(localStorage.getItem('arenafps_v1'));if(j&&j.own)INV=j}catch(e){}};
 function accUI(){$('accs').innerHTML=ACC.on?'☁ '+tagH(PRO.tag_eq)+esc(PRO.username||ACC.email):'👤 Convidado';$('tgb').style.display=ACC.on?'':'none';$('accb').textContent=ACC.on?'Sair':'Entrar';$('unb').style.display=ACC.on?'':'none';
 $('accst').textContent=ACC.on?'Partidas '+PRO.matches+' · Vitórias '+PRO.wins+' · Abates '+PRO.kills:'';
@@ -35,14 +35,14 @@ $('accb').onclick=()=>{if(ACC.on)accOut();else $('acc').classList.add('on')};
 $('acci').onclick=()=>accAuth(0);$('accn').onclick=()=>accAuth(1);
 $('accg').onclick=()=>{try{localStorage.setItem('arenafps_guest','1')}catch(e){}$('acc').classList.remove('on')};
 $('accp').onkeydown=e=>{if(e.key=='Enter')accAuth(0)};
-const sShow=(t,c)=>{$('rv').style.color=c;$('rv').textContent=t};
+const sShow=(t,c)=>{$('rvb').classList.remove('hit');$('rvs').style.background='none';$('rv').style.color=c;$('rv').textContent=t};
 async function sEquip(w,i){const old=INV.eq[w];INV.eq[w]=i;shop();try{setInv(await rpc('equip_skin',{p_w:+w,p_si:i}))}catch(e){INV.eq[w]=old;sShow(errTxt(e),'#f66')}shop()}
 async function sOpen(){if(INV.chests<1||busy)return;busy=1;shop();let r;try{r=await rpc('open_chest')}catch(e){busy=0;sShow(errTxt(e),'#f66');shop();return}
-spin(()=>{setInv(r.profile);sShow('Baú: +'+r.coins+' moedas','#ffd24a')})}
+spin(()=>{setInv(r.profile);sShow('Baú: +'+r.coins+' moedas','#ffd24a');rvSet('radial-gradient(circle at 40% 35%,#fff3b0,#ffc400 55%,#a87400)','#ffc400')})}
 async function sCrate(k){const pr=k?800:500;if(INV.coins<pr||busy)return;busy=1;shop();let r;try{r=await rpc('buy_crate',{p_kind:k})}catch(e){busy=0;sShow(errTxt(e),'#f66');shop();return}
-spin(()=>{setInv(r.profile);sShow(W[r.w].n+' | '+SKN[r.si].n+' ('+RN[r.ri]+')'+(r.dup?' — repetida, +'+DUP[r.ri]+' moedas':' — equipada!'),RCOL[r.ri])})}
+spin(()=>{setInv(r.profile);sShow(W[r.w].n+' | '+SKN[r.si].n+' ('+RN[r.ri]+')'+(r.dup?' — repetida, +'+DUP[r.ri]+' moedas':' — equipada!'),RCOL[r.ri]);rvSet(skC(SKN[r.si]),RCOL[r.ri])})}
 async function sTrade(){if(busy)return;const rr=+$('tr').value;busy=1;shop();let r;try{r=await rpc('trade_skins',{p_r:rr})}catch(e){busy=0;sShow(errTxt(e),'#f66');shop();return}
-spin(()=>{setInv(r.profile);sShow(W[r.w].n+' | '+SKN[r.si].n+' ('+RN[r.ri]+')'+(r.dup?' — repetida, +'+DUP[r.ri]+' moedas':' — adicionada!'),RCOL[r.ri])})}
+spin(()=>{setInv(r.profile);sShow(W[r.w].n+' | '+SKN[r.si].n+' ('+RN[r.ri]+')'+(r.dup?' — repetida, +'+DUP[r.ri]+' moedas':' — adicionada!'),RCOL[r.ri]);rvSet(skC(SKN[r.si]),RCOL[r.ri])})}
 async function sReport(mode,won,x,kills){try{const r=await rpc('report_match',{p_mode:mode,p_won:won,p_kills:kills|0});setInv(r.profile);accUI();$('ex').textContent=x+(r.granted>0?' · +'+r.granted+' baú(s) ganho(s) — abra na Loja':r.why=='cooldown'?' · sem baú: espere 90 s entre uma partida e outra':' · limite de baús por hora atingido')}
 catch(e){$('ex').textContent=x+' · não deu para salvar o resultado ('+errTxt(e)+')'}}
 /* ---------- nome de usuário, senha, ranking ---------- */

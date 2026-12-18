@@ -83,13 +83,21 @@ if(m!='tac'&&m!='duel')$('pause').classList.add('on')}
 function endGame(t,x){if(G.over)return;G.over=1;unlockPtr();$('buy').classList.remove('on');$('score').classList.remove('on');const cb=ONL.on?0:(/^VIT/.test(t)?2:1);if(ACC.on&&cb)sReport(G.mode,cb==2,x,P.k|0);else{INV.chests+=cb;save()}$('et').textContent=t;$('ex').textContent=x+(cb?(ACC.on?' · enviando resultado...':' · +'+cb+' baú(s) ganho(s) — abra na Loja'):' · partidas em sala não dão baús nem moedas');$('eb').textContent=ONL.room?'Voltar à sala':'Voltar ao menu';$('end').classList.add('on')}
 function toMenu(){if(ONL.room)leaveRoom();unlockPtr();G=null;['pause','buy','end','mm','score'].forEach(i=>$(i).classList.remove('on'));$('hud').style.display='none';$('menu').classList.add('on');demo()}
 const CATS=[['pistol','Pistolas'],['smg','SMGs'],['ar','Fuzis'],['lmg','LMGs'],['sniper','Snipers'],['shotgun','Escopetas'],['util','Utilitários'],['up','Melhorias']];
-function openBuy(){G.buyOpen=1;unlockPtr();const pay=G.mode!='train';$('bm').textContent=pay?'Dinheiro: $'+P.money:'Equipamento livre';const l=$('bl');l.innerHTML='';G.bt=G.bt||'ar';
-const tabs=document.createElement('div');tabs.className='row';tabs.style.width='100%';(G.mode=='train'?[...CATS.slice(0,-1),['myth','⭐ Míticas'],CATS[CATS.length-1]]:CATS).forEach(([k,n])=>{const b=document.createElement('button');b.textContent=n;if(G.bt==k)b.style.borderColor='#ffb347';b.onclick=()=>{G.bt=k;openBuy()};tabs.appendChild(b)});l.appendChild(tabs);
+const WRC=['#8a94a8','#6fdc6f','#4aa3ff','#c77dff','#ffc400','#ff2a2a'],CIC={pistol:'🔫',smg:'💨',ar:'🎯',lmg:'🔥',sniper:'🔭',shotgun:'💥',util:'🧰',up:'⚙',myth:'⭐'};
+function bCard(o){const b=document.createElement('button');b.className='wc'+(o.has?' own':'')+(o.cant?' cant':'');if(o.rc)b.style.setProperty('--rc',o.rc);
+b.innerHTML='<span class="wi"></span><span class="wt"><b></b><em></em></span>'+(o.bars||'')+(o.sub?'<small></small>':'')+(o.tag?'<span class="wtag"></span>':'');
+b.querySelector('.wi').textContent=o.ic;b.querySelector('b').textContent=o.n;b.querySelector('em').textContent=o.pr;if(o.sub)b.querySelector('small').textContent=o.sub;if(o.tag)b.querySelector('.wtag').textContent=o.tag;b.disabled=!!o.dis;b.onclick=o.fn;return b}
+const sbar=(n,v)=>'<span class="sb"><i>'+n+'</i><span><span style="width:'+Math.max(4,Math.min(100,v*100))+'%"></span></span></span>';
+function openBuy(){G.buyOpen=1;unlockPtr();const pay=G.mode!='train';$('bm').textContent=pay?'$ '+P.money:'Equipamento livre';$('bm').classList.toggle('free',!pay);const l=$('bl');l.innerHTML='';G.bt=G.bt||'ar';
+const tabs=$('btabs');tabs.innerHTML='';(G.mode=='train'?[...CATS.slice(0,-1),['myth','Míticas'],CATS[CATS.length-1]]:CATS).forEach(([k,n])=>{const b=document.createElement('button');b.innerHTML='<i>'+CIC[k]+'</i><span></span>';b.querySelector('span').textContent=n;if(G.bt==k)b.className='on';b.onclick=()=>{G.bt=k;openBuy()};tabs.appendChild(b)});
 if(G.bt=='up')upMenu(l,pay);else{
-W.forEach((w,i)=>{if(!i||(G.bt=='myth'?w.rar!==5:(w.noBuy||w.cat!=G.bt))||(ONL.on&&w.util))return;const pr=pay?w.price:0,b=document.createElement('button'),has=P.o[i];
-b.innerHTML=w.n+' — $'+pr+(w.util?(has?' ('+P.am[i].m+'/'+w.max+')':''):has?' ✔':'')+(w.util?'':'<br><small>dano '+w.dmg+(w.pel?'×'+w.pel:'')+' · '+Math.round(60/w.rate)+' tiros/min · pente '+w.mag+'</small>');
-b.disabled=w.util?(pr>P.money||(has&&P.am[i].m>=w.max)):(!has&&pr>P.money);
-b.onclick=()=>{if(w.util){P.money-=pr;give(i)}else if(has){sel(i)}else{P.money-=pr;give(i)}openBuy()};l.appendChild(b)});
-if(G.bt=='util'){const a=document.createElement('button'),pr=pay?650:0;a.textContent='Colete $'+pr;a.disabled=pr>P.money;a.onclick=()=>{P.money-=pr;P.armor=100;if(ONL.on&&ONL.role=='guest')onlSend({t:'armor'});openBuy()};l.appendChild(a)}}
+W.forEach((w,i)=>{if(!i||(G.bt=='myth'?w.rar!==5:(w.noBuy||w.cat!=G.bt))||(ONL.on&&w.util))return;const pr=pay?w.price:0,has=P.o[i];
+const dis=w.util?(pr>P.money||(has&&P.am[i].m>=w.max)):(!has&&pr>P.money);
+const rpm=Math.round(60/w.rate),bars=w.util?'':sbar('Dano',(w.dmg*(w.pel||1))/140)+sbar('Cadência',rpm/1400)+sbar('Pente',w.mag/100);
+l.appendChild(bCard({ic:w.ic,n:w.n,pr:pr?'$'+pr:'Grátis',rc:WRC[typeof rar=='function'?rar(i):(w.rar|0)],has:has&&!w.util,cant:!has&&pr>P.money,dis,bars,
+sub:w.util?(has?'Você tem '+P.am[i].m+'/'+w.max:'Até '+w.max):(w.dmg+(w.pel?'×'+w.pel:'')+' dano · '+rpm+'/min · pente '+w.mag),tag:w.util?'':has?(P.cur==i?'✔ Em mãos':'Equipar'):'',
+fn:()=>{if(w.util){P.money-=pr;give(i)}else if(has){sel(i)}else{P.money-=pr;give(i)}openBuy()}}))});
+if(G.bt=='util'){const pr=pay?650:0;l.appendChild(bCard({ic:'🦺',n:'Colete',pr:pr?'$'+pr:'Grátis',sub:'Armadura '+(P.armor|0)+'/100',has:P.armor>=100,cant:pr>P.money,dis:pr>P.money,fn:()=>{P.money-=pr;P.armor=100;if(ONL.on&&ONL.role=='guest')onlSend({t:'armor'});openBuy()}}))}}
+const iv=$('binv');iv.innerHTML='';owned().forEach(i=>{const w=W[i],c=document.createElement('span');c.className='bi'+(P.cur==i?' on':'');c.textContent=(/^[A-Z]/.test(w.ic)?'':w.ic+' ')+w.n+(w.util||w.cons?' ×'+P.am[i].m:'');iv.appendChild(c)});if(P.armor>0){const c=document.createElement('span');c.className='bi';c.textContent='🦺 Colete '+(P.armor|0);iv.appendChild(c)}
 $('buy').classList.add('on')}
 function closeBuy(){G.buyOpen=0;$('buy').classList.remove('on');lockPtr()}
