@@ -8,21 +8,33 @@ const SKN=[{n:'Padrão',c:0x3a4250,r:0},{n:'Carbono',c:0x1c1c22,r:0},{n:'Areia',
 {n:'Chama Eterna',c:0xff3300,r:4,an:'fire'},{n:'Sangue Real',c:0xa00018,r:4},{n:'Abismo',c:0x1a0030,r:4},{n:'Aurora',c:0x33ffaa,r:4,an:'aur'}];
 const RN=['Comum','Raro','Épico','Lendário','Mítico'],RCOL=['#bbb','#4aa3ff','#c77dff','#ffc400','#ff2a2a'],ODDS=[.57,.28,.1,.04,.01],DUP=[60,120,200,350,600];
 const ACC={on:0,email:''};let INV={coins:0,chests:2,own:{},eq:{}},busy=0;try{const j=JSON.parse(localStorage.getItem('arenafps_v1'));if(j&&j.own)INV=j}catch(e){}
-const save=()=>{if(ACC.on)return;try{localStorage.setItem('arenafps_v1',JSON.stringify(INV))}catch(e){}},owns=(w,s)=>s==0||(INV.own[w]||[]).includes(s);
-function shop(){$('sc2').textContent='Moedas: '+INV.coins+' · Baús: '+INV.chests+(ACC.on?' · ☁ '+(PRO.username||ACC.email):' · Convidado (salvo só neste aparelho)');$('ob').textContent='Abrir baú ('+INV.chests+')';$('ob').disabled=INV.chests<1||busy;$('bw').disabled=INV.coins<500||busy;$('bk').disabled=INV.coins<800||busy;
-const e=$('eq');e.innerHTML='';for(const w of [0,...GUNS]){const d=document.createElement('div');d.style.cssText='width:100%;text-align:left';const t=document.createElement('div');t.textContent=W[w].n;t.style.cssText='font-size:13px;opacity:.8;margin:4px 0 2px';d.appendChild(t);const row=document.createElement('div');row.className='row';row.style.justifyContent='flex-start';
-SKN.forEach((k,i)=>{if(!owns(w,i))return;const b=document.createElement('button'),on=(INV.eq[w]||0)==i;b.textContent=(on?'✔ ':'')+k.n;b.style.cssText='padding:4px 10px;font-size:13px;border:2px solid '+RCOL[k.r]+';color:'+RCOL[k.r]+';background:'+(on?'#2a3550':'#111')+';border-radius:6px';b.title=RN[k.r];b.onclick=()=>{if(ACC.on)sEquip(w,i);else{INV.eq[w]=i;save();shop()}};row.appendChild(b)});d.appendChild(row);e.appendChild(d)}
+const save=()=>{shopBadge();if(ACC.on)return;try{localStorage.setItem('arenafps_v1',JSON.stringify(INV))}catch(e){}},owns=(w,s)=>s==0||(INV.own[w]||[]).includes(s);
+const hx=c=>'#'+c.toString(16).padStart(6,'0'),skC=k=>k.an=='rb'?'conic-gradient(red,#ff0,lime,cyan,blue,#f0f,red)':k.an=='fire'?'radial-gradient(circle at 40% 35%,#ffd24a,#ff3300 60%,#600)':k.an=='aur'?'linear-gradient(135deg,#33ffaa,#3c8cff,#b05cff)':hx(k.c);
+let IVW=0;
+const rvSet=(bg,c)=>{$('rvs').style.background=bg;$('rvb').style.setProperty('--rc',c);$('rvb').classList.add('hit')};
+function shopBadge(){const b=$('shopb');if(b)b.innerHTML='🎁 Loja<span class="lb"> / Baús</span>'+(INV.chests>0?' <span class="bdg">'+INV.chests+'</span>':'')}
+function shop(){shopBadge();$('scc').textContent='🪙 '+INV.coins;$('sch').textContent='🎁 '+INV.chests+(INV.chests==1?' baú':' baús');
+$('sc2').textContent=ACC.on?'☁ Conta: '+(PRO.username||ACC.email):'Convidado: salvo só neste aparelho';
+$('ob').textContent=INV.chests>0?'Abrir ('+INV.chests+')':'Sem baús';$('ob').disabled=INV.chests<1||busy;$('bw').disabled=INV.coins<500||busy;$('bk').disabled=INV.coins<800||busy;$('tb').disabled=!!busy;
+const ws=[0,...GUNS];if(!ws.includes(IVW))IVW=0;let tot=0;const v=$('ivw');v.innerHTML='';
+const cnt=w=>SKN.filter((k,i)=>owns(w,i)).length;ws.slice().sort((a,b)=>cnt(b)-cnt(a)).forEach(w=>{const n=cnt(w),eq=SKN[INV.eq[w]||0],b=document.createElement('button');tot+=n-1;b.className='ivb'+(w==IVW?' on':'');b.style.setProperty('--rc',RCOL[eq.r]);
+b.innerHTML='<span class="sw" style="background:'+skC(eq)+'"></span><b></b><small>'+n+(n==1?' skin':' skins')+'</small>';b.querySelector('b').textContent=W[w].n;b.onclick=()=>{IVW=w;shop()};v.appendChild(b)});
+$('ivn').textContent=tot+' skins ganhas';
+const e=$('eq');e.innerHTML='';const hd=document.createElement('div');hd.className='ivh';hd.textContent='Skins de '+W[IVW].n+' · toque para equipar';e.appendChild(hd);
+SKN.map((k,i)=>[k,i]).filter(([k,i])=>owns(IVW,i)).sort((x,y)=>y[0].r-x[0].r).forEach(([k,i])=>{const b=document.createElement('button'),on=(INV.eq[IVW]||0)==i;b.className='skt r'+k.r+(on?' on':'');b.style.setProperty('--rc',RCOL[k.r]);
+b.innerHTML='<span class="sw" style="background:'+skC(k)+'"></span><b></b><small>'+(on?'✔ Equipada':RN[k.r])+'</small>';b.querySelector('b').textContent=k.n;b.disabled=!!busy;b.onclick=()=>{if(on)return;if(ACC.on)sEquip(IVW,i);else{INV.eq[IVW]=i;save();shop()}};e.appendChild(b)});
 $('leg').innerHTML='Raridades: '+RN.map((n,i)=>'<span style="color:'+RCOL[i]+'">'+n+'</span>').join(' · ');
 $('odds').textContent='Moedas só vêm de abrir baús, e baús só vêm de jogar partidas (1 por partida, 2 se vencer). Não existe compra com dinheiro real. Chances das caixas: Comum 57%, Raro 28%, Épico 10%, Lendário 4%, Mítico 1%. Skin repetida devolve moedas. Troca: 3 skins não equipadas da mesma raridade viram 1 da raridade acima. Troca entre jogadores reais exigiria um servidor.'}
-function spin(fin){busy=1;shop();let n=0;const iv=setInterval(()=>{$('rv').style.color='#fff';$('rv').textContent=SKN[1+R()*(SKN.length-1)|0].n+'...';if(++n>12){clearInterval(iv);busy=0;fin();save();shop()}},90)}
+function spin(fin){busy=1;shop();let n=0;const rb=$('rvb');rb.className='rvb go';const iv=setInterval(()=>{const k=SKN[1+R()*(SKN.length-1)|0];$('rv').style.color=RCOL[k.r];$('rv').textContent=k.n+'...';$('rvs').style.background=skC(k);rb.style.setProperty('--rc',RCOL[k.r]);if(++n>12){clearInterval(iv);busy=0;rb.className='rvb';fin();save();shop()}},90)}
 function trade(){if(busy)return;if(ACC.on)return sTrade();const r=+$('tr').value,l=[];for(const w in INV.own)INV.own[w].forEach(si=>{if(SKN[si].r==r&&(INV.eq[w]||0)!=si)l.push([w,si])});
-if(l.length<3){$('rv').style.color='#f66';$('rv').textContent='Precisa de 3 skins '+RN[r]+' não equipadas (você tem '+l.length+').';return}
+if(l.length<3){$('rvb').className='rvb';$('rvs').style.background='none';$('rv').style.color='#f66';$('rv').textContent='Precisa de 3 skins '+RN[r]+' não equipadas (você tem '+l.length+').';return}
 l.sort(()=>R()-.5);l.slice(0,3).forEach(([w,si])=>{const a=INV.own[w];a.splice(a.indexOf(si),1)});
 const pool=SKN.map((q,i)=>i).filter(i=>i&&SKN[i].r==r+1),si=pool[R()*pool.length|0],wi=[0,...GUNS][R()*(GUNS.length+1)|0];
-spin(()=>{let t=W[wi].n+' | '+SKN[si].n+' ('+RN[r+1]+')';if(owns(wi,si)){INV.coins+=DUP[r+1];t+=' — repetida, +'+DUP[r+1]+' moedas'}else{(INV.own[wi]=INV.own[wi]||[]).push(si);t+=' — adicionada!'}$('rv').style.color=RCOL[r+1];$('rv').textContent=t})}
-function openChest(){if(INV.chests<1||busy)return;if(ACC.on)return sOpen();INV.chests--;const r=R(),c=r<.7?200+(R()*100|0):r<.95?400+(R()*200|0):1000;spin(()=>{INV.coins+=c;$('rv').style.color='#ffd24a';$('rv').textContent='Baú: +'+c+' moedas'})}
+spin(()=>{let t=W[wi].n+' | '+SKN[si].n+' ('+RN[r+1]+')';if(owns(wi,si)){INV.coins+=DUP[r+1];t+=' — repetida, +'+DUP[r+1]+' moedas'}else{(INV.own[wi]=INV.own[wi]||[]).push(si);t+=' — adicionada!'}$('rv').style.color=RCOL[r+1];$('rv').textContent=t;rvSet(skC(SKN[si]),RCOL[r+1])})}
+function openChest(){if(INV.chests<1||busy)return;if(ACC.on)return sOpen();INV.chests--;const r=R(),c=r<.7?200+(R()*100|0):r<.95?400+(R()*200|0):1000;spin(()=>{INV.coins+=c;$('rv').style.color='#ffd24a';$('rv').textContent='Baú: +'+c+' moedas';rvSet('radial-gradient(circle at 40% 35%,#fff3b0,#ffc400 55%,#a87400)','#ffc400')})}
 function crate(k){const pr=k?800:500;if(INV.coins<pr||busy)return;if(ACC.on)return sCrate(k);INV.coins-=pr;let x=R(),ri=4,a=0;for(let i=0;i<5;i++){a+=ODDS[i];if(x<a){ri=i;break}}
 const pool=SKN.map((q,i)=>i).filter(i=>i&&SKN[i].r==ri),si=pool[R()*pool.length|0],wi=k?0:GUNS[R()*GUNS.length|0];
-spin(()=>{let t=W[wi].n+' | '+SKN[si].n+' ('+RN[ri]+')';if(owns(wi,si)){INV.coins+=DUP[ri];t+=' — repetida, +'+DUP[ri]+' moedas'}else{(INV.own[wi]=INV.own[wi]||[]).push(si);INV.eq[wi]=si;t+=' — equipada!'}$('rv').style.color=RCOL[ri];$('rv').textContent=t})}
+spin(()=>{let t=W[wi].n+' | '+SKN[si].n+' ('+RN[ri]+')';if(owns(wi,si)){INV.coins+=DUP[ri];t+=' — repetida, +'+DUP[ri]+' moedas'}else{(INV.own[wi]=INV.own[wi]||[]).push(si);INV.eq[wi]=si;t+=' — equipada!'}$('rv').style.color=RCOL[ri];$('rv').textContent=t;rvSet(skC(SKN[si]),RCOL[ri])})}
 $('shopb').onclick=()=>{$('menu').classList.remove('on');$('shop').classList.add('on');shop()};$('sb').onclick=()=>{$('shop').classList.remove('on');$('menu').classList.add('on')};
 $('tb').onclick=trade;$('ob').onclick=openChest;$('bw').onclick=()=>crate(0);$('bk').onclick=()=>crate(1);
+shopBadge();
