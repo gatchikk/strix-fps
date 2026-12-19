@@ -42,7 +42,7 @@ case 'roster':ONL.mode=m.mode||'duel';ONL.pl=m.pl||null;ONL.mi=m.mi|0;ONL.names=
 case 'start':ONL.mode=m.mode||'duel';if(ONL.mode=='tac'){ONL.me=m.you;ONL.rs=m.rs}else{ONL.me='g';ONL.target=m.target;ONL.rname=ONL.vname||m.host}startMatch();onlSend({t:'ready'});break;
 case 'tnew':if(ONL.on&&G)gNewRound(m);break;
 case 'rend':if(ONL.on&&G&&!G.over){G.bomb.on=0;tacEnd(m.w,m.why||'')}break;
-case 'bomb':if(ONL.on&&G&&G.bomb){if(m.k=='plant'&&!G.bomb.on)plantBomb(new V3(...m.p),ent(m.by));else if(m.k=='boom'&&G.bomb.on){SFX.boom();boomFX(G.bomb.p,26);G.bomb.on=0}}break;
+case 'bomb':if(ONL.on&&G&&G.bomb){if(m.k=='plant'&&!G.bomb.on)plantBomb(new V3(...m.p),ent(m.by));else if(m.k=='boom'&&G.bomb.on){SFX.boom('bomb');boomFX(G.bomb.p,26);G.bomb.on=0}}break;
 case 'round':if(ONL.on)applyRound(m);break;
 case 'ev':if(ONL.on&&m.k=='kill'){const e=ent(m.b);if(e&&!e.dead)kill(e,ent(m.a),!!m.hd)}break;
 case 'hp':if(ONL.on){if(m.hp<P.hp){$('dm').style.opacity=.7;setTimeout(()=>$('dm').style.opacity=0,200);vib(30)}P.hp=m.hp;P.armor=m.ar}break;
