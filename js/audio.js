@@ -1,6 +1,15 @@
 /* Strix FPS — áudio procedural */
 /* ---------- áudio procedural ---------- */
-let AC;const ac=()=>AC||(AC=new(window.AudioContext||window.webkitAudioContext)());
+let AC;const ac=()=>AC||(AC=new(window.AudioContext||window.webkitAudioContext)(),sndDec(),AC);
+/* ---------- sons gravados (sfx/, pacote de Mattis Flettner "mattflat", CC BY-ND 3.0: arquivos sem edição, só convertidos p/ mp3) ---------- */
+const SNDF={pis:'shot_7',hp:'shot_6',smg:'shot_3',ar:'shot_4',lmg:'shot_6',sg:'shot_8',snp:'shot_5',gren:'explosion_4',bomb:'explosion_15',strike:'explosion_13',hit:'hit_5',head:'hit_4'},SND={},SNDR={};
+for(const k in SNDF)SNDR[k]=fetch('sfx/'+SNDF[k]+'.mp3').then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
+function sndDec(){for(const k in SNDR)SNDR[k].then(b=>b&&new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).then(buf=>{if(!buf)return;const c=buf.getChannelData(0);let p=0,i=0;for(;i<c.length;i++)if(Math.abs(c[i])>p)p=Math.abs(c[i]);i=0;while(i<c.length&&Math.abs(c[i])<p*.02)i++;SND[k]={b:buf,o:Math.max(0,i/buf.sampleRate-.004)}}).catch(()=>{})}
+/* toca um som gravado: v volume, d duração máx. (s, com fade), r velocidade/tom. Retorna 0 se ainda não carregou (aí usa o procedural) */
+function smp(k,v=1,d=0,r=1){const s=SND[k];if(!s||!AC)return 0;const a=AC,src=a.createBufferSource(),g=a.createGain(),n=a.currentTime,vv=v*S.vol;src.buffer=s.b;src.playbackRate.value=r;g.gain.setValueAtTime(vv,n);src.connect(g);g.connect(a.destination);if(d){g.gain.setValueAtTime(vv,n+d*.6);g.gain.linearRampToValueAtTime(0,n+d);src.start(n,s.o,(d+.05)*r)}else src.start(n,s.o);return 1}
+function shotKey(w){const c=w.cat;return c=='pistol'?(w.rate>=.4?'hp':'pis'):c=='smg'?'smg':c=='lmg'?'lmg':c=='shotgun'?'sg':c=='sniper'?'snp':'ar'}
 function tn(f,d,t='square',v=.15,e=.5){const a=ac(),o=a.createOscillator(),g=a.createGain(),n=a.currentTime;o.type=t;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(Math.max(30,f*e),n+d);g.gain.setValueAtTime(v*S.vol,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(a.destination);o.start(n);o.stop(n+d)}
 function ns(d,v=.3,fq=2000){const a=ac(),b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=(R()*2-1)*(1-i/c.length);const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();f.frequency.value=fq;g.gain.value=v*S.vol;s.buffer=b;s.connect(f);f.connect(g);g.connect(a.destination);s.start()}
-const SFX={shot:(w,v=1)=>{ns(.12,.4*v,w.f*8);tn(w.f,.1,'sawtooth',.2*v)},reload:()=>{tn(900,.05,'square',.1);setTimeout(()=>tn(500,.08,'square',.1),450)},hit:()=>tn(1500,.05,'sine',.2),head:()=>{tn(2200,.08,'sine',.3);tn(1100,.12,'triangle',.2)},step:()=>ns(.05,.12,400),boom:()=>{ns(.9,.8,300);tn(80,.6,'sine',.5)},zone:()=>{tn(600,.15,'square',.2);setTimeout(()=>tn(600,.15,'square',.2),250)}};
+const SFX={shot:(w,v=1)=>{if(smp(shotKey(w),.55*v,w.auto?.45:w.cat=='sniper'?1.4:.9,Math.pow((w.f||250)/250,.12)*(.97+R()*.06)))return;ns(.12,.4*v,w.f*8);tn(w.f,.1,'sawtooth',.2*v)},reload:()=>{tn(900,.05,'square',.1);setTimeout(()=>tn(500,.08,'square',.1),450)},hit:()=>{tn(1500,.05,'sine',.2);smp('hit',.3)},head:()=>{tn(2200,.08,'sine',.3);tn(1100,.12,'triangle',.2);smp('head',.35)},step:()=>ns(.05,.12,400),
+/* k: 'gren' granada, 'bomb' C4, 'strike' raio da zona do BR; sem k = som antigo */
+boom:(k,v=1)=>{if(k&&smp(k,.8*v))return;ns(.9,.8*v,300);tn(80,.6,'sine',.5*v)},zone:()=>{tn(600,.15,'square',.2);setTimeout(()=>tn(600,.15,'square',.2),250)}};

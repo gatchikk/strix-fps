@@ -11,7 +11,7 @@ function tacTick(dt){if(ONL.on){if(ONL.role=='guest'){tacGTick(dt);return}tacNet
 if(G.rdone>0){G.rdone-=dt;if(G.rdone<=0&&!G.over)newRound();return}
 const bo=G.bomb,al=t=>[P,...Bots].filter(e=>e.team==t&&!e.dead).length;let w=0,why='';
 if(bo.on){bo.t-=dt;bo.bt-=dt;if(bo.bt<=0){bo.bt=Math.max(.12,bo.t/35);tn(1300,.05,'square',.15);bo.l.visible=!bo.l.visible}
-if(bo.t<=0){if(ONL.on)onlSend({t:'bomb',k:'boom'});SFX.boom();boomFX(bo.p,26);const e=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),new THREE.MeshBasicMaterial({color:0xff7a22,transparent:true,opacity:.8}));e.position.copy(bo.p);sc.add(e);FX.push({m:e,t:.9});
+if(bo.t<=0){if(ONL.on)onlSend({t:'bomb',k:'boom'});SFX.boom('bomb');boomFX(bo.p,26);const e=new THREE.Mesh(new THREE.SphereGeometry(1,16,12),new THREE.MeshBasicMaterial({color:0xff7a22,transparent:true,opacity:.8}));e.position.copy(bo.p);sc.add(e);FX.push({m:e,t:.9});
 for(const x of [P,...Bots])if(!x.dead&&Math.hypot(x.p.x-bo.p.x,x.p.z-bo.p.z)<14){x.hp=0;kill(x,null,0)}w=1;why=' (bomba explodiu)';bo.on=0}
 else if(bo.dz||Bots.some(b=>!b.dead&&b.team==2&&b.df>=5)){w=2;why=' (bomba desarmada)';bo.on=0}else if(!al(2))w=1}
 else{G.t-=dt;if(!al(1))w=2;else if(!al(2))w=1;else if(G.t<=0)w=2}
@@ -48,7 +48,7 @@ if(tg.length&&R()<.5){const e=tg[R()*tg.length|0];sx=e.p.x+(R()-.5)*3;sz=e.p.z+(
 const m=new THREE.Mesh(new THREE.CircleGeometry(3,18),new THREE.MeshBasicMaterial({color:0xffff66,transparent:true,opacity:.6,side:THREE.DoubleSide,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(sx,.14,sz);sc.add(m);h.ks.push({x:sx,z:sz,t:.8,m})}
 for(let k=h.ks.length-1;k>=0;k--){const s=h.ks[k];s.t-=dt;if(s.t<=0){tracer(new V3(s.x,45,s.z),new V3(s.x,0,s.z),0xffffaa);tracer(new V3(s.x+.3,45,s.z),new V3(s.x+.3,0,s.z),0xffffff);
 for(const e of [P,...Bots]){if(e.dead||e.air||e.gl)continue;if(Math.hypot(e.p.x-s.x,e.p.z-s.z)<3.2)dmg(e,45,null,0)}
-sc.remove(s.m);s.m.geometry.dispose();h.ks.splice(k,1);if(Math.hypot(P.p.x-s.x,P.p.z-s.z)<40)SFX.boom()}}}}
+sc.remove(s.m);s.m.geometry.dispose();h.ks.splice(k,1);{const dd=Math.hypot(P.p.x-s.x,P.p.z-s.z);if(dd<40)SFX.boom('strike',1-dd/50)}}}}}
 if(h.t>h.warn+h.life){sc.remove(h.d);sc.remove(h.cy);h.ks.forEach(q=>sc.remove(q.m));G.hz.splice(i,1)}}}
 function hzHint(){if(!G.hz||!G.hz.length||P.gl)return'';let o='';for(const h of G.hz){const d=Math.hypot(P.p.x-h.x,P.p.z-h.z),T=HZT[h.ty];if(h.t<h.warn){if(!o)o='<br>⚠ '+T.n+' em '+Math.ceil(h.warn-h.t)+'s · '+(d|0)+'m'}else if(d<h.r)return'<br>'+T.ic+' DENTRO: '+T.n+'!'}return o}
 /* ---------- segunda chance (Mega BR) ---------- */
