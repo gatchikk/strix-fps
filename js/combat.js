@@ -37,7 +37,7 @@ let t1=s*am,t2=-s*am,k1=kb*Math.max(0,-cs),k2=kb*Math.max(0,cs),dr=-Math.abs(cs)
 if(cr){t1-=.9;t2-=.9;k1+=1.8;k2+=1.8;dr=-.21;ln=.3}if(air){t1=-.95;t2=-.3;k1=1.4;k2=.7;dr=0;ln=.12}
 const L=(o,p,v)=>o[p]+=(v-o[p])*k;L(r.l1.rotation,'x',t1);L(r.l2.rotation,'x',t2);L(r.l1.kn.rotation,'x',k1);L(r.l2.kn.rotation,'x',k2);L(r.bd.position,'y',dr);L(r.pl.rotation,'x',ln);
 let ax,ay=0,az=0,bx2,by2,tw=0;if(mel){ax=air?-1.6:-.75+s*.3*mv;ay=-.1;bx2=air?-2:-s*.7*mv;by2=.1}else{ax=-1.3+(run?Math.sin(r.ph*2)*.06:0);ay=-.12;bx2=-1.2;by2=.55}
-const mt=(G&&G.time||0)-(e.mt==null?-9:e.mt);if(mel&&mt>=0&&mt<.35){const u=mt/.35,f=(a,b,t)=>a+(b-a)*t*t*(3-2*t);if(u<.28){const t=u/.28;ax=f(ax,-2.6,t);az=f(0,.6,t);tw=f(0,.35,t)}else if(u<.62){const t=(u-.28)/.34;ax=f(-2.6,-.35,t);az=f(.6,-.55,t);tw=f(.35,-.4,t)}else{const t=(u-.62)/.38;ax=f(-.35,ax,t);az=f(-.55,0,t);tw=f(-.4,0,t)}r.ra.rotation.set(ax,ay,az)}else{L(r.ra.rotation,'x',ax);L(r.ra.rotation,'y',ay);L(r.ra.rotation,'z',az)}
+const mt=(G&&G.time||0)-(e.mt==null?-9:e.mt);let rz=0,lz=0;if(mel&&mt>=0&&mt<.35){const u=mt/.35,f=(a,b,t)=>a+(b-a)*t*t*(3-2*t);if(u<.3){const t=u/.3;ax=f(ax,-1.05,t);rz=f(0,-.2,t);tw=f(0,.3,t)}else if(u<.5){const t=(u-.3)/.2;ax=f(-1.05,-1.62,t);rz=f(-.2,.3,t);tw=f(.3,-.3,t);lz=f(0,.15,t)}else{const t=(u-.5)/.5;ax=f(-1.62,ax,t);rz=f(.3,0,t);tw=f(-.3,0,t);lz=f(.15,0,t)}r.ra.rotation.set(ax,ay,0);r.ra.position.z=rz;r.pl.rotation.x+=lz}else{L(r.ra.rotation,'x',ax);L(r.ra.rotation,'y',ay);L(r.ra.rotation,'z',az);L(r.ra.position,'z',0)}
 L(r.la.rotation,'x',bx2);L(r.la.rotation,'y',by2);L(r.pl.rotation,'y',tw)}
 function animAll(dt){if(!G)return;for(const b of Bots)hAnim(b,dt);if(G.gb)hAnim(G.gb,dt)}
 function swing(e){e.mt=G.time||0;if(ONL.on)onlSend(ONL.mode=='tac'?{t:'sw',id:eid(e)}:{t:'sw'})}
