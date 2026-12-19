@@ -21,7 +21,7 @@ b.st2-=dt;if(b.st2<=0){b.sd=R()<.5?1:-1;b.st2=.5+R();b.cr=R()<.25&&!low?1:0}
 if(b.hp<35){mx=-nx;mz=-nz;sp=4.2;b.cr=0}else{const f=d>25?.8:d<8?-.6:0;mx=-nz*b.sd+nx*f;mz=nx*b.sd+nz*f}
 if(zf){let tx=0,tz=0;const q=bldOf(b.p);if(q){const t=exitT(b,q);tx=t[0];tz=t[1]}const ddx=tx-b.p.x,ddz=tz-b.p.z,dc=Math.hypot(ddx,ddz)||1;mx=ddx/dc;mz=ddz/dc;sp=4.4;b.cr=0}
 b.react-=dt;
-if(b.react<=0&&b.cd<=0&&b.rl<=0&&d<(big?(W[b.w].price>0?38:22):60)){b.cd=w.rate*(1.5+R())/Math.min(sk,1.3);b.ammo--;const err=Math.max(.012,.1-b.aimT*.02)/sk,o=new V3(b.p.x,b.p.y+1.6,b.p.z),tg=new V3(t.p.x,t.p.y+1.3,t.p.z);
+if(b.react<=0&&b.cd<=0&&b.rl<=0&&d<(big?(W[b.w].price>0?38:22):60)){b.cd=w.rate*(1.5+R())/Math.min(sk,1.3);b.ammo--;if(w.melee)swing(b);const err=Math.max(.012,.1-b.aimT*.02)/sk,o=new V3(b.p.x,b.p.y+1.6,b.p.z),tg=new V3(t.p.x,t.p.y+1.3,t.p.z);
 for(let i=0;i<(w.pel||1);i++){const dir=tg.clone().sub(o).normalize();dir.x+=(R()-.5)*2*err;dir.y+=(R()-.5)*2*err;dir.z+=(R()-.5)*2*err;dir.normalize();
 bullet(o,dir,w.dmg*(big?.55:.7),b,o,0);if(ONL.on)(b.dl=b.dl||[]).push([dir.x,dir.y,dir.z])}if(ONL.on&&b.dl){onlSend({t:'shot',id:b.nid,o:[o.x,o.y,o.z],m:[o.x,o.y,o.z],d:b.dl,w:b.w,r:0});b.dl=null}
 b.aimT+=.4;const dp=b.p.distanceTo(P.p);if(dp<50)SFX.shot(w,.35*(1-dp/50))}}
@@ -40,4 +40,4 @@ b.bz=bz;if(bz){mx=0;mz=0}}
 if(hzv){const ax=b.p.x-hzv.x,az=b.p.z-hzv.z,al=Math.hypot(ax,az)||1;mx=ax/al;mz=az/al;sp=4.8;b.cr=0;b.bz=0}
 b.sc+=dt;if(b.sc>.5){const dw=b.wp?b.p.distanceTo(b.wp):0;if(!b.bz&&(b.p.distanceTo(b.last)<.3||(!b.tg&&b.lw-dw<.35))){b.stk++;b.sd*=-1;if(b.gr)b.vy=7}else b.stk=0;b.last.copy(b.p);b.lw=dw;b.sc=0}
 const L2=Math.hypot(mx,mz);if(L2){mx/=L2;mz/=L2;b.stT-=dt;if(b.stT<=0){b.stT=.15;b.sv=steer(b,mx,mz)}const k=sp*dt*(b.cr?.55:1);mv(b,b.sv[0]*k,b.sv[1]*k,dt)}else mv(b,0,0,dt);
-{const gm=b.mesh,mv2=Math.min(1,gm.position.distanceTo(b.p)/Math.max(dt,.001)/4.5);gm.ph=(gm.ph||0)+dt*(2+mv2*9);if(gm.l1){const sw=Math.sin(gm.ph)*.75*mv2;gm.l1.rotation.x=sw;gm.l2.rotation.x=-sw}}b.mesh.position.copy(b.p);b.mesh.rotation.y=b.yaw;b.mesh.scale.y=b.cr?.8:1}
+b.mesh.position.copy(b.p);b.mesh.rotation.y=b.yaw}
