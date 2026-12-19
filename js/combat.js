@@ -20,7 +20,7 @@ g.l1=hip(-.14);g.l2=hip(.14);
 pt(g,.58,.1,.34,0,.62,0,0x1c2030);pt(g,.56,.72,.32,0,1.0,0,c);pt(g,.34,.3,.05,0,1.1,.18,cl);pt(g,.36,.44,.14,0,1.02,-.23,cd);
 pt(g,.14,.08,.14,0,1.41,0,sk);pt(g,.36,.36,.36,0,1.6,0,sk);pt(g,.3,.09,.05,0,1.63,.19,0x1b2433);pt(g,.42,.13,.42,0,1.83,0,c);pt(g,.42,.2,.1,0,1.7,-.21,c);
 arm(.37,-1.3,-.12);arm(-.37,-1.2,.55);
-pt(g,.1,.14,.5,.2,1.1,.5,0x20242c);pt(g,.05,.05,.34,.2,1.13,.88,0x111418);pt(g,.07,.2,.09,.2,.96,.46,0x111418);
+const gn=new THREE.Group(),kn=new THREE.Group();g.add(gn);g.add(kn);kn.visible=false;g.gun=gn;g.knf=kn;pt(gn,.1,.14,.5,.2,1.1,.5,0x20242c);pt(gn,.05,.05,.34,.2,1.13,.88,0x111418);pt(gn,.07,.2,.09,.2,.96,.46,0x111418);pt(kn,.06,.1,.2,.2,1.0,.42,0x20242c);pt(kn,.03,.07,.36,.2,1.02,.7,0xc8ccd4);
 if(!S.fx){const sh=new THREE.Mesh(new THREE.CircleGeometry(.5,12),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.25,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=.03;g.add(sh)}
 g.position.set(x,0,z);sc.add(g);
 Bots.push({p:new V3(x,0,z),vy:0,r:.4,hp:100,armor:0,sh:0,kit:0,shd:0,oc:0,use:0,team,name,k:0,d:0,mesh:g,w,ammo:W[w].mag,rl:0,cd:0,tt:0,react:0,aimT:0,sd:1,st2:0,cr:0,yaw:0,tg:null,wp:null,last:new V3(x,0,z),sc:0,stk:0,seen:0,heal:0,vis:1,stT:0,lw:1e9,sv:[0,0]})}

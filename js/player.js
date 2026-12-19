@@ -14,7 +14,7 @@ if(P.rl>0){P.rl-=dt;if(P.rl<=0){const n=Math.min(mg(P.cur)-a.m,a.r);a.m+=n;a.r-=
 P.cd-=dt;
 if(w.cons){const full=w.cons=='h'?P.hp>=100:P.sh>=100;if(Mf&&!P.dead&&!P.air&&!full&&!(G.freeze>0)){P.use=(P.use||0)+dt;$('pb').textContent='Usando '+w.n+'... '+Math.min(100,P.use*100|0)+'%';if(P.use>=1){P.use=0;if(w.cons=='h')P.hp=Math.min(100,P.hp+50);else P.sh=Math.min(100,P.sh+50);tn(700,.15,'sine',.2);a.m--;if(a.m<=0){P.o[P.cur]=0;fallback()}$('pb').textContent=''}}else{if(P.use)$('pb').textContent='';P.use=0}}
 if(Mf&&!w.cons&&!P.dead&&!P.air&&!(G.freeze>0)&&P.cd<=0&&P.rl<=0&&(w.auto||Mp)){
-if(w.melee){P.cd=w.rate;P.kick=1;SFX.step();const h=shoot(cam.position,fwd(),2.6,P);if(h.e)dmg(h.e,w.dmg,P,0)}
+if(w.melee){P.cd=w.rate;P.kick=1;SFX.step();const h=shoot(cam.position,fwd(),2.6,P);if(h.e){if(ONL.on&&ONL.role=='guest'){const ti=eid(h.e);if(ti)onlSend({t:'mel',id:ONL.me,tg:ti})}else dmg(h.e,w.dmg,P,0)}}
 else if(w.util){P.cd=1;a.m--;throwUtil(w.util);if(a.m<=0){P.o[P.cur]=0;fallback()}}
 else if(a.m<=0){P.cd=.3;tn(200,.05,'square',.1);reload()}
 else{a.m--;P.cd=w.rate;const spr=sprd(w),up=P.up[P.cur]||{};
