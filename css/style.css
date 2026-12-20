@@ -155,3 +155,8 @@ input:focus,select:focus{outline:2px solid #ffb34799}
 #kn{left:50%;top:31%;transform:translate(-50%,-50%) scale(.85);text-align:center;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}#kn.on{opacity:1;transform:translate(-50%,-50%) scale(1)}#kn b{display:block;font-size:30px;letter-spacing:3px;color:#fff;text-shadow:0 0 14px rgba(255,90,60,.8),0 2px 3px #000}#kn.gold b{color:#ffd24a;text-shadow:0 0 16px rgba(255,170,40,.9),0 2px 3px #000}#kn small{display:block;font-size:14px;opacity:.9;text-shadow:0 1px 2px #000}
 #spec{left:50%;bottom:16%;transform:translateX(-50%);display:none;padding:6px 14px;border-radius:8px;background:rgba(10,14,22,.65);border:1px solid rgba(255,255,255,.15);font-size:15px;white-space:nowrap}
 @media (max-height:480px){#kn b{font-size:22px}#kn small{font-size:11px}#spec{font-size:12px;bottom:24%}}
+.sav{width:min(600px,92vw);padding:10px 12px;border-radius:12px;background:rgba(75,224,138,.08);border:1px solid rgba(75,224,138,.45);display:flex;flex-direction:column;gap:8px;font-size:14px}.sav .erow button{padding:7px 14px}
+@media (max-height:480px){.sav{font-size:11px;padding:6px 8px;gap:5px}}
+#acc{z-index:7}
+#savb{background:linear-gradient(180deg,#3fcf7c,#20965a)!important;border-color:#6fe8a2!important}
+@media (max-height:480px){.sav .erow button{padding:4px 10px;font-size:12px}}
