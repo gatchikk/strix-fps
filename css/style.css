@@ -35,6 +35,7 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none}.ov{touch-action:p
 #bcr{width:calc(52*var(--u));height:calc(52*var(--u));right:calc(90*var(--u));bottom:calc(22*var(--u));font-size:calc(20*var(--u))}
 #ba{width:calc(58*var(--u));height:calc(58*var(--u));right:calc(128*var(--u));bottom:calc(120*var(--u));font-size:calc(22*var(--u))}
 #br{width:calc(50*var(--u));height:calc(50*var(--u));right:calc(160*var(--u));bottom:calc(62*var(--u));font-size:calc(20*var(--u))}
+#bi{width:calc(40*var(--u));height:calc(40*var(--u));right:calc(200*var(--u));bottom:calc(130*var(--u));font-size:calc(16*var(--u))}
 #be{width:calc(52*var(--u));height:calc(52*var(--u));right:calc(222*var(--u));bottom:calc(62*var(--u));font-size:calc(20*var(--u))}
 #bp,#bs,#by{width:calc(40*var(--u));height:calc(40*var(--u));top:calc(10*var(--u));font-size:calc(16*var(--u))}#bp{right:calc(14*var(--u))}#bs{right:calc(62*var(--u))}#by{right:calc(110*var(--u))}
 #wb{position:absolute;top:calc(54*var(--u));left:50%;transform:translateX(-50%);display:flex;gap:calc(4*var(--u))}

@@ -31,7 +31,7 @@ const tbn=(id,down,up)=>{const el=$(id);el.addEventListener('pointerdown',e=>{e.
 tbn('bj',el=>{T.jump=1;el.classList.add('on2')},el=>{T.jump=0;el.classList.remove('on2')});
 tbn('bcr',el=>{if(S.tcr){T.crT^=1;el.classList.toggle('on2',!!T.crT)}else{T.crT=1;el.classList.add('on2')}},el=>{if(!S.tcr){T.crT=0;el.classList.remove('on2')}});
 tbn('ba',el=>{if(S.tads){T.aimT^=1;el.classList.toggle('on2',!!T.aimT)}else{T.aim=1;el.classList.add('on2')}},el=>{if(!S.tads){T.aim=0;el.classList.remove('on2')}});
-tbn('br',()=>{if(locked)reload()});tbn('be',el=>{T.act=1;el.classList.add('on2')},el=>{T.act=0;el.classList.remove('on2')});
+tbn('br',()=>{if(locked)reload()});tbn('bi',()=>{if(locked)inspect()});tbn('be',el=>{T.act=1;el.classList.add('on2')},el=>{T.act=0;el.classList.remove('on2')});
 $('score').addEventListener('pointerdown',()=>{if(TOUCH)$('score').classList.remove('on')});tbn('bch',()=>{const c=$('chi');c.style.display='block';c.focus()});tbn('bp',()=>pauseT());tbn('bs',()=>{$('score').classList.toggle('on')});tbn('by',()=>tryBuy());
 const resetTouch=()=>{T.crT=T.aimT=0;$('bcr').classList.remove('on2');$('ba').classList.remove('on2')};
 const GB=[];
