@@ -1,7 +1,7 @@
 /* Strix FPS - service worker.
    Arquivos do próprio jogo: tenta a internet primeiro (assim a atualização chega sozinha)
    e, se estiver sem internet, usa a cópia guardada. Conta/servidor (Supabase) nunca é guardado. */
-const V = 'strix-v8';
+const V = 'strix-v9';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'three.min.js', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png',
   'css/style.css', 'js/base.js', 'js/audio.js', 'js/render.js', 'js/physics.js', 'js/combat.js', 'js/br.js', 'js/bots.js', 'js/player.js', 'js/modes.js', 'js/hud.js', 'js/shop.js', 'js/account.js', 'js/prog.js', 'js/settings.js', 'js/bomb.js', 'js/touch.js', 'js/online.js', 'js/main.js', 'js/pwa.js',
   'sfx/shot_3.mp3', 'sfx/shot_4.mp3', 'sfx/shot_5.mp3', 'sfx/shot_6.mp3', 'sfx/shot_7.mp3', 'sfx/shot_8.mp3', 'sfx/explosion_4.mp3', 'sfx/explosion_13.mp3', 'sfx/explosion_15.mp3', 'sfx/hit_4.mp3', 'sfx/hit_5.mp3'];
