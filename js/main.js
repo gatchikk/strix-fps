@@ -22,7 +22,7 @@ addEventListener('mousedown',e=>{if(!cap)return;e.preventDefault();e.stopPropaga
 addEventListener('keydown',e=>{const tg=e.target;if(tg&&tg.tagName=='INPUT'){if(tg.id=='chi'){if(e.code=='Enter'){const v=tg.value.trim();tg.value='';tg.style.display='none';tg.blur();if(v)sendChat(v)}else if(e.code=='Escape'){tg.value='';tg.style.display='none';tg.blur()}}else if(tg.id=='li'&&e.code=='Enter')$('ls').click();return}
 if(e.code=='Enter'&&G&&ONL.on&&!G.over){$('chi').style.display='block';$('chi').focus();return}
 K[e.code]=1;if(!G)return;if(e.code==KB.score){e.preventDefault();$('score').classList.add('on')}
-if(e.code==KB.reload)reload();for(let i=1;i<=9;i++)if(e.code==KB['s'+i])selS(i);
+if(e.code==KB.reload)reload();if(e.code==KB.insp&&!e.repeat)inspect();for(let i=1;i<=9;i++)if(e.code==KB['s'+i])selS(i);
 if(e.code==KB.buy)tryBuy()});
 addEventListener('keyup',e=>{K[e.code]=0;if(e.code==KB.score)$('score').classList.remove('on')});
 applyCfg();demo();requestAnimationFrame(loop);try{const qs=new URLSearchParams(location.search).get('sala');if(qs){showOnl();$('oc').value=qs.toUpperCase().slice(0,5);joinRoom(qs)}}catch(e){}
