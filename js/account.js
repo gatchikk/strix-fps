@@ -13,13 +13,13 @@ const j=await sbf('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:
 async function rpc(fn,args){const o=()=>({method:'POST',body:JSON.stringify(args||{})});let t=await sbTok();
 try{return await sbf('/rest/v1/rpc/'+fn,o(),t)}catch(e){if(e.code===401){t=await sbTok(true);return sbf('/rest/v1/rpc/'+fn,o(),t)}throw e}}
 function errTxt(e){const m=String((e&&e.message)||e);const T=[['Invalid login','E-mail ou senha incorretos'],['already registered','Esse e-mail já tem conta — use Entrar'],['not confirmed','Confirme seu e-mail antes de entrar (veja sua caixa de entrada)'],['at least 6','A senha precisa ter 6 ou mais caracteres'],['invalid format','E-mail inválido'],['valid email','E-mail inválido'],['rate limit','Muitas tentativas — espere um pouco'],['no_chest','Você não tem baús'],['no_coins','Moedas insuficientes'],['need3','Precisa de 3 skins dessa raridade não equipadas'],['not_authenticated','Sessão expirada — entre de novo'],['tag_not_owned','Você não tem essa tag'],['not_owned','Você não tem essa skin'],['bad_username','Use de 3 a 14 letras, números ou _ (sem espaços)'],['blocked_username','Esse nome não é permitido'],['username_taken','Esse nome já está em uso'],['username_cooldown','Você só pode trocar o nome 1 vez por semana'],['same password','Escolha uma senha diferente da anterior']];for(const q of T)if(m.includes(q[0]))return q[1];return m}
-let PRO={};const VER='v2026.12.20-a';
+let PRO={};const VER='v2026.12.20-b';
 const TAGS={dono:{n:'DONO',c:'#ff5a3c',t:'#fff',d:'Criador do Strix FPS.'},veterano:{n:'VETERANO',c:'#ffc233',t:'#1a1204',d:'Jogou o Strix FPS nos primeiros dias, quando o jogo ainda era pequeno.'}};
 const tagH=t=>TAGS[t]?`<span class="tg" style="background:${TAGS[t].c};color:${TAGS[t].t}">${TAGS[t].n}</span>`:'';
 const myTag=()=>(ACC.on&&PRO.tag_eq)||'';
 const setInv=p=>{INV={coins:p.coins,chests:p.chests,own:p.own||{},eq:p.eq||{}};PRO={username:p.username||'',matches:p.matches|0,wins:p.wins|0,kills:p.kills|0,tags:p.tags||[],tag_eq:p.tag_eq||''};shopBadge()};
 const guestInv=()=>{INV={coins:0,chests:2,own:{},eq:{}};try{const j=JSON.parse(localStorage.getItem('arenafps_v1'));if(j&&j.own)INV=j}catch(e){}};
-function accUI(){$('accs').innerHTML=ACC.on?'☁ '+tagH(PRO.tag_eq)+esc(PRO.username||ACC.email):'👤 Convidado';$('tgb').style.display=ACC.on?'':'none';$('accb').textContent=ACC.on?'Sair':'Entrar';$('unb').style.display=ACC.on?'':'none';
+function accUI(){if(typeof pgUI=='function')pgUI();$('accs').innerHTML=ACC.on?'☁ '+tagH(PRO.tag_eq)+esc(PRO.username||ACC.email):'👤 Convidado';$('tgb').style.display=ACC.on?'':'none';$('accb').textContent=ACC.on?'Sair':'Entrar';$('unb').style.display=ACC.on?'':'none';
 $('accst').textContent=ACC.on?'Partidas '+PRO.matches+' · Vitórias '+PRO.wins+' · Abates '+PRO.kills:'';
 if(ACC.on&&PRO.username){$('nick').value=PRO.username;$('nick').readOnly=true}else $('nick').readOnly=false}
 async function accLoad(){const p=await rpc('get_profile');ACC.on=1;ACC.email=SES.email;setInv(p);accUI();if(!PRO.username)openUnm()}
