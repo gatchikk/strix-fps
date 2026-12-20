@@ -2,11 +2,11 @@
 /* ---------- feedback ---------- */
 function msg(t,ms=2500){$('msg').textContent=t;clearTimeout(msg.i);msg.i=setTimeout(()=>$('msg').textContent='',ms)}
 function kfd(a,b,h){const d=document.createElement('div');d.innerHTML=`<span style="color:${a===P?BC[S.body]:'#fff'}">${a?tagH(a.tag)+esc(a.name):'Zona'}</span> ${h?'🎯':'➜'} ${tagH(b.tag)}${esc(b.name)}`;$('kf').prepend(d);setTimeout(()=>d.remove(),5000)}
-function hm(h){const e=$('hmk');e.style.opacity=1;e.style.color=h?'#f33':'#fff';setTimeout(()=>e.style.opacity=0,130);h?SFX.head():SFX.hit()}
+function hm(h){if(G&&G.st&&!W[P.cur].melee&&!W[P.cur].util)G.st.hi++;const e=$('hmk');e.style.opacity=1;e.style.color=h?'#f33':'#fff';setTimeout(()=>e.style.opacity=0,130);h?SFX.head():SFX.hit()}
 function dmg(e,n,by,head){if(e.dead||G.over||(ONL.on&&ONL.role=='guest'))return;if(by&&by!==e&&by.team&&by.team==e.team)return;if(head)n*=2.5;
-if(e.sh>0){const a=Math.min(e.sh,n);e.sh-=a;n-=a}if(e.armor>0&&n>0){const a=Math.min(e.armor,n*.5);e.armor-=a;n-=a*.5}e.hp-=n;if(by===P&&!e.isP)hm(head);if(ONL.on&&ONL.role=='host'){if(e.rem)sendTo(e.conn,{t:'hp',hp:Math.max(0,e.hp),ar:e.armor});if(by&&by.rem&&by!==e)sendTo(by.conn,{t:'hit',h:head?1:0})}
+if(e.sh>0){const a=Math.min(e.sh,n);e.sh-=a;n-=a}if(e.armor>0&&n>0){const a=Math.min(e.armor,n*.5);e.armor-=a;n-=a*.5}if(by===P&&!e.isP&&G.st)G.st.dm+=Math.max(0,Math.min(n,e.hp));e.hp-=n;if(by===P&&!e.isP)hm(head);if(ONL.on&&ONL.role=='host'){if(e.rem)sendTo(e.conn,{t:'hp',hp:Math.max(0,e.hp),ar:e.armor});if(by&&by.rem&&by!==e)sendTo(by.conn,{t:'hit',h:head?1:0})}
 if(e.isP){vib(30);$('dm').style.opacity=.7;setTimeout(()=>$('dm').style.opacity=0,200)}if(e.hp<=0)kill(e,by,head)}
-function kill(e,by,h){if(e.gl){gulagKill(e,by);return}if(ONL.on){if(ONL.role=='host')onlSend({t:'ev',k:'kill',a:eid(by),b:eid(e),hd:h?1:0});if(e===P)ONL.iDied=1;else ONL.rDied=1}e.dead=1;e.d++;if(by&&by!==e)by.k++;kfd(by,e,h);if(e.mesh){e.mesh.visible=false;if(!e.isP)deathFX(e)}if(G.mode=='br')dropDeath(e);
+function kill(e,by,h){if(e.gl){gulagKill(e,by);return}if(ONL.on){if(ONL.role=='host')onlSend({t:'ev',k:'kill',a:eid(by),b:eid(e),hd:h?1:0});if(e===P)ONL.iDied=1;else ONL.rDied=1}e.dead=1;e.d++;if(by&&by!==e)by.k++;if(by===P&&e!==P&&G.st){const s=G.st;s.kw[P.cur]=(s.kw[P.cur]||0)+1;if(h)s.hk++;s.far=Math.max(s.far,P.p.distanceTo(e.p))}kfd(by,e,h);if(e.mesh){e.mesh.visible=false;if(!e.isP)deathFX(e)}if(G.mode=='br')dropDeath(e);
 if(by===P&&(G.mode=='tac'||G.mode=='duel'))P.money=Math.min(16000,P.money+(G.mode=='duel'?1500:300));if(e.isP&&G.mode=='duel')P.money+=1000;
 if(e.isP){SFX.boom();msg('Você foi eliminado'+(by?' por '+esc(by.name):''),4000);if(G.mode=='train')setTimeout(()=>{P.dead=0;P.hp=100},1500)}
 if(e.isT)setTimeout(()=>{if(G&&!G.over){e.dead=0;e.hp=60;e.mesh.visible=true}},1500);
