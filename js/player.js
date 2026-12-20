@@ -22,7 +22,7 @@ const o=cam.position.clone(),mz=cam.localToWorld(new V3(.2,-.15,-1)),dl=[];
 for(let i=0;i<(w.pel||1);i++){const d=fwd();d.add(new V3(R()-.5,R()-.5,R()-.5).multiplyScalar(2*spr)).normalize();if(ONL.on)dl.push([d.x,d.y,d.z]);bullet(o,d,w.dmg,P,mz,up.r?(w.bn||1):0)}if(ONL.on)onlShot(o,mz,dl,P.cur,up.r?(w.bn||1):0);
 pitch+=w.rec;P.rc+=w.rec;yaw+=(R()-.5)*w.rec*.9;P.kick=1;P.mf=.05;if(G.st)G.st.sh+=(w.pel||1);SFX.shot(w);vib(8)}}
 Mp=0;const dr=Math.min(P.rc,dt*.12);pitch-=dr;P.rc-=dr;
-pitch=Math.max(-1.5,Math.min(1.5,pitch));cam.position.set(P.p.x,P.p.y+P.eye,P.p.z);cam.rotation.set(pitch,yaw,0,'YXZ');cam.updateMatrixWorld();if(G.mode=='br'&&sc.fog){sc.fog.near=P.air?250:40;sc.fog.far=P.air?1100:260}
+pitch=Math.max(-1.5,Math.min(1.5,pitch));cam.position.set(P.p.x,P.p.y+P.eye,P.p.z);cam.rotation.set(pitch,yaw,0,'YXZ');specTick(dt);cam.updateMatrixWorld();if(G.mode=='br'&&sc.fog){sc.fog.near=P.air?250:40;sc.fog.far=P.air?1100:260}
 {const u=P.up[P.cur],on=!!(u&&u.l&&!P.dead&&!P.air&&w.mvs!=null),bn=u&&u.r?(w.bn||1):0;LZ.l.visible=LZ.d.visible=on;LZ.l2.visible=false;
 if(on){const pts=rpath(cam.localToWorld(new V3(.2,-.15,-.9)),fwd(),bn);LZ.l.geometry.dispose();LZ.l.geometry=new THREE.BufferGeometry().setFromPoints(pts.slice(0,2));LZ.d.position.copy(pts[pts.length-1]);
 if(pts.length>2){LZ.l2.visible=true;LZ.l2.geometry.dispose();LZ.l2.geometry=new THREE.BufferGeometry().setFromPoints(pts.slice(1))}}}
