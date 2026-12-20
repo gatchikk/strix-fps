@@ -114,7 +114,8 @@ if(Items.length>150||(G.time|0)%5==0&&Items.some(x=>x.dead))Items=Items.filter(x
 function startDrop(){const a=R()*6.283,dx=Math.cos(a),dz=Math.sin(a),lat=(R()-.5)*120,L=M+40,T=2*L/32;const pl=G.plane={x:-dx*L-dz*lat,z:-dz*L+dx*lat,dx,dz,y:320,t:0,T,done:0};
 const g=new THREE.Group(),m=new THREE.MeshLambertMaterial({color:0xd8dde6});[[24,3.5,4,0,0,0],[4,.6,26,2,0,0],[6,2,10,-10,0,0],[3,5,.6,-11,3,0]].forEach(q=>{const o=new THREE.Mesh(new THREE.BoxGeometry(q[0],q[1],q[2]),m);o.position.set(q[3],q[4],q[5]);g.add(o)});g.rotation.y=-Math.atan2(dz,dx);g.position.set(pl.x,320,pl.z);sc.add(g);pl.m=g;
 P.air='plane';P.ghost=1;yaw=Math.atan2(-dx,-dz);pitch=-.25;P.p.set(pl.x,316,pl.z);Bots.forEach(b=>{b.air='plane';b.ghost=1;b.jt=1+R()*(T-3);b.mesh.visible=false})}
-function pickLand(b){const l=Chests.filter(c=>!c.open&&!c.nb&&Math.hypot(c.p.x-b.p.x,c.p.z-b.p.z)<130).sort((a,c)=>Math.hypot(a.p.x-b.p.x,a.p.z-b.p.z)-Math.hypot(c.p.x-b.p.x,c.p.z-b.p.z)).slice(0,8),best=l.length?l[R()*l.length|0]:null;return best?new V3(best.p.x+(R()-.5)*8,0,best.p.z+(R()-.5)*8):rp()}
+/* pouso: prefere baús onde ainda não tem bot indo, para espalhar os bots pelo mapa */
+function pickLand(b){const rad=S.brv=='classic'?140:200,crowd=c=>Bots.filter(o=>o!==b&&o.land&&Math.hypot(o.land.x-c.p.x,o.land.z-c.p.z)<30).length;let l=Chests.filter(c=>!c.open&&!c.nb&&Math.hypot(c.p.x-b.p.x,c.p.z-b.p.z)<rad);if(l.length){const mn=Math.min(...l.map(crowd));l=l.filter(c=>crowd(c)==mn)}const best=l.length?l[R()*l.length|0]:null;return best?new V3(best.p.x+(R()-.5)*8,0,best.p.z+(R()-.5)*8):rp()}
 function planeTick(dt){const pl=G.plane;if(!pl||pl.done)return;pl.t+=dt;pl.x+=pl.dx*32*dt;pl.z+=pl.dz*32*dt;pl.m.position.set(pl.x,pl.y,pl.z);const end=pl.t>=pl.T;
 for(const b of Bots)if(b.air=='plane'&&(end||pl.t>=b.jt)){b.air='fall';b.p.set(pl.x+(R()-.5)*8,pl.y-4,pl.z+(R()-.5)*8);b.vy=0;b.mesh.visible=true;b.land=pickLand(b)}
 if(end){if(P.air=='plane')jumpOut();pl.done=1;sc.remove(pl.m)}}

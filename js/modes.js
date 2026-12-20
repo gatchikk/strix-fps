@@ -19,7 +19,13 @@ if(w){if(ONL.on)onlSend({t:'rend',w,why});tacEnd(w,why)}}
 function tacEnd(w,why){const had=P.up.some(u=>u&&(u.l||u.r||u.m)),me=w==P.team;if(!me)loseUp();G.score[w]++;G.rdone=3.5;P.money=Math.min(16000,P.money+(me?3000:1900));msg((w==1?'Atacantes':'Defensores')+' vencem a rodada!'+why+(!me&&had?' · suas melhorias foram perdidas':''),3000);
 if(G.score[w]>=3)endGame(me?'VITÓRIA!':'DERROTA','Placar final '+G.score[1]+' x '+G.score[2]+' · Abates: '+P.k)}
 const ZSM=[{r:150,w:40,sh:35},{r:100,w:30,sh:28},{r:62,w:25,sh:24},{r:32,w:20,sh:20},{r:8,w:10,sh:15}],ZSC=[{r:100,w:35,sh:30},{r:65,w:30,sh:25},{r:38,w:25,sh:22},{r:18,w:20,sh:20},{r:5,w:10,sh:15}];let ZS=ZSM;
-function brTick(dt){const z=G.z;z.t+=dt;planeTick(dt);const st=ZS[z.s];
+/* ritmo do BR */
+const brAlive=()=>[P,...Bots].filter(e=>!e.dead&&!e.gl).length;
+/* bot contra bot: dano menor, mais ainda no começo, para a partida não esvaziar no 1º minuto */
+const brBB=()=>G.z?[.35,.45,.6,.75,.85][G.z.s]:.6;
+/* alcance de visão: no começo (antes da 1ª zona fechar) os bots só brigam de perto; contra o jogador vale o normal */
+const brSee=e=>e.isP||!G.z?1:[.5,.75,1,1,1][G.z.s];
+function brTick(dt){const z=G.z;z.t+=dt*(brAlive()<=4&&z.s<ZS.length-1?2.5:1);planeTick(dt);const st=ZS[z.s];
 if(z.t<st.w){if(!z.al&&z.t>st.w-5){z.al=1;SFX.zone();msg('A zona vai fechar!')}}
 else if(z.t<st.w+st.sh)z.r=z.r0+(st.r-z.r0)*((z.t-st.w)/st.sh);else{z.r=st.r;z.r0=st.r;z.s=Math.min(ZS.length-1,z.s+1);z.t=0;z.al=0}
 G.ring.scale.set(z.r/105,1,z.r/105);const all=[P,...Bots];
