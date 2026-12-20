@@ -64,7 +64,7 @@ function buildGulag(){const n0=Cs.length,w=0x4a5068,c=0x6a4a3a,fl=new THREE.Mesh
 box(GX,GZ-21,44,1,9,w);box(GX,GZ+21,44,1,9,w);box(GX-21,GZ,1,44,9,w);box(GX+21,GZ,1,44,9,w);
 box(GX,GZ,2.5,8,3,c);box(GX-8,GZ-6,4,2,2.4,c);box(GX+8,GZ+6,4,2,2.4,c);box(GX-8,GZ+8,2,4,2.4,c);box(GX+8,GZ-8,2,4,2.4,c);G.gn=Cs.length-n0}
 function startGulag(){G.gUsed=1;mkBot('Guardião',0,GX,GZ-15,22);const gb=Bots.pop();
-G.st={o:P.o,am:P.am,up:P.up,cur:P.cur,armor:P.armor,sh:P.sh};
+G.gsv={o:P.o,am:P.am,up:P.up,cur:P.cur,armor:P.armor,sh:P.sh};
 P.o=baseO();P.am=W.map(w=>({m:w.mag||0,r:w.res||0}));P.up=[];P.armor=0;P.sh=0;give(22);
 P.dead=0;P.hp=100;P.gl=1;P.air=0;P.ghost=0;P.vy=0;P.rl=0;P.use=0;P.p.set(GX,0,GZ+15);yaw=0;pitch=0;
 gb.gl=1;gb.hp=100;gb.ammo=W[22].mag;gb.p.set(GX,0,GZ-15);gb.mesh.position.copy(gb.p);G.gb=gb;G.g={fr:3,lim:60};G.freeze=3;G.dd=0;G.gres=null;msg('⚔ SEGUNDA CHANCE — derrote o Guardião em 60s!',3000)}
@@ -74,7 +74,7 @@ if(g.fr>0){g.fr-=dt;G.freeze=Math.max(0,g.fr);P.hp=100;b.hp=100;if(g.fr<=0){G.fr
 else{G.freeze=0;if(!G.gres){botAI(b,dt);g.lim-=dt;if(g.lim<=0)G.gres=P.hp>=b.hp?'win':'lose'}}
 if(G.gres)gulagEnd(G.gres=='win')}
 function gulagEnd(win){const b=G.gb;sc.remove(b.mesh);G.gb=null;G.gres=null;P.gl=0;G.freeze=0;
-if(win){const s=G.st;P.o=s.o;P.am=s.am;P.up=s.up;P.armor=s.armor;P.sh=s.sh;P.cur=s.cur;if(!P.o[P.cur])fallback();P.hp=100;P.dead=0;P.rl=0;P.use=0;G.dd=0;
+if(win){const s=G.gsv;P.o=s.o;P.am=s.am;P.up=s.up;P.armor=s.armor;P.sh=s.sh;P.cur=s.cur;if(!P.o[P.cur])fallback();P.hp=100;P.dead=0;P.rl=0;P.use=0;G.dd=0;
 const zr=Math.max(20,Math.min(G.z.r,ZS[G.z.s].r)-15);let x=0,y=0;for(let i=0;i<30;i++){const a=R()*6.283,d=Math.sqrt(R())*zr;x=Math.cos(a)*d;y=Math.sin(a)*d;if(!Cs.some(c=>x>c.a-2&&x<c.b+2&&y>c.c-2&&y<c.d+2)&&!hzIn(x,y,6))break}
 P.p.set(x,230,y);P.vy=0;P.air='fall';P.ghost=1;yaw=R()*6.28;pitch=-.6;msg('Segunda chance vencida! Mergulhe de volta à partida',3500)}
 else{P.dead=1;P.hp=0;G.dd=1.2;msg('Você perdeu a segunda chance',2500)}}
