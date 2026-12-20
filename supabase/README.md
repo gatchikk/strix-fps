@@ -98,3 +98,17 @@ Todas com RLS ligado e sem policies; só as funções (SECURITY DEFINER) mexem n
 ## Como testar o rascunho
 
 O `schema.sql` foi rodado num PostgreSQL 16 local com um esboço do esquema `auth` (`auth.users`, `auth.uid()`), e cada RPC foi chamada com os casos de sucesso e de erro acima. Não foi testado num projeto Supabase de verdade.
+
+## XP, nível e missões (`progresso.sql`)
+
+Arquivo separado e **já testado** num Postgres local (com `auth.users`/`auth.uid()` simulados). Só cria coisa nova: a tabela `progress` e as funções abaixo. Para aplicar: Supabase > SQL Editor > New query > colar `progresso.sql` > Run. Pode rodar de novo sem problema.
+
+| RPC | Argumentos | Retorno |
+|---|---|---|
+| `get_progress` | — | `{xp, lvl, day, ms:[{id,n,p,done}], streak, last}` (sorteia as 3 missões do dia se o dia mudou, horário de Brasília) |
+| `report_progress` | `p_mode` (`tac`/`br`/`duel`), `p_won`, `p_place` (colocação no BR, 0 nos outros), `p_stats` `{k,hk,dm,nf,c:{ar,smg,pistol,sniper,shotgun}}` | `{granted, why, gain, r:[[texto,xp]], up, fin, prog}`; `why='cooldown'` se a última partida foi há menos de 60 s |
+
+- Recompensas: cada nível ganho = +1 baú; cada missão = +150 XP e +150 moedas (gravados em `profiles.chests`/`coins`).
+- Os números vêm do cliente, mas o servidor limita: no máximo 60 abates por partida, abates na cabeça/de longe/por arma nunca passam do total, dano até 150 por abate + 600.
+- Sem o SQL aplicado o jogo continua funcionando: quem tem conta guarda nível e missões só no aparelho, sem moedas nem baús das missões.
+- As regras estão repetidas em `js/prog.js` (usado por quem joga sem conta). Mudou uma, mude a outra.
