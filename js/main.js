@@ -7,7 +7,7 @@ document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>play(b.dataset.m)
 $('brb').onclick=()=>{$('menu').classList.remove('on');$('brsel').classList.add('on')};$('brX').onclick=()=>{$('brsel').classList.remove('on');$('menu').classList.add('on')};
 $('brM').onclick=()=>{S.brv='mega';$('brsel').classList.remove('on');play('br')};$('brC').onclick=()=>{S.brv='classic';$('brsel').classList.remove('on');play('br')};
 document.querySelectorAll('.fs').forEach(b=>b.onclick=()=>{const e=document.documentElement;document.fullscreenElement?document.exitFullscreen():e.requestFullscreen&&e.requestFullscreen()});
-$('go').onclick=()=>lockPtr();$('bc').onclick=closeBuy;$('quit').onclick=toMenu;$('eb').onclick=()=>{if(ONL.room&&ONL.cs.some(c=>c.open))backToLobby();else toMenu()};
+$('go').onclick=()=>lockPtr();$('bc').onclick=closeBuy;$('quit').onclick=toMenu;$('er').onclick=()=>{if(!G)return;const m=G.mode,v=S.brv;toMenu();S.brv=v;play(m)};$('eb').onclick=()=>{if(ONL.room&&ONL.cs.some(c=>c.open))backToLobby();else toMenu()};
 document.addEventListener('pointerlockchange',()=>lockChange(document.pointerLockElement===rd.domElement));
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&!G.over&&locked)unlockPtr()});
 addEventListener('mousemove',e=>{if(!locked||!G)return;const w=W[P.cur],z=ads?(w.zoom?1/w.zoom*1.5:.8)*S.ads:1;yaw-=e.movementX*.0022*S.sens*z;pitch-=e.movementY*.0022*S.sens*z});
