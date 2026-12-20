@@ -6,7 +6,7 @@ if(e.isP){if(e.dead){P.o=baseO();P.cur=1;P.am[1]={m:12,r:48};P.up=[]}P.hp=100;P.
 else{e.armor=0;e.hp=100;e.w=G.round<2?1:BW[R()*BW.length|0];e.ammo=W[e.w].mag;e.rl=0;e.tg=null;e.wp=null;e.mesh.visible=true;e.mesh.position.copy(e.p);e.yaw=t==1?Math.PI:0;e.mesh.rotation.y=e.yaw}
 e.dead=0;}
 if(ONL.on){Bots.forEach(b=>{if(b.rem){b.tp=b.p.clone();b.ty=b.yaw=b.team==2?Math.PI:0;b.has=1}});onlSend({t:'tnew',r:G.round,sp:[P,...Bots].map(e=>[eid(e),e.p.x,e.p.z,e.team==2?Math.PI:0])})}
-G.freeze=7;G.t=100;G.rdone=0;msg('Rodada '+G.round+' — fase de compra',3000);openBuy()}
+G.freeze=7;G.t=100;G.rdone=0;G.fb=0;msg('Rodada '+G.round+' — fase de compra',3000);openBuy()}
 function tacTick(dt){if(ONL.on){if(ONL.role=='guest'){tacGTick(dt);return}tacNet(dt)}if(G.freeze>0){G.freeze-=dt;if(G.freeze<0)G.freeze=0;return}
 if(G.rdone>0){G.rdone-=dt;if(G.rdone<=0&&!G.over)newRound();return}
 const bo=G.bomb,al=t=>[P,...Bots].filter(e=>e.team==t&&!e.dead).length;let w=0,why='';

@@ -6,9 +6,9 @@ function hm(h){if(G&&G.st&&!W[P.cur].melee&&!W[P.cur].util)G.st.hi++;const e=$('
 function dmg(e,n,by,head){if(e.dead||G.over||(ONL.on&&ONL.role=='guest'))return;if(G.mode=='br'&&by&&!by.isP&&!e.isP&&!e.gl)n*=brBB();if(by&&by!==e&&by.team&&by.team==e.team)return;if(head)n*=2.5;
 if(e.sh>0){const a=Math.min(e.sh,n);e.sh-=a;n-=a}if(e.armor>0&&n>0){const a=Math.min(e.armor,n*.5);e.armor-=a;n-=a*.5}if(by===P&&!e.isP&&G.st)G.st.dm+=Math.max(0,Math.min(n,e.hp));e.hp-=n;if(by===P&&!e.isP)hm(head);if(ONL.on&&ONL.role=='host'){if(e.rem)sendTo(e.conn,{t:'hp',hp:Math.max(0,e.hp),ar:e.armor});if(by&&by.rem&&by!==e)sendTo(by.conn,{t:'hit',h:head?1:0})}
 if(e.isP){vib(30);$('dm').style.opacity=.7;setTimeout(()=>$('dm').style.opacity=0,200)}if(e.hp<=0)kill(e,by,head)}
-function kill(e,by,h){if(e.gl){gulagKill(e,by);return}if(ONL.on){if(ONL.role=='host')onlSend({t:'ev',k:'kill',a:eid(by),b:eid(e),hd:h?1:0});if(e===P)ONL.iDied=1;else ONL.rDied=1}e.dead=1;e.d++;if(by&&by!==e)by.k++;if(by===P&&e!==P&&G.st){const s=G.st;s.kw[P.cur]=(s.kw[P.cur]||0)+1;if(h)s.hk++;const dd=P.p.distanceTo(e.p);s.far=Math.max(s.far,dd);if(dd>35)s.nf=(s.nf||0)+1}kfd(by,e,h);if(e.mesh){e.mesh.visible=false;if(!e.isP)deathFX(e)}if(G.mode=='br')dropDeath(e);
+function kill(e,by,h){if(e.gl){gulagKill(e,by);return}if(ONL.on){if(ONL.role=='host')onlSend({t:'ev',k:'kill',a:eid(by),b:eid(e),hd:h?1:0});if(e===P)ONL.iDied=1;else ONL.rDied=1}e.dead=1;e.d++;const fb=!G.fb&&by&&by!==e&&!e.isT&&G.mode!='train';if(fb)G.fb=1;if(by&&by!==e)by.k++;if(by===P&&e!==P)killNote(e,h,fb);if(by===P&&e!==P&&G.st){const s=G.st;s.kw[P.cur]=(s.kw[P.cur]||0)+1;if(h)s.hk++;const dd=P.p.distanceTo(e.p);s.far=Math.max(s.far,dd);if(dd>35)s.nf=(s.nf||0)+1}kfd(by,e,h);if(e.mesh){e.mesh.visible=false;if(!e.isP)deathFX(e)}if(G.mode=='br')dropDeath(e);
 if(by===P&&(G.mode=='tac'||G.mode=='duel'))P.money=Math.min(16000,P.money+(G.mode=='duel'?1500:300));if(e.isP&&G.mode=='duel')P.money+=1000;
-if(e.isP){SFX.boom();msg('Você foi eliminado'+(by?' por '+esc(by.name):''),4000);if(G.mode=='train')setTimeout(()=>{P.dead=0;P.hp=100},1500)}
+if(e.isP){SFX.boom();deathNote(by);if(G.mode=='train')setTimeout(()=>{P.dead=0;P.hp=100},1500)}
 if(e.isT)setTimeout(()=>{if(G&&!G.over){e.dead=0;e.hp=60;e.mesh.visible=true}},1500);
 if(G.mode=='duel'){const b=Bots[0],T=ONL.on?ONL.target:5;if(ONL.on){if(ONL.role=='host'&&(P.k>=T||b.k>=T)){const w=P.k>=T;onlSend({t:'end',w:w?'h':'g'});endGame(w?'VITÓRIA!':'DERROTA','Placar '+P.k+' x '+b.k)}}else if(P.k>=T||b.k>=T)endGame(P.k>=T?'VITÓRIA!':'DERROTA','Placar '+P.k+' x '+b.k)}}
 /* ---------- entidades ---------- */
@@ -45,3 +45,24 @@ function mkTarget(i){const g=new THREE.Group(),b=new THREE.Mesh(new THREE.Cylind
 const bx=-15+i*6;Tg.push({isT:1,p:new V3(bx,0,-14-(i%2)*6),vy:0,r:.4,hp:60,team:-1,name:'Alvo',mesh:g,bx,ph:i,sp:.5+i*.12,k:0,d:0})}
 function applyLoot(e,l){if(l.t=='w'){if(e.isP){give(l.i);msg('Pegou '+W[l.i].n,1500)}else{e.w=l.i;e.ammo=W[l.i].mag}}
 else if(l.t=='a'){e.armor=Math.min(100,(e.armor||0)+50);if(e.isP)msg('Colete +50',1500)}else{e.hp=Math.min(100,e.hp+50);if(e.isP)msg('Kit médico +50',1500)}}
+/* ---------- avisos de abate e de morte ---------- */
+const KN=['','ABATE','ABATE DUPLO','ABATE TRIPLO','ABATE QUÁDRUPLO'];
+function killNote(e,h,first){const n=performance.now();P.kc=n-(P.lk||0)<4000?(P.kc||0)+1:1;P.lk=n;const k=P.kc,el=$('kn');
+const big=first?'PRIMEIRO ABATE':(KN[k]||'MASSACRE ×'+k),sub=[];if(first&&k>1)sub.push(KN[k]||'×'+k);if(h)sub.push('🎯 Na cabeça');sub.push(esc(e.name||'Alvo'));
+el.innerHTML='<b></b><small></small>';el.firstChild.textContent=big;el.lastChild.textContent=sub.join(' · ');el.className='';void el.offsetWidth;el.className='on'+(first||k>1?' gold':'');clearTimeout(killNote.t);killNote.t=setTimeout(()=>el.className='',1700);
+const f=first?660:740+Math.min(k,5)*90;tn(f,.11,'sine',.22,1);setTimeout(()=>tn(f*1.5,.16,'sine',.2,1),70);if(first||k>1)setTimeout(()=>tn(f*2,.2,'sine',.16,1),150)}
+function deathNote(by){if(!by||by===P){msg('Você foi eliminado',4000);return}const wi=by.rem&&by.wv!=null?by.wv:by.isP?null:by.w,wn=wi!=null&&W[wi]?W[wi].n:'',d=Math.round(by.p.distanceTo(P.p));
+msg('Morto por '+esc(by.name)+(wn?' · '+wn:'')+' · '+d+' m'+(!(ONL.on&&ONL.role=='guest')&&by.hp>0?' · ele ficou com ❤ '+Math.ceil(by.hp):''),4500)}
+/* ---------- espectador (Tático): segue um colega vivo depois que você morre ---------- */
+const SPEC={t:null,f:new V3(0,0,1),cp:null,eh:0};
+function specList(){return Bots.filter(b=>!b.dead&&b.team==P.team&&b.team)}
+function specTick(dt){const el=$('spec');if(!G||G.mode!='tac'||!P.dead||G.over){if(SPEC.t){SPEC.t=null;SPEC.cp=null;el.style.display='none';$('cr').style.visibility=''}return 0}
+const l=specList();if(!l.length){if(SPEC.t){SPEC.t=null;el.style.display='none';$('cr').style.visibility=''}return 0}
+const sw=!!(K[KB.fire]||K[KB.jump]||V.fire||V.jump),edge=sw&&!SPEC.eh;SPEC.eh=sw;
+if(!SPEC.t||SPEC.t.dead||!l.includes(SPEC.t)||edge){const i=SPEC.t&&l.includes(SPEC.t)?l.indexOf(SPEC.t):-1;SPEC.t=l[(i+1)%l.length];SPEC.cp=null}
+const t=SPEC.t;
+/* direção do colega: bot local usa o yaw; jogador remoto usa a direção em que anda */
+if(!t.rem)SPEC.f.set(Math.sin(t.yaw),0,Math.cos(t.yaw));else{if(!SPEC.lp)SPEC.lp=t.p.clone();const mv=t.p.clone().sub(SPEC.lp).setY(0);if(mv.length()>.02)SPEC.f.lerp(mv.normalize(),Math.min(1,dt*4)).normalize();SPEC.lp.copy(t.p)}
+const head=new V3(t.p.x,t.p.y+1.7,t.p.z),back=SPEC.f.clone().multiplyScalar(-1).add(new V3(0,.35,0)).normalize(),dist=Math.max(.8,Math.min(3.6,wall(head,back,3.6)-.3)),want=head.clone().addScaledVector(back,dist);
+if(!SPEC.cp)SPEC.cp=want.clone();else SPEC.cp.lerp(want,Math.min(1,dt*6));cam.position.copy(SPEC.cp);cam.lookAt(head.x+SPEC.f.x*4,head.y-.2,head.z+SPEC.f.z*4);
+el.style.display='block';$('cr').style.visibility='hidden';el.textContent='👁 Assistindo '+t.name+' · ❤ '+Math.max(0,Math.ceil(t.hp))+(l.length>1?' · '+(TOUCH?'toque em atirar':'clique ou '+kn(KB.jump))+' troca':'');return 1}
