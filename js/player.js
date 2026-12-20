@@ -2,14 +2,15 @@
 /* ---------- jogador ---------- */
 const fwd=()=>cam.getWorldDirection(new V3());
 /* inspeção da arma (tecla F / botão 🔍): só a animação em 1ª pessoa; atirar, mirar, recarregar ou trocar de arma cancela */
-const INSK={g:[[0,0,0,0,0,0,0],[.16,-.1,.05,.07,.1,.85,-.25],[.42,-.11,.06,.07,.16,.95,-.32],[.6,-.08,.05,.05,-.12,.32,1.3],[.8,-.07,.04,.04,-.06,.22,1.2],[1,0,0,0,0,0,0]],
-m:[[0,0,0,0,0,0,0],[.2,-.08,.07,.05,.25,.55,-.35],[.38,-.08,.07,.05,.25,.6,-.35],[.62,-.07,.1,.05,.25+6.283,.6,-.35],[.78,-.07,.07,.05,.2+6.283,.5,-.3],[1,0,0,0,6.283,0,0]],
-u:[[0,0,0,0,0,0,0],[.2,-.06,.03,.06,.3,.4,0],[.45,-.06,.14,.06,.3+3.14,.4,.2],[.62,-.06,.03,.06,.3+6.283,.4,0],[.8,-.05,.03,.05,.25+6.283,.3,0],[1,0,0,0,6.283,0,0]]};
+const INSK={g:[[0,0,0,0,0,0,0,0,0],[.16,-.1,.05,.07,.1,.85,-.25,0,0],[.42,-.11,.06,.07,.16,.95,-.32,0,0],[.6,-.08,.05,.05,-.12,.32,1.3,0,0],[.8,-.07,.04,.04,-.06,.22,1.2,0,0],[1,0,0,0,0,0,0,0,0]],
+m:[[0,0,0,0,0,0,0,0,0],[.2,-.08,.07,.05,.25,.55,-.35,0,0],[.36,-.08,.07,.05,.25,.6,-.35,0,0],[.6,-.08,.07,.05,.25,.6,-.35,0,6.283],[.78,-.07,.07,.05,.2,.5,-.3,0,6.283],[1,0,0,0,0,0,0,0,6.283]],
+u:[[0,0,0,0,0,0,0,0,0],[.2,-.06,.03,.06,.3,.4,0,0,0],[.45,-.06,.03,.06,.3,.4,0,.16,3.14],[.62,-.06,.03,.06,.3,.4,0,0,6.283],[.8,-.05,.03,.05,.25,.3,0,0,6.283],[1,0,0,0,0,0,0,0,6.283]]};
+/* colunas: tempo, posição/rotação da mão+arma (vm), e só do item: altura e giro (a mão não gira junto) */
 function inspect(){if(!G||!P||P.dead||P.air||P.rl>0||G.over||!W[P.cur])return;const t=G.time||0;if(P.ins!=null&&t-P.ins<.5)return;P.ins=t;P.iw=P.cur;tn(520,.035,'square',.05);setTimeout(()=>{if(P.ins==t)tn(340,.03,'square',.04)},700)}
-function insAnim(w,ads){if(P.ins==null)return;const D=w.melee?1.8:w.cat=='util'||w.cat=='cons'?1.6:2.6,u=((G.time||0)-P.ins)/D;
+function insAnim(w,ads){if(P.ins==null)return;const gi=vm.guns[P.iw];gi.position.y=0;gi.rotation.x=0;const D=w.melee?1.8:w.cat=='util'||w.cat=='cons'?1.6:2.6,u=((G.time||0)-P.ins)/D;
 if(u<0||u>=1||ads||P.rl>0||P.dead||P.cur!=P.iw||K[KB.fire]||V.fire){P.ins=null;return}
-const k=INSK[w.melee?'m':w.cat=='util'||w.cat=='cons'?'u':'g'];let i=1;while(k[i][0]<u)i++;const a=k[i-1],b=k[i],t=(u-a[0])/(b[0]-a[0]),e=t*t*(3-2*t),o=[1,2,3,4,5,6].map(j=>a[j]+(b[j]-a[j])*e);
-vm.position.x+=o[0];vm.position.y+=o[1];vm.position.z+=o[2];P.ox=o[0];P.oy=o[1];vm.rotation.x+=o[3];vm.rotation.y+=o[4];vm.rotation.z+=o[5];P.orr=[o[3],o[4],o[5]]}
+const k=INSK[w.melee?'m':w.cat=='util'||w.cat=='cons'?'u':'g'];let i=1;while(k[i][0]<u)i++;const a=k[i-1],b=k[i],t=(u-a[0])/(b[0]-a[0]),e=t*t*(3-2*t),o=[1,2,3,4,5,6,7,8].map(j=>a[j]+(b[j]-a[j])*e);
+vm.position.x+=o[0];vm.position.y+=o[1];vm.position.z+=o[2];P.ox=o[0];P.oy=o[1];vm.rotation.x+=o[3];vm.rotation.y+=o[4];vm.rotation.z+=o[5];P.orr=[o[3],o[4],o[5]];gi.position.y=o[6];gi.rotation.x=o[7]}
 function reload(){const w=W[P.cur],a=P.am[P.cur];if(w.melee||P.rl>0||a.m>=mg(P.cur)||a.r<=0)return;P.rl=w.zoom?2.5:1.6;SFX.reload()}
 function pUpdate(dt){const w=W[P.cur],a=P.am[P.cur];Mf=(K[KB.fire]||V.fire)?1:0;Mr=(K[KB.aim]||V.aim)?1:0;P.cr=(K[KB.crouch]||V.cr||(KB.crouch=='KeyC'&&K.ControlLeft))?1:0;P.eye+=((P.dead?.4:P.cr?1.15:1.65)-P.eye)*Math.min(1,dt*12);
 ads=Mr&&!P.rl&&!w.melee&&!w.util&&!P.dead?1:0;const sp=((K[KB.run]||V.run)&&!P.cr&&!ads?6.5:4.2)*(P.cr?.55:1)*(ads?.7:1)*(P.use>0?.6:1);
@@ -44,7 +45,7 @@ if(RBM.length){const tt=G.time||0;RBM.forEach(m=>{const a=m.__an;if(a=='rb')m.co
 if(P.ox||P.oy){vm.position.x-=P.ox;vm.position.y-=P.oy;P.ox=P.oy=0}if(P.orr){vm.rotation.x-=P.orr[0];vm.rotation.y-=P.orr[1];vm.rotation.z-=P.orr[2];P.orr=null}const rn=!!(K[KB.run]||V.run)&&P.moving&&P.gr&&!P.cr&&!ads&&!P.rl&&!P.dead,wk=P.moving&&P.gr&&!P.dead?1:0;P.bb=(P.bb||0)+((wk?(rn?1.8:1)*(P.cr?.6:1)*(ads?.25:1):0)-(P.bb||0))*Math.min(1,dt*8);P.bp=(P.bp||0)+dt*(rn?13:P.cr?6:9)*wk;
 const jy=P.gr?0:Math.max(-.035,Math.min(.035,-P.vy*.005)),tx=(ads?0:.22)+Math.sin(P.bp)*.012*P.bb,ty=(ads?-.14:-.2)-Math.abs(Math.cos(P.bp))*.012*P.bb+jy-(P.cr&&!ads?.015:0);vm.position.x+=(tx-vm.position.x)*Math.min(1,dt*14);vm.position.y+=(ty-vm.position.y)*Math.min(1,dt*14);vm.position.z=-.45+(w.melee?0:P.kick*.07);
 vm.rotation.x+=((P.rl>0?-.9:rn?-.12:0)-vm.rotation.x)*Math.min(1,dt*10);vm.rotation.y+=((rn?.55:0)-vm.rotation.y)*Math.min(1,dt*10);vm.rotation.z+=((rn?.25:P.cr&&!ads?.08:0)-vm.rotation.z)*Math.min(1,dt*10);
-{const mt=(G.time||0)-(P.mt==null?-9:P.mt);if(w.melee&&mt>=0&&mt<.35){const u=mt/.35,f=(a,b,t)=>a+(b-a)*t*t*(3-2*t);let z,x,y,rx;if(u<.3){const t=u/.3;z=f(0,.09,t);x=f(0,.03,t);y=f(0,-.03,t);rx=f(0,.18,t)}else if(u<.5){const t=(u-.3)/.2;z=f(.09,-.34,t);x=f(.03,-.1,t);y=f(-.03,.05,t);rx=f(.18,-.05,t)}else{const t=(u-.5)/.5;z=f(-.34,0,t);x=f(-.1,0,t);y=f(.05,0,t);rx=f(-.05,0,t)}vm.position.z=-.45+z;vm.position.x+=x;vm.position.y+=y;P.ox=x;P.oy=y;vm.rotation.set(rx,0,0);P.ins=null}else insAnim(w,ads)}
+{const mt=(G.time||0)-(P.mt==null?-9:P.mt);if(w.melee&&mt>=0&&mt<.35){const u=mt/.35,f=(a,b,t)=>a+(b-a)*t*t*(3-2*t);let z,x,y,rx;if(u<.3){const t=u/.3;z=f(0,.09,t);x=f(0,.03,t);y=f(0,-.03,t);rx=f(0,.18,t)}else if(u<.5){const t=(u-.3)/.2;z=f(.09,-.34,t);x=f(.03,-.1,t);y=f(-.03,.05,t);rx=f(.18,-.05,t)}else{const t=(u-.5)/.5;z=f(-.34,0,t);x=f(-.1,0,t);y=f(.05,0,t);rx=f(-.05,0,t)}vm.position.z=-.45+z;vm.position.x+=x;vm.position.y+=y;P.ox=x;P.oy=y;vm.rotation.set(rx,0,0);if(P.ins!=null){vm.guns[P.iw].position.y=0;vm.guns[P.iw].rotation.x=0;P.ins=null}}else insAnim(w,ads)}
 vm.guns.forEach((g,i)=>g.visible=i==P.cur);vm.mf.position.set(0,.02,vm.guns[P.cur].mz)}
 function bx(g,w,h,d,x,y,z,c,sk,rx){const m=LM(c),o=new THREE.Mesh(shg(new THREE.BoxGeometry(w,h,d)),m);o.position.set(x,y,z);if(rx)o.rotation.x=rx;g.add(o);if(sk)g.sk.push(m);const ln=new THREE.Mesh(new THREE.BoxGeometry(w+.014,h+.014,d+.014),OM);ln.position.copy(o.position);ln.rotation.copy(o.rotation);ln.visible=!!S.ol;g.add(ln);OL.push(ln)}
 function mkGun(i){const g=new THREE.Group(),B=(...a)=>bx(g,...a);g.sk=[];
