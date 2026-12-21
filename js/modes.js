@@ -1,12 +1,13 @@
 /* Strix FPS — modos, perigos e segunda chance (Mega BR) */
 /* ---------- modos ---------- */
 function respawnAll(){for(const e of [P,...Bots]){const p=rp();e.p.copy(p);e.hp=100;e.dead=0;if(e.mesh){e.mesh.visible=true;e.mesh.position.copy(p)}}}
+const roundMsg=()=>'Rodada '+G.round+' · você é '+(P.team==1?'ATACANTE: plante a bomba':'DEFENSOR: impeça ou desarme a bomba');
 function newRound(){resetTouch();if(G.bomb&&G.bomb.m)sc.remove(G.bomb.m);G.bomb={on:0,t:0,bt:0};G.plp=0;$('pb').textContent='';G.round++;let i1=0,i2=0;for(const e of [P,...Bots]){const t=e.team,i=t==1?i1++:i2++;e.p.set(-12+i*6,0,t==1?36:-36);e.vy=0;
 if(e.isP){if(e.dead){P.o=baseO();P.cur=1;P.am[1]={m:12,r:48};P.up=[]}P.hp=100;P.dead=0;yaw=t==2?Math.PI:0;pitch=0;W.forEach((w,i)=>{if(P.o[i]&&w.mag&&!w.util)P.am[i]={m:mg(i),r:w.res}})}
 else{e.armor=0;e.hp=100;e.w=G.round<2?1:BW[R()*BW.length|0];e.ammo=W[e.w].mag;e.rl=0;e.tg=null;e.wp=null;e.mesh.visible=true;e.mesh.position.copy(e.p);e.yaw=t==1?Math.PI:0;e.mesh.rotation.y=e.yaw}
 e.dead=0;}
 if(ONL.on){Bots.forEach(b=>{if(b.rem){b.tp=b.p.clone();b.ty=b.yaw=b.team==2?Math.PI:0;b.has=1}});onlSend({t:'tnew',r:G.round,sp:[P,...Bots].map(e=>[eid(e),e.p.x,e.p.z,e.team==2?Math.PI:0])})}
-G.freeze=7;G.t=100;G.rdone=0;G.fb=0;msg('Rodada '+G.round+' — fase de compra',3000);openBuy()}
+G.freeze=7;G.t=100;G.rdone=0;G.fb=0;msg(roundMsg(),4500);openBuy()}
 function tacTick(dt){if(ONL.on){if(ONL.role=='guest'){tacGTick(dt);return}tacNet(dt)}if(G.freeze>0){G.freeze-=dt;if(G.freeze<0)G.freeze=0;return}
 if(G.rdone>0){G.rdone-=dt;if(G.rdone<=0&&!G.over)newRound();return}
 const bo=G.bomb,al=t=>[P,...Bots].filter(e=>e.team==t&&!e.dead).length;let w=0,why='';
@@ -84,7 +85,7 @@ function start(){build();G={over:0,mode:S.mode,round:0,score:[0,0,0],freeze:0,t:
 P={isP:1,p:new V3(0,0,0),vy:0,r:.4,hp:100,armor:0,sh:0,team:0,name:S.nick,tag:myTag(),k:0,d:0,money:800,cur:1,o:baseO(),am:W.map(w=>({m:w.mag||0,r:w.res||0})),up:[],cd:0,rl:0,rc:0,cr:0,gr:1,eye:1.65,kick:0,mf:0,sd:0};
 Bots=[];Tg=[];Loot=[];Chests=[];Items=[];Tr=[];Sm=[];Cl=[];FX=[];Mk=[];yaw=0;pitch=0;setup();const m=S.mode;cam.far=m=='br'?1200:400;cam.updateProjectionMatrix();$('hud').style.display='block';
 if(m=='train'||m=='duel'){P.p.set(0,0,18);if(m=='train'){give(3);give(7);give(14);give(15);P.cur=3;for(let i=0;i<6;i++)mkTarget(i)}else if(ONL.on){mkBot(esc(ONL.rname||'Rival'),0,0,-18,1);Bots[0].rem=1;Bots[0].nid=ONL.me=='h'?'g':'h';P.money=3500;G.freeze=4;P.p.set(0,0,ONL.me=='h'?18:-18);yaw=ONL.me=='h'?0:Math.PI;msg('Conectando partida...',2500)}else{mkBot(NM[0],0,0,-18,1);P.money=3500;G.freeze=6;openBuy()}}
-if(m=='tac'){if(ONL.on)tacOnlSetup();else{P.team=1;for(let i=0;i<4;i++)mkBot(NM[i],1,0,36,1);for(let i=0;i<5;i++)mkBot(NM[i+4],2,0,-36,1);newRound()}}
+if(m=='tac'){if(ONL.on)tacOnlSetup();else{/* time sorteado a cada partida */P.team=R()<.5?1:2;const z=P.team==1?36:-36;for(let i=0;i<4;i++)mkBot(NM[i],P.team,0,z,1);for(let i=0;i<5;i++)mkBot(NM[i+4],3-P.team,0,-z,1);newRound()}}
 if(m=='br'){P.p.copy(rp());const sp0=[P.p.clone()];if(NM.length<44)NM.push('Kenzo','Luna','Bia','Gui','Thor','Maya','Dante','Isa','Caio','Lara','Yuri','Nico','Alice','Otto','Sara','Davi','Zeca','Lia','Hugo','Mel','Raul','Vera','Beto','Tati');const NB=S.brv=='classic'?19:40;for(let i=0;i<NB;i++){let bp=null,bd=-1;for(let k=0;k<14;k++){const c=rp(),d=Math.min(...sp0.map(q=>Math.hypot(q.x-c.x,q.z-c.z)));if(d>bd){bd=d;bp=c}}sp0.push(bp);mkBot(NM[i],0,bp.x,bp.z,1)}spawnChests();startDrop();
 ZS=S.brv=='classic'?ZSC:ZSM;const ZR=S.brv=='classic'?200:260;G.z={x:0,z:0,r:ZR,r0:ZR,s:0,t:-25,al:0};const r=new THREE.Mesh(new THREE.CylinderGeometry(105,105,60,48,1,true),new THREE.MeshBasicMaterial({color:0x2266ff,transparent:true,opacity:.22,side:THREE.DoubleSide}));r.position.y=30;sc.add(r);G.ring=r;G.hz=S.brv=='mega'?[]:null;G.hzT=55;G.gn=0;if(S.brv=='mega')buildGulag()}
 if(m!='tac'&&m!='duel')$('pause').classList.add('on')}

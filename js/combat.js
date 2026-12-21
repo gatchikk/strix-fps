@@ -12,7 +12,7 @@ if(e.isP){SFX.boom();deathNote(by);if(G.mode=='train')setTimeout(()=>{P.dead=0;P
 if(e.isT)setTimeout(()=>{if(G&&!G.over){e.dead=0;e.hp=60;e.mesh.visible=true}},1500);
 if(G.mode=='duel'){const b=Bots[0],T=ONL.on?ONL.target:5;if(ONL.on){if(ONL.role=='host'&&(P.k>=T||b.k>=T)){const w=P.k>=T;onlSend({t:'end',w:w?'h':'g'});endGame(w?'VITÓRIA!':'DERROTA','Placar '+P.k+' x '+b.k)}}else if(P.k>=T||b.k>=T)endGame(P.k>=T?'VITÓRIA!':'DERROTA','Placar '+P.k+' x '+b.k)}}
 /* ---------- entidades ---------- */
-function mkBot(name,team,x,z,w){const g=new THREE.Group(),c=team==1?0x3a7bd5:team==2?0xd5503a:new THREE.Color().setHSL(R(),.6,.5),cc=new THREE.Color(c),cd=cc.clone().multiplyScalar(.6),cl=cc.clone().lerp(new THREE.Color(0xffffff),.4),sk=0xf0c8a0;g.col=cc.getHex();
+function mkBot(name,team,x,z,w){const g=new THREE.Group(),c=team==1?0xd5503a:team==2?0x3a7bd5:new THREE.Color().setHSL(R(),.6,.5),cc=new THREE.Color(c),cd=cc.clone().multiplyScalar(.6),cl=cc.clone().lerp(new THREE.Color(0xffffff),.4),sk=0xf0c8a0;g.col=cc.getHex();
 const pt=(par,sx,sy,sz,px,py,pz,col)=>{const o=new THREE.Mesh(shg(new THREE.BoxGeometry(sx,sy,sz)),LM(col));o.position.set(px,py,pz);par.add(o);const l=new THREE.Mesh(new THREE.BoxGeometry(sx+.08,sy+.08,sz+.08),OM);l.position.copy(o.position);l.visible=!!S.ol;par.add(l);OL.push(l);if(S.fx)o.castShadow=true;return o};
 if(SLD.ok)g.rig=soldado(g,team,pt);else{
 /* esqueleto simples p/ animação: bd (corpo inteiro, desce ao agachar) > pl (quadril, inclina o tronco) + coxas > joelhos */
