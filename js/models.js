@@ -1,0 +1,29 @@
+/* Strix FPS — soldados 3D (Meshy): malha leve com pele, presa ao mesmo esqueleto das animações (hAnim) */
+/* Se o arquivo não carregar, mkBot usa os bonecos de caixas. Conversão: tools/meshy_etapa1.py e meshy_etapa2.py */
+const SLD={ok:0,geo:{},mat:{},ol:null},
+/* articulações em metros; ordem igual à dos ossos no arquivo: pl, l1, k1, l2, k2, ra, re, la, le */
+SJ=[[0,.7,0],[-.17,.7,0],[-.21,.36,.02],[.17,.7,0],[.21,.36,.02],[.29,1.26,-.09],[.36,.9,-.09],[-.29,1.26,-.09],[-.36,.9,-.09]],
+SBI=SJ.map(j=>new THREE.Matrix4().makeTranslation(-j[0],-j[1],-j[2]));
+async function loadSoldados(){const buf=await fetch('modelos/soldados.bin').then(r=>{if(!r.ok)throw new Error('modelos '+r.status);return r.arrayBuffer()}),n=new Uint32Array(buf,0,1)[0],hd=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,n)));
+for(const k in hd){const h=hd[k],g=new THREE.BufferGeometry();let o=4+n+h.o;const at=(nm,T,sz,norm)=>{g.setAttribute(nm,new THREE.BufferAttribute(new T(buf,o,h.v*sz),sz,norm));o+=h.v*sz*T.BYTES_PER_ELEMENT};
+/* posição vira float em metros: a malha do contorno e as sombras usam a mesma escala */
+const q=new Int16Array(buf,o,h.v*4),p=new Float32Array(h.v*3);for(let i=0;i<h.v;i++)for(let c=0;c<3;c++)p[i*3+c]=q[i*4+c]/16000;o+=h.v*8;g.setAttribute('position',new THREE.BufferAttribute(p,3));
+at('normal',Int8Array,4,true);at('uv',Uint16Array,2,true);at('skinIndex',Uint8Array,4,false);at('skinWeight',Uint8Array,4,true);g.setIndex(new THREE.BufferAttribute(new Uint16Array(buf,o,h.i),1));
+g.boundingSphere=new THREE.Sphere(new V3(0,.95,0),1.5);SLD.geo[k]=g;
+if(k.endsWith('_lo')){const e=g.clone(),a=e.attributes.position,m=e.attributes.normal;for(let i=0;i<a.count;i++)a.setXYZ(i,a.getX(i)+m.getX(i)/127*.035,a.getY(i)+m.getY(i)/127*.035,a.getZ(i)+m.getZ(i)/127*.035);e.boundingSphere=g.boundingSphere;SLD.geo[k.replace('_lo','_ol')]=e}}
+const tl=new THREE.TextureLoader();await Promise.all(['azul','verm'].map(async k=>{const t=await tl.loadAsync('modelos/'+k+'.jpg');t.anisotropy=2;SLD.mat[k]=new THREE.MeshLambertMaterial({map:t,skinning:true})}));
+SLD.ol=new THREE.MeshBasicMaterial({color:0,side:THREE.BackSide,skinning:true});SLD.ok=1}
+loadSoldados().catch(e=>console.warn('Soldados 3D não carregaram, usando bonecos de caixas',e));
+/* monta o esqueleto (mesmos nomes do boneco de caixas) e prende a malha nele; pt cria as caixas da arma */
+function soldado(g,team,pt){const k=team==1?'azul':team==2?'verm':R()<.5?'azul':'verm',B=SJ.map(()=>new THREE.Group()),[pl,l1,k1,l2,k2,ra,re,la,le]=B,bd=new THREE.Group();
+const put=(o,par,i,j)=>{const a=SJ[i],b=j==null?[0,0,0]:SJ[j];o.position.set(a[0]-b[0],a[1]-b[1],a[2]-b[2]);par.add(o)};
+g.add(bd);put(pl,bd,0);put(l1,bd,1);put(k1,l1,2,1);put(l2,bd,3);put(k2,l2,4,3);put(ra,pl,5,0);put(re,ra,6,5);put(la,pl,7,0);put(le,la,8,7);l1.kn=k1;l2.kn=k2;ra.el=re;la.el=le;ra.rotation.order=la.rotation.order='YXZ';
+const sk=new THREE.Skeleton(B,SBI),mk=(q,m)=>{const o=new THREE.SkinnedMesh(SLD.geo[k+q],m);o.bind(sk,new THREE.Matrix4());g.add(o);return o},hi=mk('_hi',SLD.mat[k]),lo=mk('_lo',SLD.mat[k]),ol=mk('_ol',SLD.ol);
+lo.visible=false;hi.castShadow=lo.castShadow=!!S.fx;ol.visible=!!S.ol;OL.push(ol);g.col=k=='azul'?0x3a5f9e:0x6b6f4a;
+const gn=new THREE.Group(),kn=new THREE.Group();pl.add(gn);re.add(kn);kn.visible=false;g.gun=gn;g.knf=kn;gn.position.set(SGN[0],SGN[1],SGN[2]);
+pt(gn,.1,.14,.5,0,0,0,0x20242c);pt(gn,.05,.05,.34,0,.03,.38,0x111418);pt(gn,.07,.2,.09,0,-.14,-.04,0x111418);pt(gn,.07,.17,.24,0,-.03,-.34,0x111418);
+pt(kn,.06,.22,.1,.03,-.3,0,0x20242c);pt(kn,.03,.36,.07,.03,-.58,0,0xc8ccd4);
+return{bd,pl,l1,l2,ra,la,hi,lo,hk:1.25,sz:SJ[5][2]-SJ[0][2],sp:0,ph:0,at:0}}
+const SGN=[.13,.38,.44];
+/* longe da câmera usa a malha simples (a luneta conta como perto) */
+function sldLod(g,r){const d=cam.position.distanceTo(g.position)*cam.fov/85,far=d>(r.lo.visible?16:19);r.lo.visible=far;r.hi.visible=!far}
