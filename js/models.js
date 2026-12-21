@@ -15,7 +15,7 @@ const tl=new THREE.TextureLoader();await Promise.all(['azul','verm'].map(async k
 SLD.ol=new THREE.MeshBasicMaterial({color:0,side:THREE.BackSide,skinning:true});SLD.ok=1}
 loadSoldados().catch(e=>console.warn('Soldados 3D não carregaram, usando bonecos de caixas',e));
 /* monta o esqueleto (mesmos nomes do boneco de caixas) e prende a malha nele; pt cria as caixas da arma */
-function soldado(g,team,pt){const k=team==1?'azul':team==2?'verm':R()<.5?'azul':'verm',B=SJ.map(()=>new THREE.Group()),[pl,l1,k1,l2,k2,ra,re,la,le]=B,bd=new THREE.Group();
+function soldado(g,team,pt){const k=team==1?'verm':team==2?'azul':R()<.5?'azul':'verm',B=SJ.map(()=>new THREE.Group()),[pl,l1,k1,l2,k2,ra,re,la,le]=B,bd=new THREE.Group();
 const put=(o,par,i,j)=>{const a=SJ[i],b=j==null?[0,0,0]:SJ[j];o.position.set(a[0]-b[0],a[1]-b[1],a[2]-b[2]);par.add(o)};
 g.add(bd);put(pl,bd,0);put(l1,bd,1);put(k1,l1,2,1);put(l2,bd,3);put(k2,l2,4,3);put(ra,pl,5,0);put(re,ra,6,5);put(la,pl,7,0);put(le,la,8,7);l1.kn=k1;l2.kn=k2;ra.el=re;la.el=le;ra.rotation.order=la.rotation.order='YXZ';
 const sk=new THREE.Skeleton(B,SBI),mk=(q,m)=>{const o=new THREE.SkinnedMesh(SLD.geo[k+q],m);o.bind(sk,new THREE.Matrix4());g.add(o);return o},hi=mk('_hi',SLD.mat[k]),lo=mk('_lo',SLD.mat[k]),ol=mk('_ol',SLD.ol);
