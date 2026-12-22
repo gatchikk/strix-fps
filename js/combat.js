@@ -33,7 +33,7 @@ function hAnim(e,dt){const g=e&&e.mesh;if(!g||!g.rig||!g.visible||e.dead)return;
 if(r.lo)sldLod(g,r);if(!r.lp)r.lp=e.p.clone();let hs=Math.hypot(e.p.x-r.lp.x,e.p.z-r.lp.z)*id;const vy=(e.p.y-r.lp.y)*id;r.lp.copy(e.p);if(hs>20)hs=0;
 r.sp+=(Math.min(hs,9)-r.sp)*Math.min(1,dt*10);if(e.rem){r.at=Math.abs(vy)>1.2&&Math.abs(vy)<40?.15:r.at-dt}
 const air=e.rem?r.at>0:!!e.air||e.gr===0,cr=!!e.cr&&!air,wi=e.rem?e.wv:e.w,mel=!!(W[wi]&&W[wi].melee),mv=air?0:Math.min(1,r.sp/2),run=r.sp>5.2&&!cr;
-gunModel(g,wi);g.gun.visible=!mel&&!g.g3;g.knf.visible=mel;r.ph+=dt*r.sp*(cr?2.6:1.9);const s=Math.sin(r.ph),cs=Math.cos(r.ph),am=(cr?.35:run?.85:.55)*mv,kb=(run?1.4:.8)*mv;
+gunModel(g,wi);g.gun.visible=!mel&&!g.g3;g.knf.visible=mel&&!g.g3;r.ph+=dt*r.sp*(cr?2.6:1.9);const s=Math.sin(r.ph),cs=Math.cos(r.ph),am=(cr?.35:run?.85:.55)*mv,kb=(run?1.4:.8)*mv;
 let t1=s*am,t2=-s*am,k1=kb*Math.max(0,-cs),k2=kb*Math.max(0,cs),dr=-Math.abs(cs)*(run?.06:.03)*mv,ln=run?.22:.05*mv;
 if(cr){t1-=.9;t2-=.9;k1+=1.8;k2+=1.8;dr=-.21;ln=.3}if(air){t1=-.95;t2=-.3;k1=1.4;k2=.7;dr=0;ln=.12}
 if(r.hk)dr*=r.hk;const sz=r.sz||0,L=(o,p,v)=>o[p]+=(v-o[p])*k;L(r.l1.rotation,'x',t1);L(r.l2.rotation,'x',t2);L(r.l1.kn.rotation,'x',k1);L(r.l2.kn.rotation,'x',k2);L(r.bd.position,'y',dr);L(r.pl.rotation,'x',ln);
