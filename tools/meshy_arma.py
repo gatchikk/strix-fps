@@ -1,8 +1,9 @@
 """FBX de uma arma do Meshy -> modelos/arma_NOME.bin (malhas leves) e modelos/arma_NOME.jpg (textura).
 
-Uso: python3 -I tools/meshy_arma.py arma.fbx modelos NOME COMPRIMENTO [+x|-x]
+Uso: python3 -I tools/meshy_arma.py arma.fbx modelos NOME COMPRIMENTO [+x|-x] [semskin]
 Ex.: python3 -I tools/meshy_arma.py pistola.fbx modelos pistola .4 -x
 COMPRIMENTO em metros no jogo; o último valor é o lado para onde o cano aponta no arquivo.
+Com `semskin` a máscara sai vazia e a cor não é ajustada (usado no braço com luva).
 Precisa de `pip install bpy numpy pillow`. Depois ligue o arquivo à arma em ARM (js/models.js).
 
 A textura tem duas metades: em cima a cor, embaixo a máscara da skin (branco = parte que a skin pinta).
@@ -16,6 +17,7 @@ from PIL import Image
 
 FBX, OUT, NAME, LEN = sys.argv[1:5]
 DIR = 1 if (sys.argv[5] if len(sys.argv) > 5 else '-x') == '+x' else -1
+SKIN = 'semskin' not in sys.argv
 TEX = 1024
 LODS = {'hi': 4000, 'lo': 600}      # hi: primeira pessoa; lo: na mão dos soldados e no chão
 
@@ -64,8 +66,8 @@ for n, typ, smp in (('cor', 'EMIT', 4), ('ao', 'AO', 24)):
 
 ss = lambda lo, hi, x: (lambda t: t * t * (3 - 2 * t))(np.clip((x - lo) / (hi - lo), 0, 1))
 c = tex['cor']; lum = c @ np.array([.3, .59, .11], 'f'); sat = (c.max(-1) - c.min(-1)) / (c.max(-1) + 1e-4)
-mask = ss(.28, .42, lum) * (1 - ss(.22, .34, sat))
-ref = float(np.median(lum[mask > .9])); print('parte da skin: %.0f%%, cinza médio %.2f' % (100 * (mask > .5).mean(), ref))
+mask = ss(.28, .42, lum) * (1 - ss(.22, .34, sat)) * SKIN
+ref = float(np.median(lum[mask > .9])) if SKIN else .66; print('parte da skin: %.0f%%, cinza médio %.2f' % (100 * (mask > .5).mean(), ref))
 c = c * (1 + (mask * (.66 / ref - 1)))[..., None] * (.6 + .4 * ss(0, .8, tex['ao'][..., :1]))
 im = np.concatenate([c.clip(0, 1), np.repeat(mask[..., None], 3, 2)])
 Image.fromarray((im * 255).astype('u1')).save(f'{OUT}/arma_{NAME}.jpg', quality=82)
