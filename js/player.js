@@ -54,7 +54,7 @@ vm.rotation.x+=((P.rl>0?ARM[P.cur]&&ARM[P.cur].geo&&ARM[P.cur].rl||-.9:rn?-.12:0
 vm.guns.forEach((g,i)=>g.visible=i==P.cur);if(vm.arm.b3&&vm.arm.hi!==P.cur)handPose(vm.arm,P.cur);vm.mf.position.set(0,vm.guns[P.cur].my||.02,vm.guns[P.cur].mz)}
 function bx(g,w,h,d,x,y,z,c,sk,rx){const m=LM(c),o=new THREE.Mesh(shg(new THREE.BoxGeometry(w,h,d)),m);o.position.set(x,y,z);if(rx)o.rotation.x=rx;g.add(o);if(sk)g.sk.push(m);const ln=new THREE.Mesh(new THREE.BoxGeometry(w+.014,h+.014,d+.014),OM);ln.position.copy(o.position);ln.rotation.copy(o.rotation);ln.visible=!!S.ol;g.add(ln);OL.push(ln)}
 function mkGun(i){const g=new THREE.Group(),B=(...a)=>bx(g,...a);g.sk=[];
-const a3=arma(i,'hi',0xffffff);if(a3){a3.position.set(...ARM[i].p);if(ARM[i].r)a3.rotation.set(...ARM[i].r);g.add(a3);g.sk.push(a3.material);g.my=ARM[i].m[0];g.mz=ARM[i].m[1]}else{
+const a3=arma(i,'hi',0xffffff);if(a3){a3.position.set(...ARM[i].p);if(ARM[i].r)a3.rotation.set(...ARM[i].r);g.add(a3);g.sk.push(a3.material);const mu=ARM[i].m||[.02,-.3];g.my=mu[0];g.mz=mu[1]}else{
 if(i==0){B(.02,.07,.4,0,.02,-.25,0xdddddd);B(.04,.05,.16,0,0,0,0,1);g.mz=-.5}
 if(i==1){B(.07,.08,.3,0,.04,-.1,0,1);B(.025,.025,.08,0,.04,-.3,0x111111);B(.06,.16,.07,0,-.07,.04,0x222222,0,.2);g.mz=-.35}
 if(i==2){B(.08,.1,.45,0,0,-.1,0,1);B(.05,.22,.07,0,-.15,-.05,0x222222);B(.05,.12,.06,0,-.1,.12,0x222222);B(.03,.03,.15,0,.01,-.4,0x111111);g.mz=-.5}
