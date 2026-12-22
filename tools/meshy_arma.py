@@ -70,7 +70,7 @@ mask = ss(.28, .42, lum) * (1 - ss(.22, .34, sat)) * SKIN
 ref = float(np.median(lum[mask > .9])) if SKIN else .66; print('parte da skin: %.0f%%, cinza médio %.2f' % (100 * (mask > .5).mean(), ref))
 c = c * (1 + (mask * (.66 / ref - 1)))[..., None] * (.6 + .4 * ss(0, .8, tex['ao'][..., :1]))
 im = np.concatenate([c.clip(0, 1), np.repeat(mask[..., None], 3, 2)])
-Image.fromarray((im * 255).astype('u1')).save(f'{OUT}/arma_{NAME}.jpg', quality=82)
+Image.fromarray((im * 255).astype('u1')).save(f'{OUT}/arma_{NAME}.jpg', quality=72)
 
 # exporta (a malha simples herda a UV da outra)
 b = low('lo', LODS['lo'], a)
