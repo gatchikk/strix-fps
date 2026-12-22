@@ -28,9 +28,9 @@ const SGN=[.13,.38,.44];
 /* longe da câmera usa a malha simples (a luneta conta como perto) */
 function sldLod(g,r){const d=cam.position.distanceTo(g.position)*cam.fov/85,far=d>(r.lo.visible?16:19);r.lo.visible=far;r.hi.visible=!far}
 /* ---------- armas 3D (Meshy) ---------- */
-/* Uma entrada por arma de W: f = arquivo (tools/meshy_arma.py), p e r = posição e rotação na mão em 1ª pessoa, m = altura e distância do clarão do tiro, o = ponto do modelo que vira o centro, c = cor na skin Padrão (sem c, a da loja), rl = inclinação ao recarregar, b e bs = altura/frente e escala na mão dos soldados, cs = escala no chão */
+/* Uma entrada por arma de W: f = arquivo (tools/meshy_arma.py), p e r = posição e rotação na mão em 1ª pessoa, m = altura e distância do clarão do tiro, o = ponto do modelo que vira o centro, c = cor na skin Padrão (sem c, a da loja), ay = altura ao mirar (sem ay, -.14), rl = inclinação ao recarregar, b e bs = altura/frente e escala na mão dos soldados, cs = escala no chão */
 /* Sem o arquivo, a arma continua sendo a de caixas (mkGun). */
-const ARM={0:{f:'faca',p:[-.03,-.01,-.028],r:[1,.36,-.1],m:[.02,-.4],c:0xc3c9d2},1:{f:'pistola',p:[0,-.02,-.09],m:[.06,-.31]},3:{f:'ak47',p:[0,-.08,-.17],m:[-.008,-.68],rl:.5,b:[-.05,.2],bs:1.05,cs:1.4}};
+const ARM={0:{f:'faca',p:[-.03,-.01,-.028],r:[1,.36,-.1],m:[.02,-.4],c:0xc3c9d2},1:{f:'pistola',p:[0,-.02,-.09],m:[.06,-.31]},3:{f:'ak47',p:[0,-.08,-.17],m:[-.008,-.68],rl:.5,b:[-.05,.2],bs:1.05,cs:1.4},4:{f:'m4',p:[0,-.045,-.17],m:[.02,-.66],ay:-.215,rl:.5,b:[-.02,.2],bs:1.05,cs:1.4}};
 async function loadArma(a){const [buf,t]=await Promise.all([fetch('modelos/arma_'+a.f+'.bin').then(r=>{if(!r.ok)throw new Error('arma '+r.status);return r.arrayBuffer()}),new THREE.TextureLoader().loadAsync('modelos/arma_'+a.f+'.jpg')]),n=new Uint32Array(buf,0,1)[0],hd=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,n))),geo={};
 for(const k in hd){const h=hd[k],g=new THREE.BufferGeometry();let o=4+n+h.o;const q=new Int16Array(buf,o,h.v*4),p=new Float32Array(h.v*3);for(let i=0;i<h.v;i++)for(let c=0;c<3;c++)p[i*3+c]=q[i*4+c]/16000-(a.o?a.o[c]:0);o+=h.v*8;g.setAttribute('position',new THREE.BufferAttribute(p,3));
 g.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(buf,o,h.v*4),4,true));o+=h.v*4;g.setAttribute('uv',new THREE.BufferAttribute(new Uint16Array(buf,o,h.v*2),2,true));o+=h.v*4;g.setIndex(new THREE.BufferAttribute(new Uint16Array(buf,o,h.i),1));geo[k]=g}
@@ -45,7 +45,7 @@ const ARMSH=s=>{s.fragmentShader=s.fragmentShader.replace('#include <map_fragmen
 function arma(i,k,col){const a=ARM[i];if(!a||!a.geo)return null;const m=new THREE.MeshLambertMaterial({map:a.map,color:col});m.onBeforeCompile=ARMSH;const g=new THREE.Mesh(a.geo[k],m),l=new THREE.Mesh(a.geo[k=='hi'?'ol':'olb'],OM);l.visible=!!S.ol;g.add(l);OL.push(l);return g}
 /* braço com luva em 1ª pessoa (mão direita). HND: por arma (ou por tipo), p = centro do punho, d = para onde aponta o polegar (eixo do cabo), e = para onde vai o antebraço */
 ARM.br={f:'braco',o:[0,-.11,-.12]};
-const HND={0:{p:[.01,-.105,.03],d:[-.1,.95,-.2],e:[.6,-.1,.8]},1:{p:[0,-.105,.046],d:[0,1,-.25],e:[.65,-.05,.75]},3:{p:[0,-.115,.03],d:[0,1,-.25],e:[.65,-.05,.75]},g:{p:[0,-.14,.07],d:[0,1,-.25],e:[.65,-.05,.75]},u:{p:[0,-.13,-.07],d:[0,1,-.1],e:[.65,-.1,.75]}};
+const HND={0:{p:[.01,-.105,.03],d:[-.1,.95,-.2],e:[.6,-.1,.8]},1:{p:[0,-.105,.046],d:[0,1,-.25],e:[.65,-.05,.75]},3:{p:[0,-.115,.03],d:[0,1,-.25],e:[.65,-.05,.75]},4:{p:[0,-.15,.035],d:[0,1,-.35],e:[.65,-.05,.75]},g:{p:[0,-.14,.07],d:[0,1,-.25],e:[.65,-.05,.75]},u:{p:[0,-.13,-.07],d:[0,1,-.1],e:[.65,-.1,.75]}};
 function handPose(a,i){const h=HND[i]||HND[W[i].util||W[i].cons?'u':'g'],x=new V3(...h.d).normalize().negate(),f=new V3(...h.e);f.addScaledVector(x,-f.dot(x)).normalize();
 /* no modelo o pulso é dobrado 30 graus: desconta para o antebraço ir na direção pedida */
 const z=f.clone().multiplyScalar(.866).addScaledVector(new V3().crossVectors(f,x),-.5),y=new V3().crossVectors(z,x);a.position.set(...h.p);a.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z));a.hi=i}
