@@ -1,8 +1,10 @@
-"""FBX de uma arma do Meshy -> modelos/arma_NOME.bin (malhas leves) e modelos/arma_NOME.jpg (textura).
+"""FBX ou GLB de uma arma ou item do Meshy -> modelos/arma_NOME.bin (malhas leves) e modelos/arma_NOME.jpg (textura).
 
-Uso: python3 -I tools/meshy_arma.py arma.fbx modelos NOME COMPRIMENTO [+x|-x] [semskin]
+Uso: python3 -I tools/meshy_arma.py arma.fbx modelos NOME COMPRIMENTO [+x|-x] [semskin] [item] [tex=1024]
 Ex.: python3 -I tools/meshy_arma.py pistola.fbx modelos pistola .4 -x
 COMPRIMENTO em metros no jogo; o último valor é o lado para onde o cano aponta no arquivo.
+Com `item` (granadas, kit, bomba) a frente do modelo fica virada para o jogador (+z), COMPRIMENTO é a maior medida,
+a malha é mais simples e não há máscara de skin. `tex` é a largura da textura (as armas usam 768, os itens 512).
 Com `semskin` a máscara sai vazia e a cor não é ajustada (usado no braço com luva).
 Precisa de `pip install bpy numpy pillow`. Depois ligue o arquivo à arma em ARM (js/models.js).
 
@@ -17,12 +19,13 @@ from PIL import Image
 
 FBX, OUT, NAME, LEN = sys.argv[1:5]
 DIR = 1 if (sys.argv[5] if len(sys.argv) > 5 else '-x') == '+x' else -1
-SKIN = 'semskin' not in sys.argv
-TEX = 1024
-LODS = {'hi': 4000, 'lo': 600}      # hi: primeira pessoa; lo: na mão dos soldados e no chão
+ITEM = 'item' in sys.argv
+SKIN = 'semskin' not in sys.argv and not ITEM
+TEX = next((int(v[4:]) for v in sys.argv if v.startswith('tex=')), 1024)
+LODS = {'hi': 2500, 'lo': 500} if ITEM else {'hi': 4000, 'lo': 600}      # hi: primeira pessoa; lo: na mão dos soldados e no chão
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.ops.import_scene.fbx(filepath=FBX)
+(bpy.ops.import_scene.gltf if FBX.endswith('.glb') else bpy.ops.import_scene.fbx)(filepath=FBX)
 src = next(o for o in bpy.data.objects if o.type == 'MESH')
 
 def only(*os_):
@@ -36,15 +39,20 @@ bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 def low(name, tris, base):
     o = base.copy(); o.data = base.data.copy(); o.name = name
     bpy.context.collection.objects.link(o); only(o)
-    m = o.modifiers.new('d', 'DECIMATE'); m.ratio = tris / len(o.data.polygons)
+    m = o.modifiers.new('d', 'DECIMATE'); m.ratio = tris / sum(len(p.vertices) - 2 for p in o.data.polygons)
     bpy.ops.object.modifier_apply(modifier='d')
     return o
 
-a = low('hi', LODS['hi'], src)
+# refaz a superfície antes de simplificar: tira peças internas e microrrelevos, que picotavam a textura em mil pedaços
+vox = src.copy(); vox.data = src.data.copy(); bpy.context.collection.objects.link(vox); only(vox)
+m = vox.modifiers.new('r', 'REMESH'); m.mode = 'VOXEL'; m.voxel_size = max(src.dimensions) / 300
+bpy.ops.object.modifier_apply(modifier='r')
+a = low('hi', LODS['hi'], vox)
+bpy.data.objects.remove(vox)
 while a.data.uv_layers: a.data.uv_layers.remove(a.data.uv_layers[0])
 a.data.uv_layers.new(name='uv')
 bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
-bpy.ops.uv.smart_project(angle_limit=1.15, island_margin=.004); bpy.ops.object.mode_set(mode='OBJECT')
+bpy.ops.uv.smart_project(angle_limit=1.25, island_margin=.004); bpy.ops.object.mode_set(mode='OBJECT')
 bpy.ops.object.shade_smooth_by_angle(angle=.6)
 
 # assa a cor e a sombra de contato do original na textura nova
@@ -75,8 +83,8 @@ Image.fromarray((im * 255).astype('u1')).save(f'{OUT}/arma_{NAME}.jpg', quality=
 # exporta (a malha simples herda a UV da outra)
 b = low('lo', LODS['lo'], a)
 co = np.array([v.co[:] for v in a.data.vertices], 'f'); lo_, hi_ = co.min(0), co.max(0)
-cen, s = (lo_ + hi_) / 2, float(LEN) / (hi_[0] - lo_[0])
-axes = lambda v: np.stack([-DIR * v[:, 1], v[:, 2], -DIR * v[:, 0]], 1)
+cen, s = (lo_ + hi_) / 2, float(LEN) / (max(hi_ - lo_) if ITEM else hi_[0] - lo_[0])
+axes = (lambda v: np.stack([v[:, 0], v[:, 2], -v[:, 1]], 1)) if ITEM else (lambda v: np.stack([-DIR * v[:, 1], v[:, 2], -DIR * v[:, 0]], 1))
 head, blob = {}, b''
 for o in (a, b):
     m = o.data; m.calc_loop_triangles()

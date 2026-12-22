@@ -28,9 +28,37 @@ const SGN=[.13,.38,.44];
 /* longe da câmera usa a malha simples (a luneta conta como perto) */
 function sldLod(g,r){const d=cam.position.distanceTo(g.position)*cam.fov/85,far=d>(r.lo.visible?16:19);r.lo.visible=far;r.hi.visible=!far}
 /* ---------- armas 3D (Meshy) ---------- */
-/* Uma entrada por arma de W: f = arquivo (tools/meshy_arma.py), p e r = posição e rotação na mão em 1ª pessoa, m = altura e distância do clarão do tiro, o = ponto do modelo que vira o centro, c = cor na skin Padrão (sem c, a da loja), rl = inclinação ao recarregar, b e bs = altura/frente e escala na mão dos soldados, cs = escala no chão */
+/* Uma entrada por arma de W: f = arquivo (tools/meshy_arma.py), p e r = posição e rotação na mão em 1ª pessoa, m = altura e distância do clarão do tiro, o = ponto do modelo que vira o centro, c = cor na skin Padrão (sem c, a da loja), ay = altura ao mirar (sem ay, -.14), rl = inclinação ao recarregar, b e bs = altura/frente e escala na mão dos soldados, cs = escala no chão */
 /* Sem o arquivo, a arma continua sendo a de caixas (mkGun). */
-const ARM={0:{f:'faca',p:[-.03,-.01,-.028],r:[1,.36,-.1],m:[.02,-.4],c:0xc3c9d2},1:{f:'pistola',p:[0,-.02,-.09],m:[.06,-.31]},3:{f:'ak47',p:[0,-.08,-.17],m:[-.008,-.68],rl:.5,b:[-.05,.2],bs:1.05,cs:1.4}};
+const ARM={0:{f:'faca',p:[-.03,-.01,-.028],r:[1,.36,-.1],m:[.02,-.4],c:0xc3c9d2},1:{f:'pistola',p:[0,-.02,-.09],m:[.06,-.31]},3:{f:'ak47',p:[0,-.08,-.17],m:[-.008,-.68],rl:.5,b:[-.05,.2],bs:1.05,cs:1.4},4:{f:'m4',p:[0,-.045,-.17],m:[.02,-.66],ay:-.215,rl:.5,b:[-.02,.2],bs:1.05,cs:1.4},
+2:{f:'smg',p:[0,-.073,-.094],m:[.015,-.424],ay:-.128,rl:.5,b:[-.033,.126],bs:1.05,cs:2},
+5:{f:'sniper',p:[0,.006,-.311],m:[.038,-.956],rl:.5,b:[.051,.353],bs:1.05,cs:1.12},
+6:{f:'escopeta',p:[0,-.095,-.056],m:[.005,-.501],ay:-.084,rl:.5,b:[-.071,.101],bs:1.05,cs:1.647},
+8:{f:'desert',p:[0,-.092,-.091],m:[-.017,-.332],ay:-.048,b:[-.046,.148],cs:2},
+9:{f:'vector',p:[0,-.094,-.169],m:[-.059,-.464],ay:-.071,rl:.5,b:[-.055,.205],bs:1.05,cs:2},
+10:{f:'famas',p:[0,-.073,-.001],m:[-.014,-.446],ay:-.127,rl:.5,b:[-.032,.028],bs:1.05,cs:1.647},
+11:{f:'m249',p:[0,-.051,-.195],m:[.024,-.765],ay:-.153,rl:.5,b:[-.01,.231],bs:1.05,cs:1.273},
+12:{f:'dragunov',p:[0,-.062,-.307],m:[-.006,-.952],rl:.5,b:[-.021,.35],bs:1.05,cs:1.12},
+13:{f:'escopeta_auto',p:[0,-.055,-.185],m:[.024,-.705],ay:-.099,rl:.5,b:[-.014,.221],bs:1.05,cs:1.4},
+18:{f:'glock',p:[0,-.11,-.064],m:[-.005,-.254],ay:-.045,b:[-.068,.113],cs:2},
+19:{f:'revolver',p:[0,-.079,-.159],m:[-.014,-.419],ay:-.037,b:[-.029,.233],cs:2},
+20:{f:'mp7',p:[0,-.087,-.034],m:[-.033,-.304],ay:-.091,rl:.5,b:[-.048,.062],bs:1.05,cs:2},
+21:{f:'scar',p:[0,-.038,-.156],m:[.02,-.651],ay:-.158,rl:.5,b:[.004,.19],bs:1.05,cs:1.474},
+22:{f:'aug',p:[0,-.089,-.032],m:[-.023,-.477],ay:-.079,rl:.5,b:[-.049,.06],bs:1.05,cs:1.647},
+23:{f:'minigun',p:[0,-.196,-.37],m:[-.12,-.865],ay:-.068,rl:.5,b:[-.161,.415],bs:1.05,cs:1.474},
+24:{f:'barrett',p:[0,-.02,-.352],m:[.027,-1.072],rl:.5,b:[.023,.397],bs:1.05,cs:1.05},
+25:{f:'ceifador',p:[0,-.028,-.212],m:[.065,-.732],ay:-.221,rl:.5,c:0x2a2024,b:[.015,.249],bs:1.05,cs:1.4},
+26:{f:'tempestade',p:[0,-.038,-.054],m:[.021,-.424],ay:-.182,rl:.5,c:0x2a2024,b:[.004,.083],bs:1.05,cs:2},
+27:{f:'juizo',p:[0,-.049,-.321],m:[-.03,-.991],rl:.5,c:0x2a2024,b:[-.007,.364],bs:1.05,cs:1.077},
+28:{f:'dragao',p:[0,-.054,-.097],m:[-.071,-.592],ay:-.111,rl:.5,c:0x2a2024,b:[-.028,.144],bs:1.05,cs:1.474},
+/* granadas, kit, escudo, scanner e bomba: a frente do modelo olha para o jogador (cor própria, sem skin) */
+7:{f:'fumaca',p:[0,-.03,-.09],c:0xffffff,bs:1.3,cs:3.4},
+14:{f:'granada',p:[0,-.03,-.09],c:0xffffff,bs:1.3,cs:3.6},
+15:{f:'flash',p:[0,-.03,-.09],c:0xffffff,bs:1.3,cs:3.4},
+16:{f:'kit',p:[0,0,-.12],c:0xffffff,bs:1,cs:2},
+17:{f:'escudo',p:[0,-.02,-.1],c:0xffffff,bs:1.2,cs:2.6},
+29:{f:'scanner',p:[0,0,-.1],c:0xffffff,bs:1.2,cs:3},
+c4:{f:'bomba'}};
 async function loadArma(a){const [buf,t]=await Promise.all([fetch('modelos/arma_'+a.f+'.bin').then(r=>{if(!r.ok)throw new Error('arma '+r.status);return r.arrayBuffer()}),new THREE.TextureLoader().loadAsync('modelos/arma_'+a.f+'.jpg')]),n=new Uint32Array(buf,0,1)[0],hd=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,n))),geo={};
 for(const k in hd){const h=hd[k],g=new THREE.BufferGeometry();let o=4+n+h.o;const q=new Int16Array(buf,o,h.v*4),p=new Float32Array(h.v*3);for(let i=0;i<h.v;i++)for(let c=0;c<3;c++)p[i*3+c]=q[i*4+c]/16000-(a.o?a.o[c]:0);o+=h.v*8;g.setAttribute('position',new THREE.BufferAttribute(p,3));
 g.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(buf,o,h.v*4),4,true));o+=h.v*4;g.setAttribute('uv',new THREE.BufferAttribute(new Uint16Array(buf,o,h.v*2),2,true));o+=h.v*4;g.setIndex(new THREE.BufferAttribute(new Uint16Array(buf,o,h.i),1));geo[k]=g}
@@ -45,10 +73,13 @@ const ARMSH=s=>{s.fragmentShader=s.fragmentShader.replace('#include <map_fragmen
 function arma(i,k,col){const a=ARM[i];if(!a||!a.geo)return null;const m=new THREE.MeshLambertMaterial({map:a.map,color:col});m.onBeforeCompile=ARMSH;const g=new THREE.Mesh(a.geo[k],m),l=new THREE.Mesh(a.geo[k=='hi'?'ol':'olb'],OM);l.visible=!!S.ol;g.add(l);OL.push(l);return g}
 /* braço com luva em 1ª pessoa (mão direita). HND: por arma (ou por tipo), p = centro do punho, d = para onde aponta o polegar (eixo do cabo), e = para onde vai o antebraço */
 ARM.br={f:'braco',o:[0,-.11,-.12]};
-const HND={0:{p:[.01,-.105,.03],d:[-.1,.95,-.2],e:[.6,-.1,.8]},1:{p:[0,-.105,.046],d:[0,1,-.25],e:[.65,-.05,.75]},3:{p:[0,-.115,.03],d:[0,1,-.25],e:[.65,-.05,.75]},g:{p:[0,-.14,.07],d:[0,1,-.25],e:[.65,-.05,.75]},u:{p:[0,-.13,-.07],d:[0,1,-.1],e:[.65,-.1,.75]}};
-function handPose(a,i){const h=HND[i]||HND[W[i].util||W[i].cons?'u':'g'],x=new V3(...h.d).normalize().negate(),f=new V3(...h.e);f.addScaledVector(x,-f.dot(x)).normalize();
+const HND={0:{p:[.01,-.105,.03],d:[-.1,.95,-.2],e:[.6,-.1,.8]},1:{p:[0,-.105,.046],d:[0,1,-.25],e:[.65,-.05,.75]},3:{p:[0,-.115,.03],d:[0,1,-.25],e:[.65,-.05,.75]},4:{p:[0,-.15,.035],d:[0,1,-.35],e:[.65,-.05,.75]},
+/* m = armas com modelo próprio e o cabo no lugar padrão; s = escopetas seguradas pela coronha */
+m:{p:[0,-.125,.035],d:[0,1,-.25],e:[.65,-.05,.75]},s:{p:[0,-.11,.05],d:[0,.75,-.65],e:[.6,-.5,.75]},g:{p:[0,-.14,.07],d:[0,1,-.25],e:[.65,-.05,.75]},u:{p:[0,-.13,-.07],d:[0,1,-.1],e:[.65,-.1,.75]}};
+function handPose(a,i){const h=HND[i]||HND[W[i].util||W[i].cons?'u':!ARM[i]||!ARM[i].geo?'g':i==6||i==28?'s':'m'],x=new V3(...h.d).normalize().negate(),f=new V3(...h.e);f.addScaledVector(x,-f.dot(x)).normalize();
 /* no modelo o pulso é dobrado 30 graus: desconta para o antebraço ir na direção pedida */
 const z=f.clone().multiplyScalar(.866).addScaledVector(new V3().crossVectors(f,x),-.5),y=new V3().crossVectors(z,x);a.position.set(...h.p);a.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z));a.hi=i}
-for(const i in ARM)loadArma(ARM[i]).catch(e=>console.warn('Arma 3D não carregou, usando a de caixas',e));
+/* carrega três por vez, começando pelo braço e pelas armas iniciais; se a partida já começou, a que chega troca a de caixas na mão */
+{const q=[...new Set(['br','0','1','3','4','2',...Object.keys(ARM)])],nx=async()=>{while(q.length){const i=q.shift();try{await loadArma(ARM[i]);if(vm&&vm.guns&&vm.guns[i]&&ARM[i].p){const o=vm.guns[i],g=mkGun(+i);g.visible=o.visible;vm.remove(o);vm.add(g);vm.guns[i]=g;vm.arm.hi=null}}catch(e){console.warn('Arma 3D não carregou, usando a de caixas',e)}}};nx();nx();nx()}
 /* troca a arma na mão do soldado; as armas sem modelo usam a de caixas (g.gun) */
-function gunModel(g,i){if(g.gi===i)return;g.gi=i;if(g.g3)g.g3.parent.remove(g.g3);const m=g.g3=arma(i,'lo',ARM[i]&&ARM[i].c||SKN[0].c);if(m){m.rotation.y=Math.PI;const a=ARM[i],b=a.b||[0,0];m.scale.setScalar(a.bs||1.25);m.castShadow=!!S.fx;if(W[i].melee){m.rotation.set(-Math.PI/2,0,0);if(SLD.ok)m.position.set(.03,-.44,0);else m.position.y=-.74;g.knf.parent.add(m);return}if(SLD.ok)m.position.set(SGN[0],SGN[1],SGN[2]);else m.position.set(.2,.54,.5);m.position.y+=b[0];m.position.z+=b[1];g.gun.parent.add(m)}}
+function gunModel(g,i){if(g.gi===i&&(g.g3||!ARM[i]||!ARM[i].geo))return;g.gi=i;if(g.g3)g.g3.parent.remove(g.g3);const m=g.g3=arma(i,'lo',ARM[i]&&ARM[i].c||SKN[0].c);if(m){m.rotation.y=Math.PI;const a=ARM[i],b=a.b||[0,0];m.scale.setScalar(a.bs||1.25);m.castShadow=!!S.fx;if(W[i].melee){m.rotation.set(-Math.PI/2,0,0);if(SLD.ok)m.position.set(.03,-.44,0);else m.position.y=-.74;g.knf.parent.add(m);return}if(SLD.ok)m.position.set(SGN[0],SGN[1],SGN[2]);else m.position.set(.2,.54,.5);m.position.y+=b[0];m.position.z+=b[1];g.gun.parent.add(m)}}

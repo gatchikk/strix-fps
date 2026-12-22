@@ -83,9 +83,8 @@ const LTN=[8,2,9,3,4,10,5,12,6,13,11,7,14,15,3,4,2,9,18,19,20,21,22,29,14,15],RW
 function rollLoot(rare){const o=[];if(rare){o.push(['w',R()<.14?MY[R()*4|0]:RW[R()*RW.length|0]]);o.push(R()<.5?['h',16]:['e',17]);o.push(R()<.5?['e',17]:['w',[29,14,15,7][R()*4|0]]);if(R()<.4)o.push(['a',0])}
 else{const n=2+(R()<.35?1:0);for(let k=0;k<n;k++){const r=R();o.push(r<.42?['w',LTN[R()*LTN.length|0]]:r<.68?['h',16]:r<.9?['e',17]:['a',0])}}return o}
 function mkItemMesh(k,i){const g=new THREE.Group(),mt=(c,e,ei)=>new THREE.MeshLambertMaterial({color:c,emissive:e||0,emissiveIntensity:ei||.4}),bm=(w,h,d,x,y,z,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);g.add(o);return o};let c=0xffd24a,my=0;
-if(k=='w'){c=rcol(i);my=rar(i)==5;const a3=arma(i,'lo',SKN[0].c);if(a3){a3.rotation.y=Math.PI/2;a3.scale.setScalar(ARM[i].cs||2);g.add(a3)}else{const m=mt(c,c,my?.9:.4);bm(.9,.14,.26,0,0,0,m);bm(.22,.28,.2,-.28,-.15,0,m)}}
-else if(k=='h'){c=0xff4455;bm(.5,.4,.4,0,0,0,mt(0xffffff,0x555555));bm(.34,.1,.06,0,0,.21,mt(0xdd2222,0xdd2222));bm(.1,.34,.06,0,0,.21,mt(0xdd2222,0xdd2222))}
-else if(k=='e'){c=0x44aaff;bm(.42,.42,.18,0,0,0,mt(0x3399ff,0x3399ff)).rotation.z=.785}
+if(k=='w'){c=rcol(i);my=rar(i)==5;const a3=arma(i,'lo',SKN[0].c);if(a3){a3.rotation.y=W[i].util||W[i].cons?0:Math.PI/2;a3.scale.setScalar(ARM[i].cs||2);g.add(a3)}else{const m=mt(c,c,my?.9:.4);bm(.9,.14,.26,0,0,0,m);bm(.22,.28,.2,-.28,-.15,0,m)}}
+else if(k=='h'||k=='e'){c=k=='h'?0xff4455:0x44aaff;const j=k=='h'?16:17,a3=arma(j,'lo',0xffffff);if(a3){a3.scale.setScalar(ARM[j].cs);g.add(a3)}else if(k=='h'){bm(.5,.4,.4,0,0,0,mt(0xffffff,0x555555));bm(.34,.1,.06,0,0,.21,mt(0xdd2222,0xdd2222));bm(.1,.34,.06,0,0,.21,mt(0xdd2222,0xdd2222))}else bm(.42,.42,.18,0,0,0,mt(0x3399ff,0x3399ff)).rotation.z=.785}
 else{bm(.5,.3,.34,0,0,0,mt(0x3a6b2a,0x1a3a10));bm(.52,.06,.36,0,.1,0,mt(0xffd24a,0xffd24a))}
 bm(my?.12:.07,my?3.4:1.6,my?.12:.07,0,my?2:1.1,0,new THREE.MeshBasicMaterial({color:c}));return g}
 function addItem(k,i,p,ttl,am){const g=mkItemMesh(k,i),y=(p.y||0)+.35;g.position.set(p.x,y,p.z);sc.add(g);Items.push({k,i,p:new V3(p.x,y,p.z),y0:y,g,ttl:ttl==null?null:ttl,am:am||null,ph:R()*6,dead:0})}
