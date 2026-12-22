@@ -17,13 +17,14 @@ const c=w.melee?'m':w.cat=='util'||w.cat=='cons'?'u':'g',o=[1,2,3,4,5,6].map(j=>
 vm.position.x+=o[0];vm.position.y+=o[1];vm.position.z+=o[2];P.ox=o[0];P.oy=o[1];vm.rotation.x+=o[3];vm.rotation.y+=o[4];vm.rotation.z+=o[5];P.orr=[o[3],o[4],o[5]];if(q){gi.position.y=INST[c][2]*4*q*(1-q);gi.rotation.x=q<1?INST[c][3]*6.283*q:0}}
 function reload(){const w=W[P.cur],a=P.am[P.cur];if(w.melee||P.rl>0||a.m>=mg(P.cur)||a.r<=0)return;P.rl=w.zoom?2.5:1.6;SFX.reload()}
 function pUpdate(dt){const w=W[P.cur],a=P.am[P.cur];Mf=(K[KB.fire]||V.fire)?1:0;Mr=(K[KB.aim]||V.aim)?1:0;P.cr=(K[KB.crouch]||V.cr||(KB.crouch=='KeyC'&&K.ControlLeft))?1:0;P.eye+=((P.dead?.4:P.cr?1.15:1.65)-P.eye)*Math.min(1,dt*12);
-ads=Mr&&!P.rl&&!w.melee&&!w.util&&!P.dead?1:0;const sp=((K[KB.run]||V.run)&&!P.cr&&!ads?6.5:4.2)*(P.cr?.55:1)*(ads?.7:1)*(P.use>0?.6:1);
+/* faca na mão: anda e corre 20% mais rápido (não vale no paraquedas) */const fk=w.melee&&!P.air?1.2:1;
+ads=Mr&&!P.rl&&!w.melee&&!w.util&&!P.dead?1:0;const sp=((K[KB.run]||V.run)&&!P.cr&&!ads?6.5:4.2)*(P.cr?.55:1)*(ads?.7:1)*(P.use>0?.6:1)*fk;
 const f=(K[KB.fwd]?1:0)-(K[KB.back]?1:0)+V.jy,s=(K[KB.right]?1:0)-(K[KB.left]?1:0)+V.jx;let dx=0,dz=0;P.moving=!!(f||s);
 if(!(G.freeze>0)&&!P.dead){const l=Math.max(1,Math.hypot(f,s));dx=(-Math.sin(yaw)*f+Math.cos(yaw)*s)/l*sp*dt;dz=(-Math.cos(yaw)*f-Math.sin(yaw)*s)/l*sp*dt;if((K[KB.jump]||V.jump)&&P.gr)P.vy=7.5}
 else P.moving=false;if(P.air)airP(dt,dx,dz);else mv(P,dx,dz,dt);
 if(G.mode=='tac'){const bo=G.bomb,can=P.team==1&&!P.dead&&!(G.freeze>0)&&!(G.rdone>0)&&!bo.on&&P.gr&&inSite(P.p)>=0,cdf=P.team==2&&!P.dead&&bo.on&&!(G.rdone>0)&&P.p.distanceTo(bo.p)<2.5;
 if(can){if((K[KB.act]||V.act)&&!P.moving){G.plp=(G.plp||0)+dt;$('pb').textContent='Plantando... '+Math.min(100,G.plp/3.5*100|0)+'%';if(G.plp>=3.5){if(ONL.on&&ONL.role=='guest')onlSend({t:'plant',p:[P.p.x,P.p.y,P.p.z]});else plantBomb(P.p,P);P.money+=300;G.plp=0;$('pb').textContent=''}}else{G.plp=0;$('pb').textContent='Segure '+kn(KB.act)+' parado para plantar a bomba'}}else if(cdf){if((K[KB.act]||V.act)&&!P.moving){G.dfp=(G.dfp||0)+dt;$('pb').textContent='Desarmando... '+Math.min(100,G.dfp/5*100|0)+'%';if(G.dfp>=5){G.dfp=0;$('pb').textContent='';if(ONL.on&&ONL.role=='guest')onlSend({t:'defuse'});else bo.dz=1}}else{G.dfp=0;$('pb').textContent='Segure '+kn(KB.act)+' parado para desarmar a bomba'}}else if(G.plp||G.dfp||$('pb').textContent){G.plp=0;G.dfp=0;$('pb').textContent=''}}
-if(P.moving&&P.gr&&!P.cr){P.sd+=dt;if(P.sd>((K[KB.run]||V.run)?.28:.42)){P.sd=0;SFX.step()}}
+if(P.moving&&P.gr&&!P.cr){P.sd+=dt*fk;if(P.sd>((K[KB.run]||V.run)?.28:.42)){P.sd=0;SFX.step()}}
 if(P.rl>0){P.rl-=dt;if(P.rl<=0){const n=Math.min(mg(P.cur)-a.m,a.r);a.m+=n;a.r-=n}}
 P.cd-=dt;
 if(w.cons){const full=w.cons=='h'?P.hp>=100:P.sh>=100;if(Mf&&!P.dead&&!P.air&&!full&&!(G.freeze>0)){P.use=(P.use||0)+dt;$('pb').textContent='Usando '+w.n+'... '+Math.min(100,P.use*100|0)+'%';if(P.use>=1){P.use=0;if(w.cons=='h')P.hp=Math.min(100,P.hp+50);else P.sh=Math.min(100,P.sh+50);tn(700,.15,'sine',.2);a.m--;if(a.m<=0){P.o[P.cur]=0;fallback()}$('pb').textContent=''}}else{if(P.use)$('pb').textContent='';P.use=0}}
