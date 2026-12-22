@@ -27,3 +27,22 @@ return{bd,pl,l1,l2,ra,la,hi,lo,hk:1.25,sz:SJ[5][2]-SJ[0][2],sp:0,ph:0,at:0}}
 const SGN=[.13,.38,.44];
 /* longe da câmera usa a malha simples (a luneta conta como perto) */
 function sldLod(g,r){const d=cam.position.distanceTo(g.position)*cam.fov/85,far=d>(r.lo.visible?16:19);r.lo.visible=far;r.hi.visible=!far}
+/* ---------- armas 3D (Meshy) ---------- */
+/* Uma entrada por arma de W: f = arquivo (tools/meshy_arma.py), p = posição na mão em 1ª pessoa, m = altura e distância do clarão do tiro */
+/* Sem o arquivo, a arma continua sendo a de caixas (mkGun). */
+const ARM={1:{f:'pistola',p:[0,-.02,-.09],m:[.06,-.31]}};
+async function loadArma(a){const [buf,t]=await Promise.all([fetch('modelos/arma_'+a.f+'.bin').then(r=>{if(!r.ok)throw new Error('arma '+r.status);return r.arrayBuffer()}),new THREE.TextureLoader().loadAsync('modelos/arma_'+a.f+'.jpg')]),n=new Uint32Array(buf,0,1)[0],hd=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,n))),geo={};
+for(const k in hd){const h=hd[k],g=new THREE.BufferGeometry();let o=4+n+h.o;const q=new Int16Array(buf,o,h.v*4),p=new Float32Array(h.v*3);for(let i=0;i<h.v;i++)for(let c=0;c<3;c++)p[i*3+c]=q[i*4+c]/16000;o+=h.v*8;g.setAttribute('position',new THREE.BufferAttribute(p,3));
+g.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(buf,o,h.v*4),4,true));o+=h.v*4;g.setAttribute('uv',new THREE.BufferAttribute(new Uint16Array(buf,o,h.v*2),2,true));o+=h.v*4;g.setIndex(new THREE.BufferAttribute(new Uint16Array(buf,o,h.i),1));geo[k]=g}
+geo.ol=armOl(geo.lo,.007);geo.olb=armOl(geo.lo,.03);t.anisotropy=4;a.map=t;a.geo=geo}
+/* contorno: malha simples inflada; soma as normais dos vértices no mesmo ponto para não abrir nas quinas */
+function armOl(g,d){const p=g.attributes.position,n=g.attributes.normal,e=new THREE.BufferGeometry(),o=new Float32Array(p.count*3),s={},ky=i=>[0,1,2].map(c=>Math.round(p.array[i*3+c]*8000)).join();
+for(let i=0;i<p.count;i++)(s[ky(i)]=s[ky(i)]||new V3()).add(new V3(n.getX(i),n.getY(i),n.getZ(i)));for(const k in s)s[k].normalize();
+for(let i=0;i<p.count;i++){const v=s[ky(i)];o[i*3]=p.getX(i)+v.x*d;o[i*3+1]=p.getY(i)+v.y*d;o[i*3+2]=p.getZ(i)+v.z*d}e.setAttribute('position',new THREE.BufferAttribute(o,3));e.setIndex(g.index);return e}
+/* a cor do material é a da skin e só pinta a máscara (metade de baixo da textura); o resto fica com a cor do modelo */
+const ARMSH=s=>{s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>','vec3 aC=texture2D(map,vec2(vUv.x,.5+.5*vUv.y)).rgb;float aM=texture2D(map,vec2(vUv.x,.5*vUv.y)).g;diffuseColor.rgb=mix(aC,diffuseColor.rgb*dot(aC,vec3(.3,.59,.11))/.66,aM);').replace('#include <emissivemap_fragment>','totalEmissiveRadiance*=aM;')};
+/* malha da arma i ('hi' em 1ª pessoa, 'lo' nos soldados e no chão) ou null se o arquivo não carregou */
+function arma(i,k,col){const a=ARM[i];if(!a||!a.geo)return null;const m=new THREE.MeshLambertMaterial({map:a.map,color:col});m.onBeforeCompile=ARMSH;const g=new THREE.Mesh(a.geo[k],m),l=new THREE.Mesh(a.geo[k=='hi'?'ol':'olb'],OM);l.visible=!!S.ol;g.add(l);OL.push(l);return g}
+for(const i in ARM)loadArma(ARM[i]).catch(e=>console.warn('Arma 3D não carregou, usando a de caixas',e));
+/* troca a arma na mão do soldado; as armas sem modelo usam a de caixas (g.gun) */
+function gunModel(g,i){if(g.gi===i)return;g.gi=i;if(g.g3)g.g3.parent.remove(g.g3);const m=g.g3=arma(i,'lo',SKN[0].c);if(m){m.rotation.y=Math.PI;m.scale.setScalar(1.25);m.castShadow=!!S.fx;if(SLD.ok)m.position.set(SGN[0],SGN[1],SGN[2]);else m.position.set(.2,.54,.5);g.gun.parent.add(m)}}
