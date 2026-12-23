@@ -1,7 +1,7 @@
 /* Strix FPS — feedback de dano, abates e entidades */
 /* ---------- feedback ---------- */
 function msg(t,ms=2500){$('msg').textContent=t;clearTimeout(msg.i);msg.i=setTimeout(()=>$('msg').textContent='',ms)}
-function kfd(a,b,h){const d=document.createElement('div');d.innerHTML=`<span style="color:${a===P?BC[S.body]:'#fff'}">${a?tagH(a.tag)+esc(a.name):'Zona'}</span> ${h?'🎯':'➜'} ${tagH(b.tag)}${esc(b.name)}`;$('kf').prepend(d);setTimeout(()=>d.remove(),5000)}
+function kfd(a,b,h){const d=document.createElement('div');d.innerHTML=`<span style="color:${a===P?BC[S.body]:'#fff'}">${a?tagH(a.tag)+esc(a.name):'Zona'}</span> ${ico(h?'skull':'arrow')} ${tagH(b.tag)}${esc(b.name)}`;$('kf').prepend(d);setTimeout(()=>d.remove(),5000)}
 function hm(h){if(G&&G.st&&!W[P.cur].melee&&!W[P.cur].util)G.st.hi++;const e=$('hmk');e.style.opacity=1;e.style.color=h?'#f33':'#fff';setTimeout(()=>e.style.opacity=0,130);h?SFX.head():SFX.hit()}
 function dmg(e,n,by,head){if(e.dead||G.over||(ONL.on&&ONL.role=='guest'))return;if(G.mode=='br'&&by&&!by.isP&&!e.isP&&!e.gl)n*=brBB();if(by&&by!==e&&by.team&&by.team==e.team)return;if(head)n*=2.5;
 if(e.sh>0){const a=Math.min(e.sh,n);e.sh-=a;n-=a}if(e.armor>0&&n>0){const a=Math.min(e.armor,n*.5);e.armor-=a;n-=a*.5}if(by===P&&!e.isP&&G.st)G.st.dm+=Math.max(0,Math.min(n,e.hp));e.hp-=n;if(by===P&&!e.isP)hm(head);if(ONL.on&&ONL.role=='host'){if(e.rem)sendTo(e.conn,{t:'hp',hp:Math.max(0,e.hp),ar:e.armor});if(by&&by.rem&&by!==e)sendTo(by.conn,{t:'hit',h:head?1:0})}
@@ -51,11 +51,11 @@ else if(l.t=='a'){e.armor=Math.min(100,(e.armor||0)+50);if(e.isP)msg('Colete +50
 /* ---------- avisos de abate e de morte ---------- */
 const KN=['','ABATE','ABATE DUPLO','ABATE TRIPLO','ABATE QUÁDRUPLO'];
 function killNote(e,h,first){const n=performance.now();P.kc=n-(P.lk||0)<4000?(P.kc||0)+1:1;P.lk=n;const k=P.kc,el=$('kn');
-const big=first?'PRIMEIRO ABATE':(KN[k]||'MASSACRE ×'+k),sub=[];if(first&&k>1)sub.push(KN[k]||'×'+k);if(h)sub.push('🎯 Na cabeça');sub.push(esc(e.name||'Alvo'));
+const big=first?'PRIMEIRO ABATE':(KN[k]||'MASSACRE ×'+k),sub=[];if(first&&k>1)sub.push(KN[k]||'×'+k);if(h)sub.push('Na cabeça');sub.push(esc(e.name||'Alvo'));
 el.innerHTML='<b></b><small></small>';el.firstChild.textContent=big;el.lastChild.textContent=sub.join(' · ');el.className='';void el.offsetWidth;el.className='on'+(first||k>1?' gold':'');clearTimeout(killNote.t);killNote.t=setTimeout(()=>el.className='',1700);
 const f=first?660:740+Math.min(k,5)*90;tn(f,.11,'sine',.22,1);setTimeout(()=>tn(f*1.5,.16,'sine',.2,1),70);if(first||k>1)setTimeout(()=>tn(f*2,.2,'sine',.16,1),150)}
 function deathNote(by){if(!by||by===P){msg('Você foi eliminado',4000);return}const wi=by.rem&&by.wv!=null?by.wv:by.isP?null:by.w,wn=wi!=null&&W[wi]?W[wi].n:'',d=Math.round(by.p.distanceTo(P.p));
-msg('Morto por '+esc(by.name)+(wn?' · '+wn:'')+' · '+d+' m'+(!(ONL.on&&ONL.role=='guest')&&by.hp>0?' · ele ficou com ❤ '+Math.ceil(by.hp):''),4500)}
+msg('Morto por '+esc(by.name)+(wn?' · '+wn:'')+' · '+d+' m'+(!(ONL.on&&ONL.role=='guest')&&by.hp>0?' · ele ficou com '+Math.ceil(by.hp)+' de vida':''),4500)}
 /* ---------- espectador (Tático): segue um colega vivo depois que você morre ---------- */
 const SPEC={t:null,f:new V3(0,0,1),cp:null,eh:0};
 function specList(){return Bots.filter(b=>!b.dead&&b.team==P.team&&b.team)}
@@ -68,4 +68,4 @@ const t=SPEC.t;
 if(!t.rem)SPEC.f.set(Math.sin(t.yaw),0,Math.cos(t.yaw));else{if(!SPEC.lp)SPEC.lp=t.p.clone();const mv=t.p.clone().sub(SPEC.lp).setY(0);if(mv.length()>.02)SPEC.f.lerp(mv.normalize(),Math.min(1,dt*4)).normalize();SPEC.lp.copy(t.p)}
 const head=new V3(t.p.x,t.p.y+1.7,t.p.z),back=SPEC.f.clone().multiplyScalar(-1).add(new V3(0,.35,0)).normalize(),dist=Math.max(.8,Math.min(3.6,wall(head,back,3.6)-.3)),want=head.clone().addScaledVector(back,dist);
 if(!SPEC.cp)SPEC.cp=want.clone();else SPEC.cp.lerp(want,Math.min(1,dt*6));cam.position.copy(SPEC.cp);cam.lookAt(head.x+SPEC.f.x*4,head.y-.2,head.z+SPEC.f.z*4);
-el.style.display='block';$('cr').style.visibility='hidden';el.textContent='👁 Assistindo '+t.name+' · ❤ '+Math.max(0,Math.ceil(t.hp))+(l.length>1?' · '+(TOUCH?'toque em atirar':'clique ou '+kn(KB.jump))+' troca':'');return 1}
+el.style.display='block';$('cr').style.visibility='hidden';setH(el,ico('eye')+' Assistindo '+esc(t.name)+' · '+ico('heart')+' '+Math.max(0,Math.ceil(t.hp))+(l.length>1?' · '+(TOUCH?'toque em atirar':'clique ou '+kn(KB.jump))+' troca':''));return 1}

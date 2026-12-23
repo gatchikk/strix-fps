@@ -13,13 +13,13 @@ const j=await sbf('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:
 async function rpc(fn,args){const o=()=>({method:'POST',body:JSON.stringify(args||{})});let t=await sbTok();
 try{return await sbf('/rest/v1/rpc/'+fn,o(),t)}catch(e){if(e.code===401){t=await sbTok(true);return sbf('/rest/v1/rpc/'+fn,o(),t)}throw e}}
 function errTxt(e){const m=String((e&&e.message)||e);const T=[['Invalid login','E-mail ou senha incorretos'],['already registered','Esse e-mail já tem conta — use Entrar'],['not confirmed','Confirme seu e-mail antes de entrar (veja sua caixa de entrada)'],['at least 6','A senha precisa ter 6 ou mais caracteres'],['invalid format','E-mail inválido'],['valid email','E-mail inválido'],['rate limit','Muitas tentativas — espere um pouco'],['no_chest','Você não tem baús'],['no_coins','Moedas insuficientes'],['need3','Precisa de 3 skins dessa raridade não equipadas'],['not_authenticated','Sessão expirada — entre de novo'],['tag_not_owned','Você não tem essa tag'],['not_owned','Você não tem essa skin'],['bad_username','Use de 3 a 14 letras, números ou _ (sem espaços)'],['blocked_username','Esse nome não é permitido'],['username_taken','Esse nome já está em uso'],['username_cooldown','Você só pode trocar o nome 1 vez por semana'],['same password','Escolha uma senha diferente da anterior']];for(const q of T)if(m.includes(q[0]))return q[1];return m}
-let PRO={};const VER='v2026.12.20-f';
+let PRO={};const VER='v2026.12.23-a';
 const TAGS={dono:{n:'DONO',c:'#ff5a3c',t:'#fff',d:'Criador do Strix FPS.'},veterano:{n:'VETERANO',c:'#ffc233',t:'#1a1204',d:'Jogou o Strix FPS nos primeiros dias, quando o jogo ainda era pequeno.'}};
 const tagH=t=>TAGS[t]?`<span class="tg" style="background:${TAGS[t].c};color:${TAGS[t].t}">${TAGS[t].n}</span>`:'';
 const myTag=()=>(ACC.on&&PRO.tag_eq)||'';
 const setInv=p=>{INV={coins:p.coins,chests:p.chests,own:p.own||{},eq:p.eq||{}};PRO={username:p.username||'',matches:p.matches|0,wins:p.wins|0,kills:p.kills|0,tags:p.tags||[],tag_eq:p.tag_eq||''};shopBadge()};
 const guestInv=()=>{INV={coins:0,chests:2,own:{},eq:{}};try{const j=JSON.parse(localStorage.getItem('arenafps_v1'));if(j&&j.own)INV=j}catch(e){}};
-function accUI(){if(typeof pgUI=='function')pgUI();$('accs').innerHTML=ACC.on?'☁ '+tagH(PRO.tag_eq)+esc(PRO.username||ACC.email):'👤 Convidado';$('tgb').style.display=ACC.on?'':'none';$('accb').textContent=ACC.on?'Sair':'Entrar';$('unb').style.display=ACC.on?'':'none';
+function accUI(){if(typeof pgUI=='function')pgUI();$('accs').innerHTML=ACC.on?ico('cloud')+' '+tagH(PRO.tag_eq)+esc(PRO.username||ACC.email):ico('user')+' Convidado';$('tgb').style.display=ACC.on?'':'none';$('accb').textContent=ACC.on?'Sair':'Entrar';$('unb').style.display=ACC.on?'':'none';
 $('accst').textContent=ACC.on?'Partidas '+PRO.matches+' · Vitórias '+PRO.wins+' · Abates '+PRO.kills:'';
 if(ACC.on&&PRO.username){$('nick').value=PRO.username;$('nick').readOnly=true}else $('nick').readOnly=false}
 async function accLoad(){const p=await rpc('get_profile');ACC.on=1;ACC.email=SES.email;setInv(p);accUI();if(!PRO.username)openUnm()}
@@ -71,14 +71,14 @@ $('rkme').textContent=r.me.rank?'Sua posição: #'+r.me.rank+' · '+r.me.w+' vit
 catch(e){t.innerHTML='';row([errTxt(e)])}};
 $('rkx').onclick=()=>$('rk').classList.remove('on');
 function tagsUI(){const l=$('tgl');l.innerHTML='';const own=PRO.tags||[];
-Object.keys(TAGS).forEach(t=>{const d=document.createElement('div');d.className='tgrow';const has=own.includes(t);d.innerHTML='<div>'+tagH(t)+'<span class="tgd">'+TAGS[t].d+'</span></div>';const b=document.createElement('button');if(has){const on=PRO.tag_eq==t;b.textContent=on?'Em uso ✓':'Usar';b.disabled=on;b.onclick=()=>eqTag(t)}else{b.textContent='🔒 Bloqueada';b.disabled=true}d.appendChild(b);l.appendChild(d)});
+Object.keys(TAGS).forEach(t=>{const d=document.createElement('div');d.className='tgrow';const has=own.includes(t);d.innerHTML='<div>'+tagH(t)+'<span class="tgd">'+TAGS[t].d+'</span></div>';const b=document.createElement('button');if(has){const on=PRO.tag_eq==t;b.textContent=on?'Em uso ✓':'Usar';b.disabled=on;b.onclick=()=>eqTag(t)}else{b.innerHTML=ico('lock')+' Bloqueada';b.disabled=true}d.appendChild(b);l.appendChild(d)});
 const n=document.createElement('div');n.className='tgrow';const nb=document.createElement('button');nb.textContent=PRO.tag_eq?'Não mostrar nenhuma tag':'Nenhuma tag em uso';nb.disabled=!PRO.tag_eq;nb.onclick=()=>eqTag(null);n.appendChild(nb);l.appendChild(n)}
 async function eqTag(t){try{setInv(await rpc('set_tag',{p_tag:t}));accUI();tagsUI()}catch(e){alert(errTxt(e))}}
 $('tgb').onclick=()=>{tagsUI();$('tgs').classList.add('on')};$('tgx').onclick=()=>$('tgs').classList.remove('on');
 $('ver').textContent='Strix FPS '+VER;
-(async()=>{accUI();const ha=await hashAuth();if(ha=='rec'||ha=='err')return;if(SES){try{await accLoad()}catch(e){if(e.code!=='net'){SES=null;sesSave()}else $('accs').textContent='👤 Convidado (sem conexão)'}}
+(async()=>{accUI();const ha=await hashAuth();if(ha=='rec'||ha=='err')return;if(SES){try{await accLoad()}catch(e){if(e.code!=='net'){SES=null;sesSave()}else $('accs').innerHTML=ico('user')+' Convidado (sem conexão)'}}
 })();
 /* conta: não pede ao abrir; oferece no fim da partida (1ª partida e depois a cada 5 se a pessoa disser 'agora não') */
 function savePrompt(){const el=$('sav');el.style.display='none';if(ACC.on)return;let n=0,d=null;try{n=(+localStorage.getItem('arenafps_gm')||0)+1;localStorage.setItem('arenafps_gm',n);d=localStorage.getItem('arenafps_guest')}catch(e){}
-if(d!=null&&n-(+d||0)<5)return;$('savt').textContent='💾 Gostou? Crie uma conta grátis para guardar nível, moedas, baús e skins na nuvem, entrar no ranking e jogar em qualquer aparelho.';el.style.display=''}
+if(d!=null&&n-(+d||0)<5)return;$('savt').textContent='Gostou? Crie uma conta grátis para guardar nível, moedas, baús e skins na nuvem, entrar no ranking e jogar em qualquer aparelho.';el.style.display=''}
 $('savb').onclick=()=>{$('acc').classList.add('on')};$('savx').onclick=()=>{let n=0;try{n=+localStorage.getItem('arenafps_gm')||0;localStorage.setItem('arenafps_guest',n)}catch(e){}$('sav').style.display='none'};
