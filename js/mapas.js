@@ -1,18 +1,27 @@
-/* Strix FPS — mapas do Tático: lista, mapa Telhados e caminho dos bots */
-/* TMAP: n = nome, s = centro dos sites A e B, nav = bots usam a grade de caminho.
+/* Strix FPS — mapas do Tático: lista, peças comuns, mapa Telhados e caminho dos bots (o mapa Pátio está em patio.js) */
+/* TMAP: n = nome, s = centro dos sites A e B.
    S.mapa é a escolha do jogador (SORT = sorteado); MAPA é o mapa da partida atual, escolhido em start() ou pelo anfitrião. */
-const TMAP=[{n:'Pátio',s:[[-28,-20],[28,-20]]},{n:'Telhados',s:[[-27,-20],[28,-12]],nav:1}],SORT=TMAP.length;
+const TMAP=[{n:'Pátio',s:[[-30,-19.5],[29,-15.5]]},{n:'Telhados',s:[[-27,-20],[28,-12]]}],SORT=TMAP.length;
 let MAPA=0,SITES=TMAP[0].s,NAV=null;
 const mapaDe=v=>v==SORT?R()*TMAP.length|0:TMAP[v]?v|0:0;
 
 /* ---------- peças: caixas juntadas numa malha só, para o celular desenhar o mapa em poucas chamadas ---------- */
-/* cada peça é [x, y do centro, z, largura, altura, profundidade, cor, giro] */
+/* cada peça é [x, y do centro, z, largura, altura, profundidade, cor, giro, afina, inclinação x, inclinação z]; afina = [kx,kz] encolhe o topo (0 = ponta), para telhado e morro */
 function junta(l,basic,ex=0){const p=[],n=[],c=[],ix=[],m=new THREE.Matrix4(),e=new THREE.Euler(),v=new V3(),col=new THREE.Color();
-for(const q of l){const g=shg(new THREE.BoxGeometry(q[3]+ex,q[4]+ex,q[5]+ex)),a=g.attributes,b=p.length/3;m.makeRotationFromEuler(e.set(0,q[7]||0,0));col.set(q[6]);
+for(const q of l){const g=new THREE.BoxGeometry(q[3]+ex,q[4]+ex,q[5]+ex),a=g.attributes,b=p.length/3;if(q[8]){for(let i=0;i<a.position.count;i++)if(a.position.getY(i)>0)a.position.setXYZ(i,a.position.getX(i)*q[8][0],a.position.getY(i),a.position.getZ(i)*q[8][1]);g.computeVertexNormals()}shg(g);m.makeRotationFromEuler(e.set(q[9]||0,q[7]||0,q[10]||0,'YXZ'));col.set(q[6]);
 for(let i=0;i<a.position.count;i++){v.fromBufferAttribute(a.position,i).applyMatrix4(m);p.push(v.x+q[0],v.y+q[1],v.z+q[2]);v.fromBufferAttribute(a.normal,i).applyMatrix4(m);n.push(v.x,v.y,v.z);const s=basic?1:a.color.getX(i);c.push(col.r*s,col.g*s,col.b*s)}
 for(const i of g.index.array)ix.push(i+b)}
 const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.setIndex(ix);return g}
 function telaTex(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.anisotropy=Math.min(4,rd.capabilities.getMaxAnisotropy());return t}
+/* pinturas no chão ou na parede: círculo do site, setas e desenhos do index.html */
+const plac=(t,x,y,z,w,h,ry,chao,lamb)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE[lamb?'MeshLambertMaterial':'MeshBasicMaterial']({map:t,transparent:true,depthWrite:false}));m.position.set(x,y,z);if(chao)m.rotation.x=-Math.PI/2;else m.rotation.y=ry;sc.add(m);return m},
+alvo=(l,c)=>telaTex(512,512,g=>{g.strokeStyle=c;g.lineWidth=20;g.beginPath();g.arc(256,256,244,0,7);g.stroke();g.globalAlpha=.16;g.fillStyle=c;g.fill();g.globalAlpha=.95;g.fillStyle=c;g.font='700 300px "Chakra Petch",Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(l,256,274)}),
+seta=(l,c,e)=>telaTex(256,128,g=>{g.fillStyle=c;g.font='700 116px "Chakra Petch",Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(l,e?176:80,70);g.translate(e?70:186,64);if(e)g.scale(-1,1);g.fillRect(-46,-11,52,22);g.beginPath();g.moveTo(2,-36);g.lineTo(46,0);g.lineTo(2,36);g.fill()});
+const sim=(g,id,x,y,s)=>document.querySelectorAll('#'+id+' path').forEach(p=>{g.save();g.translate(x,y);g.scale(s,s);g.fillStyle=p.getAttribute('fill')||'#f3eee6';g.fill(new Path2D(p.getAttribute('d')));g.restore()});
+/* céu em degradê (h horizonte, z alto) e o disco da lua ou do sol, na direção d */
+function ceuGrad(h0,z0,e){const R0=300,sg=new THREE.SphereGeometry(R0,18,12),a=sg.attributes.position,cl=[],z=new THREE.Color(z0),h=new THREE.Color(h0),t=new THREE.Color();for(let i=0;i<a.count;i++){t.copy(h).lerp(z,Math.pow(Math.max(0,a.getY(i)/R0),e));cl.push(t.r,t.g,t.b)}sg.setAttribute('color',new THREE.Float32BufferAttribute(cl,3));
+SKY=new THREE.Mesh(sg,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide,fog:false,depthWrite:false}));SKY.renderOrder=-4;SKY.frustumCulled=false;sc.add(SKY)}
+function astro(d,s,o,t,k){const m=new THREE.Mesh(new THREE.PlaneGeometry(s,s),new THREE.MeshBasicMaterial({map:t,transparent:true,opacity:o,fog:false,depthWrite:false}));m.position.set(...d).normalize().multiplyScalar(k);m.lookAt(0,0,0);m.renderOrder=-2;SKY.add(m)}
 
 /* ---------- Telhados: cobertura de prédio à noite, a mesma cidade do menu ---------- */
 function buildTelhados(){const CEU=0x1b2950,PA=0x5d6c96,PB=0x76628a,CAP=0x93a3cc,PISO=0x66708c,MAD=0xb87a45,MET=0x8794ab,VER=0x6d8a63;
@@ -85,21 +94,16 @@ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32Bu
 const t=telaTex(64,64,x=>{const r=x.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.5,'rgba(255,255,255,.35)');r.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=r;x.fillRect(0,0,64,64)});
 sc.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:t,vertexColors:true,transparent:true,opacity:.5,blending:THREE.AdditiveBlending,depthWrite:false,fog:false})))}
 /* pinturas: heliponto, site B, setas e letreiro */
-const plac=(t,x,y,z,w,h,ry,chao,lamb)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE[lamb?'MeshLambertMaterial':'MeshBasicMaterial']({map:t,transparent:true,depthWrite:false}));m.position.set(x,y,z);if(chao)m.rotation.x=-Math.PI/2;else m.rotation.y=ry;sc.add(m);return m},
-alvo=(l,c)=>telaTex(512,512,g=>{g.strokeStyle=c;g.lineWidth=20;g.beginPath();g.arc(256,256,244,0,7);g.stroke();g.globalAlpha=.16;g.fillStyle=c;g.fill();g.globalAlpha=.95;g.fillStyle=c;g.font='700 300px "Chakra Petch",Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(l,256,274)}),
-seta=(l,c,e)=>telaTex(256,128,g=>{g.fillStyle=c;g.font='700 116px "Chakra Petch",Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(l,e?176:80,70);g.translate(e?70:186,64);if(e)g.scale(-1,1);g.fillRect(-46,-11,52,22);g.beginPath();g.moveTo(2,-36);g.lineTo(46,0);g.lineTo(2,36);g.fill()});
 const cA='#ff9a2e',cB='#4ab0ff';plac(alvo('A',cA),-27,.96,-20,14,14,0,1);plac(alvo('B',cB),28,.02,-12,14,14,0,1);label('A',-27,-20);label('B',28,-12);
 plac(seta('A',cA,1),-16.2,2.1,24.09,3.4,1.7,0);plac(seta('B',cB,0),16.6,2.1,23.09,3.4,1.7,0);
 plac(seta('A',cA,0),-12,2.4,-24.09,3.2,1.6,Math.PI);plac(seta('B',cB,1),19.5,2.4,-24.49,3.2,1.6,Math.PI);plac(seta('A',cA,1),-3.4,2.6,-17.91,2.8,1.4,0);plac(seta('B',cB,0),3.4,2.6,-17.91,2.8,1.4,0);
-const sim=(g,id,x,y,s)=>document.querySelectorAll('#'+id+' path').forEach(p=>{g.save();g.translate(x,y);g.scale(s,s);g.fillStyle=p.getAttribute('fill')||'#f3eee6';g.fill(new Path2D(p.getAttribute('d')));g.restore()}),
-let3=telaTex(512,128,g=>{sim(g,'i-strix',8,8,1.75);sim(g,'i-marca',146,16,1.02)});
+const let3=telaTex(512,128,g=>{sim(g,'i-strix',8,8,1.75);sim(g,'i-marca',146,16,1.02)});
 v(-8.9,3.55,11,.1,2.3,8.2,0x18213c);plac(let3,-8.82,3.55,11,7.6,1.9,Math.PI/2);
 /* céu: degradê, lua do menu, estrelas e a cidade em volta */
-{const R0=300,sg=new THREE.SphereGeometry(R0,18,12),a=sg.attributes.position,cl=[],z=new THREE.Color(0x0b1230),h=new THREE.Color(CEU),t=new THREE.Color();for(let i=0;i<a.count;i++){t.copy(h).lerp(z,Math.pow(Math.max(0,a.getY(i)/R0),.6));cl.push(t.r,t.g,t.b)}sg.setAttribute('color',new THREE.Float32BufferAttribute(cl,3));
-SKY=new THREE.Mesh(sg,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide,fog:false,depthWrite:false}));SKY.renderOrder=-4;SKY.frustumCulled=false;sc.add(SKY);
-const p=[];for(let i=0;i<260;i++){const b=R()*6.283,y=.12+R()*.85,r=Math.sqrt(1-y*y);p.push(Math.cos(b)*r*290,y*290,Math.sin(b)*r*290)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));const st=new THREE.Points(g,new THREE.PointsMaterial({color:0xcfdcff,size:1.3,fog:false,transparent:true,opacity:.75,depthWrite:false}));st.renderOrder=-3;SKY.add(st);
-const lua=(s,o,t,k)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(s,s),new THREE.MeshBasicMaterial({map:t,transparent:true,opacity:o,fog:false,depthWrite:false}));m.position.set(.42,.36,-.83).normalize().multiplyScalar(k);m.lookAt(0,0,0);m.renderOrder=-2;SKY.add(m)};
-lua(150,.8,telaTex(128,128,c=>{const q=c.createRadialGradient(64,64,20,64,64,64);q.addColorStop(0,'rgba(255,200,150,.55)');q.addColorStop(1,'rgba(40,60,110,0)');c.fillStyle=q;c.fillRect(0,0,128,128)}),281);lua(52,1,luaTex(),280)}
+ceuGrad(CEU,0x0b1230,.6);
+{const p=[];for(let i=0;i<260;i++){const b=R()*6.283,y=.12+R()*.85,r=Math.sqrt(1-y*y);p.push(Math.cos(b)*r*290,y*290,Math.sin(b)*r*290)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));const st=new THREE.Points(g,new THREE.PointsMaterial({color:0xcfdcff,size:1.3,fog:false,transparent:true,opacity:.75,depthWrite:false}));st.renderOrder=-3;SKY.add(st);
+const LD=[.42,.36,-.83];
+astro(LD,150,.8,telaTex(128,128,c=>{const q=c.createRadialGradient(64,64,20,64,64,64);q.addColorStop(0,'rgba(255,200,150,.55)');q.addColorStop(1,'rgba(40,60,110,0)');c.fillStyle=q;c.fillRect(0,0,128,128)}),281);astro(LD,52,1,luaTex(),280)}
 {const b=[],w=[];for(let r=0;r<3;r++){const n=[22,26,30][r],D=[66,92,124][r];for(let i=0;i<n;i++){const a=(i+R()*.5)/n*6.283,x=Math.cos(a)*(D+R()*10),z=Math.sin(a)*(D+R()*10),W0=9+R()*8,al=[-4,3,10][r]+R()*[9,17,26][r],ry=-a+Math.PI/2,cs0=Math.cos(ry),sn=Math.sin(ry);b.push([x,(al-45)/2,z,W0,al+45,W0,[0x2c3c6b,0x35477c,0x3e5290][r],ry]);
 /* janelas só na face virada para o mapa */
 const nx=-Math.cos(a),nz=-Math.sin(a);for(let u=-W0/2+1;u<W0/2-.6;u+=1.7)for(let y=al-1.6;y>al-26&&y>-14;y-=2)if(R()<.26)w.push([x+nx*(W0/2+.06)+cs0*u,y,z+nz*(W0/2+.06)-sn*u,.75,1,.12,R()<.78?0xffb066:R()<.5?0xff7a4c:0x8fc0ff,ry])}}
