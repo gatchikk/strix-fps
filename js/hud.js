@@ -2,7 +2,7 @@
 /* ---------- HUD ---------- */
 function mini(){const c=$('mini').getContext('2d'),s=75/45,fx=-Math.sin(yaw),fz=-Math.cos(yaw),rx=Math.cos(yaw),rz=-Math.sin(yaw);
 const pt=(x,z)=>{const dx=x-P.p.x,dz=z-P.p.z;return[75+(dx*rx+dz*rz)*s,75-(dx*fx+dz*fz)*s]};c.clearRect(0,0,150,150);c.save();c.beginPath();c.arc(75,75,75,0,7);c.fillStyle='#0009';c.fill();c.clip();
-c.fillStyle='#9ab8';for(const o of Cs){if(Math.abs(o.a-P.p.x)>70&&Math.abs(o.b-P.p.x)>70)continue;c.beginPath();[[o.a,o.c],[o.b,o.c],[o.b,o.d],[o.a,o.d]].forEach((q,i)=>{const p=pt(q[0],q[1]);i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])});c.fill()}
+for(const o of Cs){c.fillStyle=o.fl?'#9ab3':'#9ab8';if(Math.abs(o.a-P.p.x)>70&&Math.abs(o.b-P.p.x)>70)continue;c.beginPath();[[o.a,o.c],[o.b,o.c],[o.b,o.d],[o.a,o.d]].forEach((q,i)=>{const p=pt(q[0],q[1]);i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1])});c.fill()}
 if(G.z){const p=pt(0,0);c.strokeStyle='#38f';c.lineWidth=3;c.beginPath();c.arc(p[0],p[1],G.z.r*s,0,7);c.stroke()}
 if(G.mode=='br')for(const ch of Chests)if(!ch.open){const p=pt(ch.p.x,ch.p.z);c.fillStyle='#fc3';c.fillRect(p[0]-2,p[1]-2,4,4)}
 if(G.hz)for(const h of G.hz){const p=pt(h.x,h.z),a=h.t<h.warn;c.fillStyle=a?'#f224':(h.ty=='gas'?'#5f23':'#fe33');c.strokeStyle=a?'#f44':(h.ty=='gas'?'#6f3':'#fe4');c.lineWidth=2;c.beginPath();c.arc(p[0],p[1],h.r*s,0,7);c.fill();c.stroke()}

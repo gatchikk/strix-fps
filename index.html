@@ -67,7 +67,7 @@
 <div id="menu" class="ov on"><div class="shell">
 <header class="brand"><svg class="logo" aria-hidden="true"><use href="#i-strix"/></svg><h1 aria-label="Strix FPS"><svg class="marca" viewBox="0 0 326 100" aria-hidden="true"><use href="#i-marca"/></svg><span aria-hidden="true">FPS</span></h1></header>
 <section class="modes" aria-label="Modos de jogo">
-<button class="mode" data-m="tac"><svg class="ic" aria-hidden="true"><use href="#i-bomb"/></svg><span><b>Tático 5v5</b><small>Plante ou desarme a bomba, com fase de compra.</small></span></button>
+<button class="mode" id="tacb"><svg class="ic" aria-hidden="true"><use href="#i-bomb"/></svg><span><b>Tático 5v5</b><small>Plante ou desarme a bomba, com fase de compra.</small></span></button>
 <button class="mode" id="brb"><svg class="ic" aria-hidden="true"><use href="#i-chute"/></svg><span><b>Battle Royale</b><small>Pouse, saqueie e sobreviva à zona.</small></span></button>
 <button class="mode" data-m="duel"><svg class="ic" aria-hidden="true"><use href="#i-sword"/></svg><span><b>Duelo 1v1</b><small>Você contra um bot em rodadas rápidas.</small></span></button>
 <button class="mode" data-m="train"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg><span><b>Treino</b><small>Alvos e todas as armas liberadas.</small></span></button>
@@ -100,6 +100,7 @@
 </div>
 <div class="shr"><div class="sect">Inventário <span id="ivn" class="cnt"></span></div><div id="ivw" class="ivw"></div><div id="eq" class="ivs"></div></div>
 </div></div></div>
+<div id="tcsel" class="ov"><h2>Tático 5v5</h2><div class="grid two"><button class="mode mapa" data-mp="1"><img src="mapas/telhados.jpg" alt="" width="640" height="300"><span><b>Telhados</b><small>Cobertura de prédio à noite: heliponto elevado no A, pátio murado no B e passarela no meio.</small></span></button><button class="mode mapa" data-mp="0"><img src="mapas/patio.jpg" alt="" width="640" height="300"><span><b>Pátio</b><small>De dia, plano e simétrico, com corredores retos até os dois sites.</small></span></button></div><div class="row"><button data-mp="2"><svg class="ic" aria-hidden="true"><use href="#i-again"/></svg> Sortear a cada partida</button><button id="tcX"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg> Voltar</button></div></div>
 <div id="brsel" class="ov"><h2>Battle Royale</h2><div class="grid two"><button class="mode" id="brM"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><span><b>Mega Battle Royale</b><small>Mapa gigante, 41 jogadores (40 bots). Aeroporto, minas, torres e deserto, com segunda chance e zona com perigos.</small></span></button><button class="mode" id="brC"><svg class="ic" aria-hidden="true"><use href="#i-island"/></svg><span><b>Battle Royale clássico</b><small>Mapa menor, 20 jogadores, partidas mais rápidas.</small></span></button></div><button id="brX"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg> Voltar</button></div>
 <div id="unm" class="ov"><div class="card accbox"><h2>Escolha seu nome</h2><p class="accp">É o nome que aparece no jogo e no ranking. De 3 a 14 letras, números ou _. Você pode trocar 1 vez por semana.</p><input id="unmi" maxlength="14" placeholder="Nome de usuário" autocomplete="off"><div id="unmm" class="accm"></div><div class="btnrow"><button id="unms" class="pri">Salvar</button><button id="unmx">Depois</button></div></div></div>
 <div id="npw" class="ov"><div class="card accbox"><h2>Nova senha</h2><p class="accp">Digite a nova senha da sua conta.</p><input id="npwi" type="password" placeholder="Nova senha (mínimo 6 caracteres)" autocomplete="new-password"><div id="npwm" class="accm"></div><div class="btnrow"><button id="npws" class="pri">Salvar nova senha</button></div></div></div>
@@ -120,7 +121,7 @@
 <p id="os" style="min-height:24px;color:var(--brasa);max-width:520px"></p><button id="ob2">Voltar</button></div>
 <div id="lob" class="ov"><h2>Sala <span id="lc" style="color:var(--brasa);letter-spacing:4px"></span> <button id="lcp">Copiar código</button> <button id="llk">Copiar link</button></h2>
 <div id="lp" style="font-size:18px"></div>
-<div class="row">Modo: <select id="lmd"><option value="duel">Duelo 1v1</option><option value="tac">Tático 5v5</option></select> <span id="ltw">· Primeiro a <select id="lt"><option>3</option><option selected>5</option><option>7</option><option>10</option></select> abates</span><span id="ltt" style="display:none">· Primeiro a 3 rodadas · bots completam os times</span> <button id="lsw" style="display:none">Trocar de time</button></div>
+<div class="row">Modo: <select id="lmd"><option value="duel">Duelo 1v1</option><option value="tac">Tático 5v5</option></select> <span id="ltw">· Primeiro a <select id="lt"><option>3</option><option selected>5</option><option>7</option><option>10</option></select> abates</span><span id="ltt" style="display:none">· Primeiro a 3 rodadas · bots completam os times · Mapa <select id="lmp"><option value="1">Telhados</option><option value="0">Pátio</option><option value="2">Sorteado</option></select></span> <button id="lsw" style="display:none">Trocar de time</button></div>
 <div id="lg" style="height:120px;width:min(520px,92vw);overflow:auto;text-align:left;background:#0006;padding:6px;border-radius:6px;font-size:14px"></div>
 <div class="row"><input id="li" maxlength="120" placeholder="Mensagem..."><button id="ls">Enviar</button></div>
 <p id="lwait" style="opacity:.8"></p>
@@ -140,6 +141,7 @@
 <script src="js/base.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/render.js"></script>
+<script src="js/mapas.js"></script>
 <script src="js/physics.js"></script>
 <script src="js/models.js"></script>
 <script src="js/combat.js"></script>
