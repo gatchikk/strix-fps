@@ -95,6 +95,8 @@ input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--brasa)}
 .rod .help{position:relative}.rod .help p{position:absolute;left:0;bottom:26px;width:min(620px,86vw);padding:14px 16px;background:#0b1020f7;color:var(--osso);z-index:2;clip-path:var(--corte)}
 .accrow{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px}.accrow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.accrow button{padding:7px 14px;font-size:14px;flex:none}
 .grid.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(860px,94vw)}.grid.two .mode{padding:22px;align-items:flex-start}.grid.two .mode:hover{padding-left:28px}
+/* escolha do mapa: foto em cima, nome embaixo */
+.grid.two .mapa{flex-direction:column;gap:0;padding:0}.grid.two .mapa:hover,.grid.two .mapa:focus-visible{padding:0}.mapa img{display:block;width:100%;height:auto;aspect-ratio:32/15;object-fit:cover}.mapa span{padding:14px 18px 18px}
 .accbox{width:min(400px,92vw);text-align:left}.accbox h2{text-align:center}.accbox input{width:100%}.accp{font-size:14px;color:var(--luar);text-align:center;line-height:1.4}.accm{min-height:18px;font-size:13px;text-align:center}
 .accst{font-size:12.5px;color:var(--luar)}.accst:empty,.pgs:empty{display:none}
 .rkbox{width:min(520px,94vw)}.rkt{width:100%;border-collapse:collapse;font-size:14px}.rkt th{font-size:12.5px;color:var(--luar);font-weight:600}.rkt td,.rkt th{padding:6px 8px;text-align:left}.rkt tr.me{background:#ff5a3c33}.rkt tr:nth-child(even):not(.me){background:#ffffff08}
@@ -114,6 +116,7 @@ input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--brasa)}
 .prof{gap:6px}.card{padding:9px 11px;gap:4px;--c:10px}.accrow{font-size:13px}.accrow button{padding:7px 10px;font-size:13px}
 .prof .btnrow{gap:4px}.prof .btnrow button{padding:9px 4px;font-size:12.5px;overflow:hidden;text-overflow:ellipsis}#shopb{font-size:14px!important;padding:9px!important}
 .rod{font-size:11px}#pgr{display:none}.accbox{gap:7px}.accbox .btnrow{display:grid;grid-template-columns:1fr 1fr}.grid.two .mode small{display:block;font-size:12px}.grid.two .mode{padding:14px}}
+@media(max-height:480px){.grid.two .mapa{padding:0}.mapa img{aspect-ratio:3/1}.mapa span{padding:8px 12px 10px}}
 @media(prefers-reduced-motion:reduce){.mode{transition:none}}
 
 /* ---------- loja, inventário e compra (painel tático) ---------- */

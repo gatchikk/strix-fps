@@ -4,6 +4,8 @@ function play(m){S.mode=m;S.nick=esc($('nick').value||'Jogador');S.diff=+$('diff
 $('menu').classList.remove('on');$('mm').classList.add('on');const tot={tac:10,br:S.brv=='classic'?20:41,train:1,duel:2}[m];let n=1;$('mmt').textContent='Buscando servidor...';$('mmc').textContent='1/'+tot;$('mmp').textContent='Ping: '+(18+R()*30|0)+' ms (sala simulada com bots)';
 const iv=setInterval(()=>{n=Math.min(tot,n+1+(R()*2|0)+(tot>20?3:0));$('mmc').textContent=n+'/'+tot;if(n>=tot){clearInterval(iv);$('mmt').textContent='Servidor encontrado!';setTimeout(()=>{$('mm').classList.remove('on');start()},900)}},450)}
 document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>play(b.dataset.m));
+$('tacb').onclick=()=>{$('menu').classList.remove('on');$('tcsel').classList.add('on')};$('tcX').onclick=()=>{$('tcsel').classList.remove('on');$('menu').classList.add('on')};
+document.querySelectorAll('[data-mp]').forEach(b=>b.onclick=()=>{S.mapa=+b.dataset.mp;$('tcsel').classList.remove('on');play('tac')});
 $('brb').onclick=()=>{$('menu').classList.remove('on');$('brsel').classList.add('on')};$('brX').onclick=()=>{$('brsel').classList.remove('on');$('menu').classList.add('on')};
 $('brM').onclick=()=>{S.brv='mega';$('brsel').classList.remove('on');play('br')};$('brC').onclick=()=>{S.brv='classic';$('brsel').classList.remove('on');play('br')};
 document.querySelectorAll('.fs').forEach(b=>b.onclick=()=>{const e=document.documentElement;document.fullscreenElement?document.exitFullscreen():e.requestFullscreen&&e.requestFullscreen()});
