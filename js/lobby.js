@@ -7,7 +7,7 @@ addEventListener('pointermove',e=>{LBM.x=e.clientX/innerWidth*2-1;LBM.y=e.client
 const lobbyGun=()=>IVW&&GUNS.includes(IVW)?IVW:GUNS.find(i=>INV.eq[i])||3;
 /* pinta de outra cor só a parte azul da farda */
 function lobbyMat(){const m=SLD.mat.azul.clone(),u={value:new THREE.Color()};m.onBeforeCompile=s=>{s.uniforms.uF=u;s.fragmentShader='uniform vec3 uF;\n'+s.fragmentShader.replace('#include <map_fragment>','vec4 tC=texture2D(map,vUv);float az=smoothstep(.06,.2,tC.b-max(tC.r,tC.g*.9));diffuseColor.rgb*=mix(tC.rgb,uF*(.12+tC.b*.95),az);')};m.uF=u;return m}
-function lobbyFig(){if(LB.e){sc.remove(LB.e.mesh)}const q=Bots;Bots=[];mkBot('',2,0,0,lobbyGun());const e=Bots[0];Bots=q;e.mesh.rotation.y=-.5;LB.e=e;LB.s3=!!SLD.ok;LB.m=null;
+function lobbyFig(){if(LB.e){sc.remove(LB.e.mesh)}const q=Bots;Bots=[];mkBot('',2,0,0,lobbyGun());const e=Bots[0];Bots=q;e.sks=null;e.mesh.rotation.y=-.5;LB.e=e;LB.s3=!!SLD.ok;LB.m=null;
 if(SLD.ok){LB.m=lobbyMat();for(const o of[e.mesh.rig.hi,e.mesh.rig.lo])o.material=LB.m}}
 function lobbyOwl(){const g=new THREE.Group(),hd=new THREE.Group(),b=(p,w,h,d,x,y,z,c,basic)=>{const o=new THREE.Mesh(shg(new THREE.BoxGeometry(w,h,d)),basic?new THREE.MeshBasicMaterial({color:c}):LM(c));o.position.set(x,y,z);o.castShadow=!!S.fx&&!basic;p.add(o);return o};
 const BR=0xff5a3c,ES=0xb8351f,OS=0xf3eee6;
