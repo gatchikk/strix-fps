@@ -53,13 +53,13 @@ function pgBar(el,lvl,xp){el.querySelector('.lv').textContent=lvl;el.querySelect
 function pgUI(){if(!XPS||XPS.key!==pgKey()){pgLoad();XPS.key=pgKey();if(ACC.on){const em=ACC.email;rpc('get_progress').then(p=>{if(!ACC.on||ACC.email!=em)return;XPS=Object.assign(p,{srv:em,key:pgKey()});pgSave();pgRender()}).catch(e=>console.warn('get_progress',e))}}
 if(!XPS.srv)pgDay();pgRender()}
 function pgRender(){pgBar($('pgl'),XPS.lvl,XPS.xp);
-$('pgs').textContent=XPS.streak>1?'🔥 '+XPS.streak+' dias seguidos':'';
-const l=$('pgm');l.innerHTML='';for(const q of XPS.ms){const d=document.createElement('div');d.className='msn'+(q.done?' ok':'');const t=document.createElement('span');t.textContent=(q.done?'✔ ':'')+mText(q);
+$('pgs').innerHTML=XPS.streak>1?ico('fire')+' '+XPS.streak+' dias seguidos':'';
+const l=$('pgm');l.innerHTML='';for(const q of XPS.ms){const d=document.createElement('div');d.className='msn'+(q.done?' ok':'');const t=document.createElement('span');t.textContent=(q.done?'✓ ':'')+mText(q);
 const b=document.createElement('i');b.style.setProperty('--p',(q.p/q.n*100)+'%');const c=document.createElement('small');c.textContent=q.p+'/'+q.n;d.append(t,c,b);l.append(d)}
 const rw=!ACC.on||XPS.srv;$('pgr').textContent=(XPS.ms.every(q=>q.done)?'Todas feitas! ':'')+'Cada missão: +'+MREW.xp+' XP'+(rw?' e +'+MREW.coins+' moedas':'')+(rw?' · cada nível: +1 baú':'')+' · novas missões à meia-noite'}
 function pgEnd(res){const e=$('exp');if(res=='srv')return;if(!res){e.style.display='none';return}e.style.display='';const b=$('exb');
 $('exg').textContent='+'+res.gain+' XP';$('exd').textContent=res.r.map(x=>x[0]+' +'+x[1]).join(' · ');
-$('exu').textContent=res.up?'⬆ Subiu para o nível '+XPS.lvl+'!'+(!ACC.on||XPS.srv?' +'+res.up+' baú(s)':''):'';
+$('exu').textContent=res.up?'Subiu para o nível '+XPS.lvl+'!'+(!ACC.on||XPS.srv?' +'+res.up+' baú(s)':''):'';
 /* barra anima do valor antigo pro novo */
 const x1=XPS.xp,l1=XPS.lvl;let x0=x1-res.gain,l=l1;while(x0<0&&l>1){l--;x0+=xpNeed(l)}if(x0<0)x0=0;
 pgBar(b,l,Math.max(0,Math.round(x0)));setTimeout(()=>{pgBar(b,l1,x1)},60)}

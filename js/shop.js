@@ -12,9 +12,9 @@ const save=()=>{shopBadge();if(ACC.on)return;try{localStorage.setItem('arenafps_
 const hx=c=>'#'+c.toString(16).padStart(6,'0'),skC=k=>k.an=='rb'?'conic-gradient(red,#ff0,lime,cyan,blue,#f0f,red)':k.an=='fire'?'radial-gradient(circle at 40% 35%,#ffd24a,#ff3300 60%,#600)':k.an=='aur'?'linear-gradient(135deg,#33ffaa,#3c8cff,#b05cff)':hx(k.c);
 let IVW=0;
 const rvSet=(bg,c)=>{$('rvs').style.background=bg;$('rvb').style.setProperty('--rc',c);$('rvb').classList.add('hit')};
-function shopBadge(){const b=$('shopb');if(b)b.innerHTML='🎁 Loja<span class="lb"> / Baús</span>'+(INV.chests>0?' <span class="bdg">'+INV.chests+'</span>':'')}
-function shop(){shopBadge();$('scc').textContent='🪙 '+INV.coins;$('sch').textContent='🎁 '+INV.chests+(INV.chests==1?' baú':' baús');
-$('sc2').textContent=ACC.on?'☁ Conta: '+(PRO.username||ACC.email):'Convidado: salvo só neste aparelho';
+function shopBadge(){const b=$('shopb');if(b)b.innerHTML=ico('chest')+' Loja<span class="lb"> e baús</span>'+(INV.chests>0?' <span class="bdg">'+INV.chests+'</span>':'')}
+function shop(){shopBadge();$('scc').innerHTML=ico('coin')+' '+INV.coins;$('sch').innerHTML=ico('chest')+' '+INV.chests+(INV.chests==1?' baú':' baús');
+$('sc2').textContent=ACC.on?'Conta: '+(PRO.username||ACC.email):'Convidado: salvo só neste aparelho';
 $('ob').textContent=INV.chests>0?'Abrir ('+INV.chests+')':'Sem baús';$('ob').disabled=INV.chests<1||busy;$('bw').disabled=INV.coins<500||busy;$('bk').disabled=INV.coins<800||busy;$('tb').disabled=!!busy;
 const ws=[0,...GUNS];if(!ws.includes(IVW))IVW=0;let tot=0;const v=$('ivw');v.innerHTML='';
 const cnt=w=>SKN.filter((k,i)=>owns(w,i)).length;ws.slice().sort((a,b)=>cnt(b)-cnt(a)).forEach(w=>{const n=cnt(w),eq=SKN[INV.eq[w]||0],b=document.createElement('button');tot+=n-1;b.className='ivb'+(w==IVW?' on':'');b.style.setProperty('--rc',RCOL[eq.r]);
@@ -22,7 +22,7 @@ b.innerHTML='<span class="sw" style="background:'+skC(eq)+'"></span><b></b><smal
 $('ivn').textContent=tot+' skins ganhas';
 const e=$('eq');e.innerHTML='';const hd=document.createElement('div');hd.className='ivh';hd.textContent='Skins de '+W[IVW].n+' · toque para equipar';e.appendChild(hd);
 SKN.map((k,i)=>[k,i]).filter(([k,i])=>owns(IVW,i)).sort((x,y)=>y[0].r-x[0].r).forEach(([k,i])=>{const b=document.createElement('button'),on=(INV.eq[IVW]||0)==i;b.className='skt r'+k.r+(on?' on':'');b.style.setProperty('--rc',RCOL[k.r]);
-b.innerHTML='<span class="sw" style="background:'+skC(k)+'"></span><b></b><small>'+(on?'✔ Equipada':RN[k.r])+'</small>';b.querySelector('b').textContent=k.n;b.disabled=!!busy;b.onclick=()=>{if(on)return;if(ACC.on)sEquip(IVW,i);else{INV.eq[IVW]=i;save();shop()}};e.appendChild(b)});
+b.innerHTML='<span class="sw" style="background:'+skC(k)+'"></span><b></b><small>'+(on?'✓ Equipada':RN[k.r])+'</small>';b.querySelector('b').textContent=k.n;b.disabled=!!busy;b.onclick=()=>{if(on)return;if(ACC.on)sEquip(IVW,i);else{INV.eq[IVW]=i;save();shop()}};e.appendChild(b)});
 $('leg').innerHTML='Raridades: '+RN.map((n,i)=>'<span style="color:'+RCOL[i]+'">'+n+'</span>').join(' · ');
 $('odds').textContent='Moedas só vêm de abrir baús, e baús só vêm de jogar partidas (1 por partida, 2 se vencer). Não existe compra com dinheiro real. Chances das caixas: Comum 57%, Raro 28%, Épico 10%, Lendário 4%, Mítico 1%. Skin repetida devolve moedas. Troca: 3 skins não equipadas da mesma raridade viram 1 da raridade acima. Troca entre jogadores reais exigiria um servidor.'}
 function spin(fin){busy=1;shop();let n=0;const rb=$('rvb');rb.className='rvb go';const iv=setInterval(()=>{const k=SKN[1+R()*(SKN.length-1)|0];$('rv').style.color=RCOL[k.r];$('rv').textContent=k.n+'...';$('rvs').style.background=skC(k);rb.style.setProperty('--rc',RCOL[k.r]);if(++n>12){clearInterval(iv);busy=0;rb.className='rvb';fin();save();shop()}},90)}
