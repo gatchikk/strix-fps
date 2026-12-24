@@ -1,0 +1,100 @@
+{
+"index.html":{
+"Modos de jogo":"Game modes",
+"Tático 5v5":"Tactical 5v5","Plante ou desarme a bomba, com fase de compra.":"Plant or defuse the bomb, with a buy phase.",
+"Pouse, saqueie e sobreviva à zona.":"Land, loot and survive the zone.",
+"Duelo 1v1":"Duel 1v1","Você contra um bot em rodadas rápidas.":"You against a bot in quick rounds.",
+"Treino":"Training","Alvos e todas as armas liberadas.":"Targets and every weapon unlocked.",
+"Jogar online":"Play online","Sala com código: Duelo ou Tático com amigos.":"Room with a code: Duel or Tactical with friends.",
+"Dificuldade dos bots":"Bot difficulty","Fácil":"Easy","Difícil":"Hard",
+"Seu personagem":"Your character","value=\"Jogador\"":"value=\"\"","Seu nome":"Your name","Cor do personagem":"Character color",
+"aria-label=\"Perfil\"":"aria-label=\"Profile\"","Nível":"Level","Missões do dia":"Daily missions","Configurações</":"Settings</",
+"<summary>Controles":"<summary>Controls",
+"WASD mover · Espaço pular · Shift correr · C agachar · R recarregar · F inspecionar · B compra · 1-9/scroll armas · Dir. mirar · Tab placar · E plantar bomba / abrir baú / pegar item (mude as teclas em Configurações)":"WASD move · Space jump · Shift run · C crouch · R reload · F inspect · B buy · 1-9/wheel weapons · Right click aim · Tab scoreboard · E plant bomb / open chest / pick up item (change the keys in Settings)",
+"Controle: analógico esq. move · dir. mira · RT atira · LT mira · A pula · B agacha · X recarrega · Y plantar · LB/RB armas · ↑ compra · Start pausa":"Gamepad: left stick move · right stick look · RT fire · LT aim · A jump · B crouch · X reload · Y plant · LB/RB weapons · ↑ buy · Start pause",
+"Celular: joystick à esquerda, arraste à direita para mirar":"Phone: joystick on the left, drag on the right to aim",
+"Loja e inventário":"Shop and inventory","</svg> Voltar":"</svg> Back",">Voltar<":">Back<",
+"Baús e caixas":"Chests and crates","<b>Baú</b>":"<b>Chest</b>","200 a 1000 moedas":"200 to 1000 coins",
+"Caixa de arma":"Weapon crate","Skin para uma arma de fogo":"Skin for a gun","Caixa de faca":"Knife crate","Skin para a faca":"Skin for the knife",
+">Troca<":">Trade-up<","Comuns":"Common","Raras":"Rare","Épicas":"Epic","Lendárias":"Legendary","→ 1 da raridade acima":"→ 1 of the next rarity",">Trocar<":">Trade<",
+"Chances e regras":"Odds and rules","Inventário ":"Inventory ",
+"<b>Telhados</b>":"<b>Rooftops</b>","Cobertura de prédio à noite: heliponto elevado no A, pátio murado no B e passarela no meio.":"Building rooftop at night: raised helipad at A, walled yard at B and a walkway in the middle.",
+"<b>Pátio</b>":"<b>Courtyard</b>","Praça antiga em dia de festa: adro da igreja no A, feira no B e chafariz no meio.":"Old town square on a festival day: churchyard at A, street market at B and a fountain in the middle.",
+"Sortear a cada partida":"Random every match",
+"Mapa gigante, 41 jogadores (40 bots). Aeroporto, minas, torres e deserto, com segunda chance e zona com perigos.":"Huge map, 41 players (40 bots). Airport, mines, towers and desert, with a second chance and zone hazards.",
+"Battle Royale clássico":"Classic Battle Royale","Mapa menor, 20 jogadores, partidas mais rápidas.":"Smaller map, 20 players (19 bots), faster matches.",
+"Pausado":"Paused","Continuar / Jogar":"Continue / Play","Sair ao menu":"Quit to menu",
+"<h2>Compra</h2>":"<h2>Buy</h2>",">Fechar ":">Close ","Seu equipamento":"Your gear",
+"Jogar de novo":"Play again","Voltar ao menu":"Back to menu",
+"Sala por código, direto entre os jogadores (sem servidor). Modos: Duelo 1v1 e Tático 5v5 (até 10 jogadores; bots completam os times).":"Private room with a code, connected directly between players. Modes: Duel 1v1 and Tactical 5v5 (up to 10 players; bots fill the teams).",
+"Criar sala":"Create room","CÓDIGO":"CODE",">Entrar<":">Join<",
+"<h2>Sala ":"<h2>Room ","Copiar código":"Copy code","Copiar link":"Copy link","Modo: ":"Mode: ",
+"Primeiro a <":"First to <","</select> abates":"</select> kills","Primeiro a 3 rodadas · bots completam os times · Mapa ":"First to 3 rounds · bots fill the teams · Map ",
+">Telhados</option>":">Rooftops</option>",">Pátio</option>":">Courtyard</option>",">Sorteado</option>":">Random</option>","Trocar de time":"Switch team",
+"Mensagem...":"Message...",">Enviar<":">Send<","Iniciar partida":"Start match","Sair da sala":"Leave room",
+"Mensagem (Enter envia, Esc cancela)":"Message (Enter sends, Esc cancels)",
+"Gire o celular para o modo paisagem":"Turn your phone to landscape",
+"<h3>Teclas":"<h3>Keys","Restaurar teclas padrão":"Restore default keys","Clique em − / + ou no valor. O navegador não informa o DPI do mouse: ajuste a sensibilidade.":"Click − / + or the value. The browser does not report the mouse DPI: adjust the sensitivity.",
+"Efeitos sonoros: Mattis Flettner (mattflat)":"Sound effects: Mattis Flettner (mattflat)","licença CC BY-ND 3.0":"license CC BY-ND 3.0","Ícones: ":"Icons: ","Fontes: Chakra Petch e Barlow":"Fonts: Chakra Petch and Barlow"
+},
+"base.js":{
+"Andar para frente":"Move forward","Andar para trás":"Move back","Esquerda":"Left","Direita":"Right","Pular":"Jump","Correr":"Run","Agachar":"Crouch","Atirar":"Fire","Mirar":"Aim","Recarregar":"Reload","Menu de compra":"Buy menu","Plantar bomba":"Plant bomb / interact","Placar":"Scoreboard","Inspecionar arma":"Inspect weapon","Faca":"Knife","Arma secundária":"Secondary weapon","Arma principal":"Primary weapon","Fumaça":"Smoke","Granada":"Grenade","Kit médico":"Medkit","Escudo":"Shield",
+"Pistola":"Pistol","Escopeta":"Shotgun","Escopeta Auto":"Auto Shotgun","Kit Médico":"Medkit","Revólver":"Revolver","Ceifador":"Reaper","Tempestade":"Tempest","Juízo Final":"Doomsday","Dragão":"Dragon"
+},
+"bomb.js":{
+"Mira laser":"Laser sight","Balas ricocheteantes":"Ricochet rounds","Pente estendido":"Extended mag","Equipe uma arma de fogo para ver as melhorias.":"Equip a gun to see its upgrades.","Melhorias para ":"Upgrades for "," (perdidas se você perder o round) · ricochete: ":" (lost if you lose the round) · ricochet: ","Ponto de mira na tela":"Aim dot on screen","As balas quicam nas paredes":"Bullets bounce off walls","Mais balas por pente":"More rounds per mag","Grátis":"Free","✓ Instalada":"✓ Installed","BOMBA PLANTADA no site ":"BOMB PLANTED at site "
+},
+"br.js":{
+"Vila":"Village","Base Militar":"Military Base","Porto":"Harbor","Lago":"Lake","Floresta":"Forest","Pico":"Peak","Fazenda":"Farm","Torre":"Tower","Aeroporto":"Airport","Deserto":"Desert","Mina Norte":"North Mine","Mina Oeste":"West Mine","Campo aberto":"Open field","Mina":"Mine",
+"Comum":"Common","Incomum":"Uncommon","Raro":"Rare","Épico":"Epic","Lendário":"Legendary","Mítico":"Mythic","Kit Médico":"Medkit","Escudo":"Shield","Munição":"Ammo",
+"+ munição ":"+ ammo ","Pegou ":"Picked up "," (tecla ":" (key ",", segure o tiro 1 s)":", hold fire for 1 s)","Munição reposta":"Ammo refilled",
+"Aperte ":"Press "," para saltar do avião":" to jump from the plane","Olhe para baixo para mergulhar · ":"Look down to dive · "," abre o paraquedas":" opens the parachute","Paraquedas aberto — WASD para direcionar":"Parachute open — WASD to steer",
+"Abrindo baú... ":"Opening chest... ","Segure ":"Hold "," para abrir o baú":" to open the chest"," (loot melhor!)":" (better loot!)"," (cheio)":" (full)","] Pegar ":"] Pick up "," — troca por ":" — swaps with ",
+"Mergulhe! Olhe para baixo para cair mais rápido":"Dive! Look down to fall faster","Paraquedas aberto!":"Parachute open!","Pousou!":"Landed!"
+},
+"combat.js":{
+"Zona":"Zone","VITÓRIA!":"VICTORY!","DERROTA":"DEFEAT","Placar ":"Score ","Alvo":"Target","Pegou ":"Picked up ","Colete +50":"Vest +50","Kit médico +50":"Medkit +50",
+"ABATE":"KILL","ABATE DUPLO":"DOUBLE KILL","ABATE TRIPLO":"TRIPLE KILL","ABATE QUÁDRUPLO":"QUAD KILL","PRIMEIRO ABATE":"FIRST KILL","MASSACRE ×":"RAMPAGE ×","Na cabeça":"Headshot",
+"Você foi eliminado":"You were eliminated","Morto por ":"Killed by "," · ele ficou com ":" · they had "," de vida":" HP left"," Assistindo ":" Watching ","toque em atirar":"tap fire","clique ou ":"click or "," troca":" to switch"
+},
+"hud.js":{
+" · Compra: ":" · Buy: ","Recarregando...":"Reloading...","Atacantes ${":"Attackers ${","} Defensores${":"} Defenders${","Compra: ":"Buy: ","Vivos: ":"Alive: "," · Zona: ":" · Zone: ","Arena da Segunda Chance":"Second Chance Arena","Altitude ":"Altitude "," (primeiro a ":" (first to ","Você ":"You "," Bot (primeiro a 5)":" Bot (first to 5)","Treino — alvos móveis":"Training — moving targets","Atacantes":"Attackers","Defensores":"Defenders","Toque para fechar":"Tap to close",
+"<th>Jogador<th>Time<th>Abates<th>Mortes":"<th>Player<th>Team<th>Kills<th>Deaths"
+},
+"mapas.js":{"Pátio":"Courtyard","Telhados":"Rooftops"},
+"modes.js":{
+"Rodada ":"Round "," · você é ":" · ","ATACANTE: plante a bomba":"You ATTACK: plant the bomb","DEFENSOR: impeça ou desarme a bomba":"You DEFEND: stop or defuse the bomb",
+" (bomba explodiu)":" (bomb exploded)"," (bomba desarmada)":" (bomb defused)","Atacantes":"Attackers","Defensores":"Defenders"," vencem a rodada!":" win the round!"," · suas melhorias foram perdidas":" · your upgrades were lost",
+"VITÓRIA!":"VICTORY!","DERROTA":"DEFEAT","Placar final ":"Final score "," · Abates: ":" · Kills: ","/^VIT/":"/^VIC/","A zona vai fechar!":"The zone is about to close!","Você caiu! SEGUNDA CHANCE: vença o duelo na arena":"You are down! SECOND CHANCE: win the arena duel","Colocação #":"Place #","Abates: ":"Kills: ","VITÓRIA #1/":"VICTORY #1/",
+"Gás tóxico":"Toxic gas","Tempestade elétrica":"Electric storm"," em ":" in "," em 8s — saia da área!":" in 8s — leave the area!"," ativo!":" active!"," DENTRO: ":" INSIDE: ",
+"Guardião":"Guardian","SEGUNDA CHANCE — derrote o Guardião em 60s!":"SECOND CHANCE — beat the Guardian in 60s!","JÁ!":"GO!","Segunda chance vencida! Mergulhe de volta à partida":"Second chance won! Dive back into the match","Você perdeu a segunda chance":"You lost the second chance","Fase de compra":"Buy phase","Conectando partida...":"Connecting to the match...",
+" · enviando resultado...":" · sending result..."," baú(s) ganho(s) — abra na Loja":" chest(s) earned — open in the Shop"," · partidas em sala não dão baús nem moedas":" · room matches do not give chests or coins","Voltar à sala":"Back to the room","Voltar ao menu":"Back to menu",
+"Abates":"Kills","Mortes":"Deaths","Precisão":"Accuracy","Abates na cabeça":"Headshots","Dano causado":"Damage dealt","Melhor arma":"Best weapon","Abate mais longe":"Longest kill","Duração":"Duration",
+"Pistolas":"Pistols","Fuzis":"Rifles","Escopetas":"Shotguns","Utilitários":"Utility","Melhorias":"Upgrades","Equipamento livre":"Free gear","Míticas":"Mythic","Dano":"Damage","Cadência":"Fire rate","Pente":"Mag","Grátis":"Free","Você tem ":"You have ","Até ":"Up to "," dano · ":" damage · ","/min · pente ":"/min · mag ","✓ Em mãos":"✓ In hand","Equipar":"Equip","Colete":"Vest","Armadura ":"Armor "," Colete ":" Vest "
+},
+"online.js":{
+"Atacantes":"Attackers","Defensores":"Defenders"," (você)":" (you)"," (anfitrião)":" (host)","Pronto para começar!":"Ready to start!","Aguardando os jogadores voltarem à sala...":"Waiting for the players to return to the room...","Aguardando o jogador voltar à sala...":"Waiting for the player to return to the room...","Aguardando alguém entrar com o código...":"Waiting for someone to join with the code...","Aguardando o dono iniciar a partida...":"Waiting for the host to start the match...",
+"Jogador":"Player","A biblioteca de rede (PeerJS) não carregou. Verifique a internet.":"The network library did not load. Check your connection.","Criando sala...":"Creating room...","Erro de rede: ":"Network error: ","O jogador":"The player"," saiu da sala":" left the room","Um jogador":"A player"," saiu · um bot assumiu o lugar":" left · a bot took their place",
+"VITÓRIA!":"VICTORY!","DERROTA":"DEFEAT","Seu adversário saiu da partida":"Your opponent left the match","Código inválido (são 5 letras/números).":"Invalid code (5 letters/numbers).","Conectando...":"Connecting...","Não consegui conectar (tempo esgotado). Confira o código ou tente outra rede.":"Could not connect (timed out). Check the code or try another network.",
+"Partida encerrada":"Match over","O dono saiu da sala":"The host left the room","O dono fechou a sala.":"The host closed the room.","Sala não encontrada. Confira o código.":"Room not found. Check the code."," entrou na sala":" joined the room","Placar ":"Score ","A sala está cheia.":"The room is full.","Conectando partida...":"Connecting to the match...","Fase de compra":"Buy phase","Duelo é só 1v1: há jogadores demais na sala":"Duel is 1v1 only: too many players in the room"
+},
+"player.js":{
+"Plantando... ":"Planting... ","Segure ":"Hold "," parado para plantar a bomba":" and stand still to plant the bomb","Desarmando... ":"Defusing... "," parado para desarmar a bomba":" and stand still to defuse the bomb","Usando ":"Using "
+},
+"prog.js":{
+"Faça {n} abates":"Get {n} kills","Faça {n} abates na cabeça":"Get {n} headshots","Vença {n} partida(s)":"Win {n} match(es)","Cause {n} de dano":"Deal {n} damage","Faça {n} abate(s) a mais de 35 m":"Get {n} kill(s) from over 35 m","Fique no top 5 do Battle Royale {n} vez(es)":"Finish in the Battle Royale top 5 {n} time(s)","Jogue {n} partida(s) de Tático 5v5":"Play {n} Tactical 5v5 match(es)","Jogue {n} partida(s) de Battle Royale":"Play {n} Battle Royale match(es)","Jogue {n} partida(s) de Duelo":"Play {n} Duel match(es)","Faça {n} abates com fuzil":"Get {n} rifle kills","Faça {n} abates com submetralhadora":"Get {n} SMG kills","Faça {n} abates com pistola":"Get {n} pistol kills","Faça {n} abates com sniper":"Get {n} sniper kills","Faça {n} abates com escopeta":"Get {n} shotgun kills",
+"Calculando XP...":"Calculating XP...","Sem XP: espere 1 minuto entre partidas":"No XP: wait 1 minute between matches","Missão: ":"Mission: ","/^Missão:/":"/^Mission:/","Não foi possível enviar o XP":"Could not send the XP","Partida":"Match","Abates ×":"Kills ×","Na cabeça ×":"Headshots ×","Vitória":"Victory"," dias seguidos":" days in a row","Todas feitas! ":"All done! ","Cada missão: +":"Each mission: +"," XP'+(rw?' e +'":" XP'+(rw?' and +'"," moedas":" coins"," · cada nível: +1 baú":" · each level: +1 chest"," · novas missões à meia-noite":" · new missions at midnight","Subiu para o nível ":"You reached level "," baú(s)":" chest(s)"
+},
+"settings.js":{
+"Campo de visão (FOV)":"Field of view (FOV)","Sensibilidade":"Sensitivity","Sensibilidade ao mirar":"Aiming sensitivity","Resolução (qualidade)":"Resolution (quality)","Tamanho da mira":"Crosshair size","Cor da mira":"Crosshair color","Branca":"White","Verde":"Green","Ciano":"Cyan","Vermelha":"Red","Amarela":"Yellow","Contorno preto":"Black outline","Desligado":"Off","Ligado":"On","Efeitos visuais (vale na próxima partida)":"Visual effects (applies next match)","Baixo":"Low","Alto":"High","Mostrar FPS":"Show FPS","Não":"No","Sim":"Yes","Minimapa":"Minimap","Escondido":"Hidden","Visível":"Visible","Controles de toque":"Touch controls","Automático":"Automatic","Sensibilidade de toque":"Touch sensitivity","Tamanho dos botões (toque)":"Button size (touch)","Opacidade dos botões":"Button opacity","Mirar no toque":"Aim on touch","Segurar":"Hold","Alternar":"Toggle","Correr ao empurrar o joystick":"Run when pushing the joystick","Sensibilidade do controle":"Gamepad sensitivity","Assistência de mira (toque/controle)":"Aim assist (touch/gamepad)","Agachar no toque":"Crouch on touch","Inverter eixo Y (toque/controle)":"Invert Y axis (touch/gamepad)","Vibração":"Vibration",
+"Espaço":"Space","Shift Esq.":"Left Shift","Shift Dir.":"Right Shift","Ctrl Esq.":"Left Ctrl","Ctrl Dir.":"Right Ctrl","Alt Esq.":"Left Alt","Mouse Esq.":"Left Mouse","Mouse Meio":"Middle Mouse","Mouse Dir.":"Right Mouse","Pressione uma tecla... (Esc cancela)":"Press a key... (Esc cancels)"
+},
+"shop.js":{
+"Padrão":"Default","Carbono":"Carbon","Areia":"Sand","Ferrugem":"Rust","Camuflada":"Camo","Gelo":"Ice","Rosa":"Pink","Galáctica":"Galactic","Tóxica":"Toxic","Dourada":"Golden","Diamante":"Diamond","Oliva":"Olive","Cinza Urbano":"Urban Gray","Azul Marinho":"Navy Blue","Pôr do Sol":"Sunset","Esmeralda":"Emerald","Violeta":"Violet","Limão":"Lime","Sangue":"Crimson","Safira":"Sapphire","Arco-íris":"Rainbow","Ouro Rosa":"Rose Gold","Grafite":"Graphite","Marfim":"Ivory","Verde Floresta":"Forest Green","Terracota":"Terracotta","Turquesa":"Turquoise","Cobre":"Copper","Ciano Escuro":"Dark Cyan","Vulcão":"Volcano","Oceano":"Ocean","Cristal":"Crystal","Ouro Antigo":"Antique Gold","Chama Eterna":"Eternal Flame","Sangue Real":"Royal Crimson","Abismo":"Abyss",
+"Comum":"Common","Raro":"Rare","Épico":"Epic","Lendário":"Legendary","Mítico":"Mythic",
+" Loja<span class=\"lb\"> e baús</span>":" Shop<span class=\"lb\"> and chests</span>"," baú":" chest"," baús":" chests","Conta: ":"Account: ","Seu progresso é salvo automaticamente":"Your progress is saved automatically","Abrir (":"Open (","Sem baús":"No chests"," skins ganhas":" skins earned","Skins de ":"Skins for "," · toque para equipar":" · tap to equip","✓ Equipada":"✓ Equipped","Raridades: ":"Rarities: ",
+"Moedas só vêm de abrir baús, e baús só vêm de jogar partidas (1 por partida, 2 se vencer). Não existe compra com dinheiro real. Chances das caixas: Comum 57%, Raro 28%, Épico 10%, Lendário 4%, Mítico 1%. Skin repetida devolve moedas. Troca: 3 skins não equipadas da mesma raridade viram 1 da raridade acima. Troca entre jogadores reais exigiria um servidor.":"Coins only come from opening chests, and chests only come from playing matches (1 per match, 2 if you win). Nothing can be bought with real money. Crate odds: Common 57%, Rare 28%, Epic 10%, Legendary 4%, Mythic 1%. A repeated skin gives coins back. Trade-up: 3 unequipped skins of the same rarity become 1 of the next rarity.",
+"Precisa de 3 skins ":"You need 3 "," não equipadas (você tem ":" unequipped skins (you have "," — repetida, +":" — repeated, +"," moedas":" coins"," — adicionada!":" — added!"," — equipada!":" — equipped!","Baú: +":"Chest: +"
+},
+"touch.js":{"Menu (a partida continua!)":"Menu (the match goes on!)","Pausado":"Paused"}
+}
