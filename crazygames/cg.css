@@ -1,0 +1,10 @@
+/* Strix FPS na CrazyGames */
+#cgl{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0b1020;color:#f3eee6;font:600 16px var(--txt)}
+#cgl img{width:96px;height:96px}#cgl div{width:min(260px,60vw);height:6px;background:#ffffff1f}#cgp{display:block;width:0;height:100%;background:#ff5a3c;transition:width .2s}
+/* sem conversa por texto: a CrazyGames exige moderação */
+#chi,#bch,#li,#ls{display:none!important}
+#lg,#lg *{user-select:text}
+html[lang=en] .rvb h3:empty:before{content:'Open a chest or a crate to see the result here'}
+/* texto mínimo de 11 px, exigido na menor janela deles (800x450) */
+.ivb small,.skt small,.sb,.wc small{font-size:11px}.sb{grid-template-columns:64px 1fr}
+@media(max-height:530px){.msn small,.es small,.exp #exd{font-size:11px}.sb{font-size:11px}.btnrow .bdg{font-size:11px}}
