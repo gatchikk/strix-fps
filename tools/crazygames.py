@@ -22,16 +22,35 @@ CG = RAIZ / 'crazygames'
 SAIDA = RAIZ / 'dist' / 'crazygames'
 ZIP = RAIZ / 'dist' / 'strix-fps-crazygames.zip'
 SDK = 'https://sdk.crazygames.com/crazygames-sdk-v3.js'
-FORA = {'account.js', 'pwa.js'}  # login por e-mail e instalação do app
+FORA = {'account.js', 'pwa.js', 'audio.js'}  # login por e-mail, instalação do app e sons do site (de outro autor)
 LIMITE_CELULAR = 20 * 1024 * 1024  # download inicial para aparecer na página inicial do celular
 
 # trocas no código: arquivo -> [(regex, novo texto)]; cada uma precisa achar o trecho
 TROCAS = {
     'base.js': [(r"nick:'Jogador'", 'nick:CG.nick')],
-    'audio.js': [(r'S\.vol\b', 'CG.vol()')],
+    # sons próprios (crazygames/audio.js) no lugar dos bipes tn() e ns() do site
+    'combat.js': [(r"const f=first\?660.*?,150\)\}", 'SFX.kill(k,first)}')],
+    'bomb.js': [(r"tn\(500,\.4,'sawtooth',\.25,1\)", 'SFX.plant()')],
+    'physics.js': [
+        (r"tn\(300,\.1,'square',\.1\)", 'SFX.throw(p)'),
+        (r"tn\(700,\.06,'square',\.1\)", 'SFX.deflect(s.p)'),
+        (r"ns\(\.4,\.5,3000\);tn\(1800,\.15,'square',\.2\)", 'SFX.flash(p)'),
+        (r"tn\(3200,1\.5,'sine',\.15,1\)", 'SFX.ring()'),
+        (r"ns\(\.6,\.3,500\)", 'SFX.smoke(p)'),
+    ],
+    'br.js': [
+        (r"ns\(\.15,\.3,1500\);tn\(500,\.1,'square',\.12\)", 'SFX.chest(c.p)'),
+        (r"tn\(900,\.3,'sine',\.2,1\.3\)", 'SFX.scan()'),
+    ],
     'settings.js': [(r"\(S\.touch==0&&(\(matchMedia.*?\.matches\)\))\)", r'(S.touch==0&&CG.toque(\1))')],
     # Ctrl+W fecha a aba: agachar fica só no C
-    'player.js': [(r"\|\|\(KB\.crouch=='KeyC'&&K\.ControlLeft\)", '')],
+    'player.js': [
+        (r"\|\|\(KB\.crouch=='KeyC'&&K\.ControlLeft\)", ''),
+        (r"tn\(520,\.035,'square',\.05\);setTimeout\(.*?,700\)\}", 'SFX.inspect()}'),
+        (r"tn\(700,\.15,'sine',\.2\)", 'SFX.heal()'),
+        (r'(P\.kick=1;)SFX\.step\(\)', r'\1SFX.knife()'),
+        (r"tn\(200,\.05,'square',\.1\)", 'SFX.dry()'),
+    ],
     'main.js': [
         (r"\|\|'Jogador'", '||CG.nick'),
         # tela cheia é da CrazyGames; e a partida começa direto, sem a tela de "buscando servidor"
@@ -41,8 +60,12 @@ TROCAS = {
         (r"new URLSearchParams\(location\.search\)\.get\('sala'\)", 'CG.convite()'),
     ],
     # Battle Royale e Treino: já entra jogando; se o navegador negar o mouse, a pausa continua na tela
-    'modes.js': [(r"(if\(m!='tac'&&m!='duel'\))\$\('pause'\)\.classList\.add\('on'\)", r"\1{$('pause').classList.add('on');lockPtr()}")],
+    'modes.js': [
+        (r"tn\(1300,\.05,'square',\.15\)", 'SFX.beep()'),
+        (r"(if\(m!='tac'&&m!='duel'\))\$\('pause'\)\.classList\.add\('on'\)", r"\1{$('pause').classList.add('on');lockPtr()}"),
+    ],
     'online.js': [
+        (r"tn\(1300,\.05,'square',\.15\)", 'SFX.beep()'),
         (r"\$\('nick'\)\.value\|\|'Jogador'", "$('nick').value||CG.nick"),
         (r"cpy\(location\.origin\+location\.pathname\+'\?sala='\+ONL\.code\)", 'CG.link(ONL.code).then(cpy)'),
         (r'const cpy=[^\n]*', 'const cpy=CG.copiar;'),
@@ -57,7 +80,7 @@ TROCAS_HTML = [
     (r'<button id="(?:rkb|unb|tgb|inst)".*?</button>', ''),
     (r'<div id="(?:unm|npw|tgs|rk|acc|noth)" class="ov"[^\n]*\n', ''),
     (r'<div id="sav".*?</button></div></div>', ''),
-    (r'<a href="https://mattflat[^>]*>(.*?)</a>', r'\1'),
+    (r'Efeitos sonoros: Mattis Flettner.*?<br>', ''),
     (r'C/Ctrl agachar', 'C agachar'),
 ]
 
@@ -104,6 +127,12 @@ def confere(texto, onde):
         erro(f'{onde}: texto sem tradução em crazygames/ingles.json: {sobra[:5]}')
 
 
+def confere_sons(texto, onde):
+    """A CrazyGames exige que todo som seja nosso: nada pode chamar os sons do site."""
+    if m := re.search(r'\b(?:tn|ns|smp)\([^\n]{0,40}|mattflat|sfx/', texto):
+        erro(f'{onde}: ainda usa um som do site: {m[0]!r}. Troque por um SFX de crazygames/audio.js.')
+
+
 def grava(rel, texto):
     p = SAIDA / rel
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -127,12 +156,20 @@ def main():
     for f in ordem:
         if f == 'pwa.js':
             continue
+        if f == 'audio.js':
+            t = (CG / 'audio.js').read_text(encoding='utf-8')
+            fontes[f] = t.replace('{{SONS}}', (CG / 'sons/sons.json').read_text().replace('\n', '')).replace('{{SINAL}}', '.05')
+            continue
         if f == 'account.js':
             fontes['conta.js'] = (CG / 'conta.js').read_text(encoding='utf-8').replace('{{VER}}', versao)
             continue
         t = (RAIZ / 'js' / f).read_text(encoding='utf-8')
         fontes[f] = troca(t, TROCAS.get(f, []), f).replace('localStorage', 'CG.guarda')
     fontes['ajustes.js'] = (CG / 'ajustes.js').read_text(encoding='utf-8')
+
+    for f, t in fontes.items():
+        confere_sons(t, f)
+    confere_sons(corpo, 'index.html')
 
     for lg in ('en', 'pt'):
         tela = corpo
@@ -162,8 +199,10 @@ def main():
         shutil.copy(RAIZ / a, SAIDA / a)
     for a in ('peerjs.min.js', 'cg.js'):
         shutil.copy(CG / a, SAIDA / a)
-    for d in ('css', 'fontes', 'mapas', 'modelos', 'sfx'):
+    for d in ('css', 'fontes', 'mapas', 'modelos'):
         shutil.copytree(RAIZ / d, SAIDA / d)
+    (SAIDA / 'sons').mkdir()
+    shutil.copy(CG / 'sons/sons.mp3', SAIDA / 'sons/sons.mp3')
     # a janela mais comum deles (907x510) usa o menu compacto, que cabe sem rolar
     css = (SAIDA / 'css/style.css').read_text(encoding='utf-8')
     grava('css/style.css', troca(css, [(r'max-height: ?480px', 'max-height:530px'), (r'min-height: ?481px', 'min-height:531px')], 'style.css'))
