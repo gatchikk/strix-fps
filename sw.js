@@ -1,7 +1,7 @@
 /* Strix FPS - service worker.
    Arquivos do próprio jogo: tenta a internet primeiro (assim a atualização chega sozinha)
    e, se estiver sem internet, usa a cópia guardada. Conta/servidor (Supabase) nunca é guardado. */
-const V = 'strix-v23';
+const V = 'strix-v24';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'three.min.js', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png',
   'css/style.css', 'js/base.js', 'js/audio.js', 'js/render.js', 'js/mapas.js', 'js/patio.js', 'js/physics.js', 'js/models.js', 'js/combat.js', 'js/br.js', 'js/bots.js', 'js/player.js', 'js/modes.js', 'js/hud.js', 'js/shop.js', 'js/account.js', 'js/prog.js', 'js/settings.js', 'js/bomb.js', 'js/touch.js', 'js/online.js', 'js/lobby.js', 'js/main.js', 'js/pwa.js',
   'fontes/chakra-petch-latin-600-normal.woff2', 'fontes/chakra-petch-latin-700-normal.woff2', 'fontes/barlow-latin-400-normal.woff2', 'fontes/barlow-latin-600-normal.woff2',
