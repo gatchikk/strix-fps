@@ -68,6 +68,7 @@ TROCAS = {
         (r"tn\(1300,\.05,'square',\.15\)", 'SFX.beep()'),
         (r"\$\('nick'\)\.value\|\|'Jogador'", "$('nick').value||CG.nick"),
         (r"cpy\(location\.origin\+location\.pathname\+'\?sala='\+ONL\.code\)", 'CG.link(ONL.code).then(cpy)'),
+        (r"(c\.pn=esc\(m\.n\|\|'Jogador'\)\.slice\(0,)14", r'\g<1>20'),  # nome de conta da CrazyGames: até 20
         (r'const cpy=[^\n]*', 'const cpy=CG.copiar;'),
         (r"function sendChat\(v\)\{[^\n]*\}", 'function sendChat(){}'),
         (r"case 'chat':.*?return 1;", "case 'chat':return 1;"),

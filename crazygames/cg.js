@@ -1,6 +1,6 @@
 /* Strix FPS na CrazyGames — carregador: liga o SDK deles, escolhe o idioma e só então carrega o jogo.
    O SDK precisa estar pronto antes, porque o jogo lê o progresso salvo assim que os arquivos entram. */
-const CG={sdk:null,tipo:'',mudo:0,trava:0,nick:'crazyuser'+(1000+Math.random()*99000|0)};
+const CG={sdk:null,tipo:'',mudo:0,trava:0,conta:'',nick:'crazyuser'+(1000+Math.random()*99000|0)};
 (()=>{
 const base='arenafps_cg_',ls=f=>{try{return f(window.localStorage)}catch(e){return null}};
 /* progresso: módulo Data do SDK (vai para a conta da pessoa na CrazyGames); sem ele, fica no navegador */
@@ -25,6 +25,8 @@ async function ligaSDK(){const s=window.CrazyGames&&window.CrazyGames.SDK;if(!s)
 try{await espera(s.init(),10000);if(s.environment=='disabled')return;CG.sdk=s}catch(e){console.warn('SDK da CrazyGames não iniciou',e);return}
 CG.jogo('loadingStart');
 try{const i=s.user.systemInfo;CG.tipo=(i&&i.device&&i.device.type)||'';CG.local=(i&&i.locale)||''}catch(e){}
+/* quem está logado na CrazyGames joga com o nome da conta; se eles demorarem a responder, entra como convidado */
+try{if(s.user.isUserAccountAvailable){const u=await espera(s.user.getUser(),4000);CG.conta=(u&&u.username)||''}}catch(e){console.warn('conta da CrazyGames',e)}
 const cfg=c=>{CG.mudo=!!(c&&c.muteAudio)};try{cfg(s.game.settings);s.game.addSettingsChangeListener(cfg)}catch(e){}
 /* entrou ou saiu da conta no meio do jogo: não grava por cima do progresso da outra conta e recarrega ao voltar ao menu */
 try{s.user.addAuthListener(()=>{CG.trava=1;const t=setInterval(()=>{if(typeof G!='undefined'&&G)return;clearInterval(t);location.reload()},300)})}catch(e){}}

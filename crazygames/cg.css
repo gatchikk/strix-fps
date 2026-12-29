@@ -8,3 +8,6 @@ html[lang=en] .rvb h3:empty:before{content:'Open a chest or a crate to see the r
 /* texto mínimo de 11 px, exigido na menor janela deles (800x450) */
 .ivb small,.skt small,.sb,.wc small{font-size:11px}.sb{grid-template-columns:64px 1fr}
 @media(max-height:530px){.msn small,.es small,.exp #exd{font-size:11px}.sb{font-size:11px}.btnrow .bdg{font-size:11px}}
+/* nome da conta CrazyGames: até 20 letras, precisa caber inteiro */
+#nick[readonly]{padding-left:4px;padding-right:4px;font-size:17px}
+@media(max-height:530px){#nick[readonly]{width:166px;font-size:13px}}
